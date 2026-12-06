@@ -1,6 +1,8 @@
 # Xellou Sam — plateforme Web
 
-Suivi du bétail par colliers connectés (Sénégal). Espace Éleveur (pensé pour les éleveurs qui ne lisent pas) et Espace Admin.
+**Élevage intelligent & connecté.** Ce projet combine plusieurs domaines : IoT, intelligence artificielle embarquée (TinyML), géolocalisation, sécurité du bétail, santé animale et plateforme SaaS.
+
+Ce dépôt contient la plateforme Web : suivi du bétail par colliers connectés (Sénégal), avec un Espace Éleveur (pensé pour les éleveurs qui ne lisent pas) et un Espace Admin.
 
 ## Démarrer
 
