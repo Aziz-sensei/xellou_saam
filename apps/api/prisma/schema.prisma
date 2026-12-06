@@ -1,0 +1,585 @@
+// Xellou Sam — schéma de données (modèle de domaine : docs/01-analyse-fonctionnelle.md §3)
+// Conventions : tables et colonnes en snake_case, identifiants UUID, dates en UTC (Africa/Dakar = UTC).
+// Colonnes géographiques PostGIS (geography) : gérées en SQL brut, Prisma les voit comme « Unsupported ».
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────── Comptes & accès (M1) ─────────────────────────
+
+enum Role {
+  super_admin
+  support
+  finance
+  iot_technician
+  breeder_owner
+  breeder_member
+}
+
+enum Language {
+  wo
+  ff
+  srr
+  fr
+}
+
+enum AccountStatus {
+  active
+  suspended
+}
+
+model User {
+  id           String        @id @default(uuid()) @db.Uuid
+  fullName     String        @map("full_name")
+  /// Éleveurs : connexion par téléphone + code SMS (format E.164, ex. +221771234567)
+  phone        String?       @unique
+  /// Équipe Xellou Sam : connexion par e-mail + mot de passe + 2FA
+  email        String?       @unique
+  passwordHash String?       @map("password_hash")
+  totpSecret   String?       @map("totp_secret")
+  role         Role
+  language     Language      @default(fr)
+  status       AccountStatus @default(active)
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  organizationId String?       @map("organization_id") @db.Uuid
+  organization   Organization? @relation(fields: [organizationId], references: [id])
+
+  farmsOwned     Farm[]          @relation("FarmOwner")
+  farmMembers    FarmMember[]
+  assignedAlerts Alert[]         @relation("AlertAssignee")
+  alertEvents    AlertEvent[]
+  notifications  Notification[]
+  auditLogs      AuditLog[]
+  transfersFrom  OwnershipTransfer[] @relation("TransferFrom")
+  transfersTo    OwnershipTransfer[] @relation("TransferTo")
+
+  @@map("users")
+}
+
+/// Coopérative ou grand compte (optionnel)
+model Organization {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  users     User[]
+  farms     Farm[]
+
+  @@map("organizations")
+}
+
+// ───────────────────────── Exploitations & pâturages (M2, M6) ─────────────────────────
+
+model Farm {
+  id             String        @id @default(uuid()) @db.Uuid
+  name           String
+  region         String
+  commune        String?
+  location       Unsupported("geography(Point, 4326)")?
+  ownerId        String        @map("owner_id") @db.Uuid
+  owner          User          @relation("FarmOwner", fields: [ownerId], references: [id])
+  organizationId String?       @map("organization_id") @db.Uuid
+  organization   Organization? @relation(fields: [organizationId], references: [id])
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  members      FarmMember[]
+  animals      Animal[]
+  zones        Zone[]
+  alerts       Alert[]
+  subscription Subscription?
+
+  @@index([ownerId])
+  @@index([location], type: Gist)
+  @@map("farms")
+}
+
+model FarmMember {
+  farmId String @map("farm_id") @db.Uuid
+  userId String @map("user_id") @db.Uuid
+  farm   Farm   @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([farmId, userId])
+  @@map("farm_members")
+}
+
+enum ZoneKind {
+  allowed
+  forbidden
+}
+
+enum ZoneShape {
+  circle
+  polygon
+}
+
+/// Pâturage virtuel (RG-09). Cercle : centre + rayon. Polygone : géométrie complète.
+model Zone {
+  id        String    @id @default(uuid()) @db.Uuid
+  farmId    String    @map("farm_id") @db.Uuid
+  farm      Farm      @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  name      String
+  kind      ZoneKind
+  shape     ZoneShape
+  radiusM   Int?      @map("radius_m")
+  geom      Unsupported("geography(Geometry, 4326)")
+  active    Boolean   @default(true)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([farmId])
+  @@index([geom], type: Gist)
+  @@map("zones")
+}
+
+// ───────────────────────── Cheptel & passeport (M3) ─────────────────────────
+
+enum Species {
+  ovin
+  bovin
+  caprin
+}
+
+enum Sex {
+  male
+  female
+}
+
+/// Statut du passeport (RG-12) — distinct de l'état de santé
+enum AnimalLifeStatus {
+  active
+  stolen
+  sold
+  dead
+}
+
+model Animal {
+  id         String           @id @default(uuid()) @db.Uuid
+  farmId     String           @map("farm_id") @db.Uuid
+  farm       Farm             @relation(fields: [farmId], references: [id])
+  name       String
+  species    Species
+  breed      String
+  sex        Sex
+  birthDate  DateTime?        @map("birth_date") @db.Date
+  /// Puce RFID : identité qui survit à l'arrachage du collier (CDC §5)
+  rfid       String?          @unique
+  photoUrl   String?          @map("photo_url")
+  valueFcfa  Int?             @map("value_fcfa")
+  weightKg   Decimal?         @map("weight_kg") @db.Decimal(6, 1)
+  lifeStatus AnimalLifeStatus @default(active) @map("life_status")
+  /// Référence de rumination habituelle (min/jour), base de la règle RG-02
+  ruminationBaselineMin Int?  @map("rumination_baseline_min")
+  sireId     String?          @map("sire_id") @db.Uuid
+  damId      String?          @map("dam_id") @db.Uuid
+  sire       Animal?          @relation("Sire", fields: [sireId], references: [id])
+  dam        Animal?          @relation("Dam", fields: [damId], references: [id])
+  sireOf     Animal[]         @relation("Sire")
+  damOf      Animal[]         @relation("Dam")
+  createdAt  DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  healthRecords HealthRecord[]
+  assignments   DeviceAssignment[]
+  alerts        Alert[]
+  transfers     OwnershipTransfer[]
+
+  @@index([farmId])
+  @@map("animals")
+}
+
+enum HealthRecordType {
+  vaccine
+  deworming
+  treatment
+  weighing
+  exam
+}
+
+/// Carnet sanitaire (rappels RG-14 calculés depuis dueAt)
+model HealthRecord {
+  id        String           @id @default(uuid()) @db.Uuid
+  animalId  String           @map("animal_id") @db.Uuid
+  animal    Animal           @relation(fields: [animalId], references: [id], onDelete: Cascade)
+  type      HealthRecordType
+  label     String
+  doneAt    DateTime?        @map("done_at") @db.Timestamptz(3)
+  dueAt     DateTime?        @map("due_at") @db.Timestamptz(3)
+  vetId     String?          @map("vet_id") @db.Uuid
+  vet       Vet?             @relation(fields: [vetId], references: [id])
+  notes     String?
+  createdAt DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([animalId])
+  @@index([dueAt])
+  @@map("health_records")
+}
+
+/// Transfert de propriété du passeport (RG-13)
+model OwnershipTransfer {
+  id         String   @id @default(uuid()) @db.Uuid
+  animalId   String   @map("animal_id") @db.Uuid
+  animal     Animal   @relation(fields: [animalId], references: [id])
+  fromUserId String   @map("from_user_id") @db.Uuid
+  toUserId   String   @map("to_user_id") @db.Uuid
+  fromUser   User     @relation("TransferFrom", fields: [fromUserId], references: [id])
+  toUser     User     @relation("TransferTo", fields: [toUserId], references: [id])
+  paymentId  String?  @map("payment_id") @db.Uuid
+  payment    Payment? @relation(fields: [paymentId], references: [id])
+  at         DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([animalId])
+  @@map("ownership_transfers")
+}
+
+// ───────────────────────── Flotte de colliers (M4) ─────────────────────────
+
+enum DeviceState {
+  stock
+  active
+  maintenance
+  retired
+}
+
+enum ClaspState {
+  locked
+  open
+  forced
+}
+
+model Device {
+  id          String      @id @default(uuid()) @db.Uuid
+  /// Identifiant affiché (ex. XS-0143) — identifiant radio (DevEUI / IMEI) séparé
+  serial      String      @unique
+  radioId     String?     @unique @map("radio_id")
+  firmware    String
+  simIccid    String?     @unique @map("sim_iccid")
+  simActive   Boolean     @default(true) @map("sim_active")
+  state       DeviceState @default(stock)
+  batteryPct  Int?        @map("battery_pct")
+  lastSeenAt  DateTime?   @map("last_seen_at") @db.Timestamptz(3)
+  strapOk     Boolean     @default(true) @map("strap_ok")
+  claspState  ClaspState  @default(locked) @map("clasp_state")
+  createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  assignments DeviceAssignment[]
+  alerts      Alert[]
+  commands    DeviceCommand[]
+
+  @@map("devices")
+}
+
+/// Association collier ↔ bête datée (un collier peut être réaffecté, docs/01 §3)
+model DeviceAssignment {
+  id         String    @id @default(uuid()) @db.Uuid
+  deviceId   String    @map("device_id") @db.Uuid
+  animalId   String    @map("animal_id") @db.Uuid
+  device     Device    @relation(fields: [deviceId], references: [id])
+  animal     Animal    @relation(fields: [animalId], references: [id])
+  startedAt  DateTime  @default(now()) @map("started_at") @db.Timestamptz(3)
+  endedAt    DateTime? @map("ended_at") @db.Timestamptz(3)
+
+  @@index([deviceId, endedAt])
+  @@index([animalId, endedAt])
+  @@map("device_assignments")
+}
+
+enum CommandType {
+  led_on
+  led_off
+  voice
+  sync_zones
+  sync_config
+}
+
+enum CommandStatus {
+  pending
+  sent
+  acknowledged
+  expired
+  failed
+}
+
+/// File de commandes descendantes (docs/02 §6.5)
+model DeviceCommand {
+  id          String        @id @default(uuid()) @db.Uuid
+  deviceId    String        @map("device_id") @db.Uuid
+  device      Device        @relation(fields: [deviceId], references: [id])
+  type        CommandType
+  payload     Json?
+  status      CommandStatus @default(pending)
+  requestedBy String?       @map("requested_by") @db.Uuid
+  createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([deviceId, status])
+  @@map("device_commands")
+}
+
+/// Mesures des colliers — hypertable TimescaleDB (créée dans la migration SQL).
+/// ts = heure de mesure côté collier ; received_at = heure de réception (fraîcheur honnête, docs/02 §6.3).
+model Telemetry {
+  deviceId      String    @map("device_id") @db.Uuid
+  ts            DateTime  @db.Timestamptz(3)
+  receivedAt    DateTime  @default(now()) @map("received_at") @db.Timestamptz(3)
+  animalId      String?   @map("animal_id") @db.Uuid
+  lat           Float?
+  lng           Float?
+  tempC         Float?    @map("temp_c")
+  ruminationMin Float?    @map("rumination_min")
+  activity      Int?
+  batteryPct    Int?      @map("battery_pct")
+
+  @@id([deviceId, ts])
+  @@index([animalId, ts(sort: Desc)])
+  @@map("telemetry")
+}
+
+// ───────────────────────── Alertes (M7) ─────────────────────────
+
+// Valeurs identiques à ALERT_TYPES / ALERT_SEVERITIES de @xellou/shared (vérifié par un test)
+enum AlertType {
+  strap_cut
+  clasp_forced
+  critical_health
+  vet_needed
+  fever
+  geofence_exit
+  rumination_drop
+  low_battery
+  offline
+  health_reminder
+}
+
+enum AlertSeverity {
+  critical
+  high
+  medium
+  info
+}
+
+enum AlertStatus {
+  new
+  in_progress
+  resolved
+  false_alarm
+}
+
+model Alert {
+  id         String        @id @default(uuid()) @db.Uuid
+  type       AlertType
+  severity   AlertSeverity
+  status     AlertStatus   @default(new)
+  farmId     String        @map("farm_id") @db.Uuid
+  farm       Farm          @relation(fields: [farmId], references: [id])
+  animalId   String?       @map("animal_id") @db.Uuid
+  animal     Animal?       @relation(fields: [animalId], references: [id])
+  deviceId   String?       @map("device_id") @db.Uuid
+  device     Device?       @relation(fields: [deviceId], references: [id])
+  assigneeId String?       @map("assignee_id") @db.Uuid
+  assignee   User?         @relation("AlertAssignee", fields: [assigneeId], references: [id])
+  lat        Float?
+  lng        Float?
+  details    Json?
+  raisedAt   DateTime      @default(now()) @map("raised_at") @db.Timestamptz(3)
+  resolvedAt DateTime?     @map("resolved_at") @db.Timestamptz(3)
+
+  events AlertEvent[]
+
+  @@index([status, severity, raisedAt(sort: Desc)])
+  @@index([farmId, status])
+  @@map("alerts")
+}
+
+model AlertEvent {
+  id      String   @id @default(uuid()) @db.Uuid
+  alertId String   @map("alert_id") @db.Uuid
+  alert   Alert    @relation(fields: [alertId], references: [id], onDelete: Cascade)
+  actorId String?  @map("actor_id") @db.Uuid
+  actor   User?    @relation(fields: [actorId], references: [id])
+  kind    String
+  note    String?
+  at      DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([alertId, at])
+  @@map("alert_events")
+}
+
+// ───────────────────────── Vétérinaires (M8) ─────────────────────────
+
+model Vet {
+  id           String     @id @default(uuid()) @db.Uuid
+  fullName     String     @map("full_name")
+  clinic       String
+  specialty    String?
+  phone        String
+  whatsapp     String?
+  location     Unsupported("geography(Point, 4326)")
+  coverageKm   Int        @default(30) @map("coverage_km")
+  languages    Language[]
+  rating       Decimal?   @db.Decimal(2, 1)
+  responseMin  Int?       @map("response_min")
+  nightDuty    Boolean    @default(false) @map("night_duty")
+  isPartner    Boolean    @default(true) @map("is_partner")
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  schedules     VetSchedule[]
+  healthRecords HealthRecord[]
+
+  @@index([location], type: Gist)
+  @@map("vets")
+}
+
+/// Horaires d'ouverture (weekday : 0 = dimanche … 6 = samedi), heures locales de Dakar
+model VetSchedule {
+  id      String @id @default(uuid()) @db.Uuid
+  vetId   String @map("vet_id") @db.Uuid
+  vet     Vet    @relation(fields: [vetId], references: [id], onDelete: Cascade)
+  weekday Int    @db.SmallInt
+  opens   String @db.VarChar(5)
+  closes  String @db.VarChar(5)
+
+  @@index([vetId, weekday])
+  @@map("vet_schedules")
+}
+
+// ───────────────────────── Abonnements & paiements (M9) ─────────────────────────
+
+enum SubscriptionState {
+  active
+  overdue
+  degraded
+  suspended
+}
+
+/// Un abonnement par exploitation ; le solde de jours est dérivé du grand livre (docs/02 §8)
+model Subscription {
+  id        String            @id @default(uuid()) @db.Uuid
+  farmId    String            @unique @map("farm_id") @db.Uuid
+  farm      Farm              @relation(fields: [farmId], references: [id])
+  paidUntil DateTime          @map("paid_until") @db.Timestamptz(3)
+  state     SubscriptionState @default(active)
+  autoDebit Boolean           @default(false) @map("auto_debit")
+  createdAt DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  ledger   CreditLedgerEntry[]
+  payments Payment[]
+
+  @@map("subscriptions")
+}
+
+enum LedgerReason {
+  payment
+  adjustment
+  refund
+  trial
+}
+
+/// Grand livre append-only des crédit-jours (RG-16) : jamais modifié, seulement complété
+model CreditLedgerEntry {
+  id             String       @id @default(uuid()) @db.Uuid
+  subscriptionId String       @map("subscription_id") @db.Uuid
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id])
+  deltaDays      Int          @map("delta_days")
+  reason         LedgerReason
+  paymentId      String?      @unique @map("payment_id") @db.Uuid
+  payment        Payment?     @relation(fields: [paymentId], references: [id])
+  note           String?
+  at             DateTime     @default(now()) @db.Timestamptz(3)
+
+  @@index([subscriptionId, at])
+  @@map("credit_ledger")
+}
+
+enum PaymentProvider {
+  wave
+  orange_money
+}
+
+enum PaymentStatus {
+  pending
+  confirmed
+  failed
+  refunded
+}
+
+model Payment {
+  id             String          @id @default(uuid()) @db.Uuid
+  subscriptionId String?         @map("subscription_id") @db.Uuid
+  subscription   Subscription?   @relation(fields: [subscriptionId], references: [id])
+  provider       PaymentProvider
+  amountFcfa     Int             @map("amount_fcfa")
+  status         PaymentStatus   @default(pending)
+  /// Référence du fournisseur — unique pour rendre les webhooks idempotents
+  externalRef    String?         @unique @map("external_ref")
+  idempotencyKey String?         @unique @map("idempotency_key")
+  payerPhone     String?         @map("payer_phone")
+  createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  confirmedAt    DateTime?       @map("confirmed_at") @db.Timestamptz(3)
+
+  ledgerEntry CreditLedgerEntry?
+  transfers   OwnershipTransfer[]
+
+  @@index([status, createdAt])
+  @@map("payments")
+}
+
+// ───────────────────────── Notifications & audit (M10, M12) ─────────────────────────
+
+enum NotificationChannel {
+  in_app
+  push
+  sms
+  voice
+}
+
+enum NotificationStatus {
+  queued
+  sent
+  delivered
+  failed
+}
+
+model Notification {
+  id          String              @id @default(uuid()) @db.Uuid
+  userId      String              @map("user_id") @db.Uuid
+  user        User                @relation(fields: [userId], references: [id])
+  channel     NotificationChannel
+  templateKey String              @map("template_key")
+  language    Language
+  payload     Json?
+  status      NotificationStatus  @default(queued)
+  alertId     String?             @map("alert_id") @db.Uuid
+  createdAt   DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+  sentAt      DateTime?           @map("sent_at") @db.Timestamptz(3)
+  readAt      DateTime?           @map("read_at") @db.Timestamptz(3)
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("notifications")
+}
+
+/// Journal d'audit des actions sensibles (déclaration de vol, transfert, réactivation, seuils…)
+model AuditLog {
+  id       String   @id @default(uuid()) @db.Uuid
+  actorId  String?  @map("actor_id") @db.Uuid
+  actor    User?    @relation(fields: [actorId], references: [id])
+  action   String
+  entity   String
+  entityId String?  @map("entity_id")
+  data     Json?
+  at       DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([entity, entityId])
+  @@index([at])
+  @@map("audit_log")
+}

@@ -1,0 +1,21 @@
+import { describe, expect, it } from 'vitest';
+import { validateEnv } from '../src/config/env.js';
+
+const ok = {
+  DATABASE_URL: 'postgresql://u:p@localhost:5432/db',
+  REDIS_URL: 'redis://localhost:6379',
+};
+
+describe('configuration', () => {
+  it('applique les valeurs par défaut', () => {
+    expect(validateEnv(ok)).toMatchObject({ NODE_ENV: 'development', PORT: 3000 });
+  });
+  it('refuse une configuration incomplète avec un message clair', () => {
+    expect(() => validateEnv({ REDIS_URL: ok.REDIS_URL })).toThrow(/DATABASE_URL/);
+  });
+  it('refuse une URL de base qui n’est pas PostgreSQL', () => {
+    expect(() => validateEnv({ ...ok, DATABASE_URL: 'mysql://u:p@localhost/db' })).toThrow(
+      /DATABASE_URL/,
+    );
+  });
+});

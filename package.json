@@ -13,14 +13,18 @@
     "dev": "npm run dev -w @xellou/web",
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "typecheck": "npm run build -w @xellou/shared && npm run typecheck --workspaces --if-present",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "dev:api": "npm run dev -w @xellou/api",
+    "test:e2e": "npm run test:e2e -w @xellou/api",
+    "db:migrate": "npm run db:migrate -w @xellou/api",
+    "db:seed": "npm run db:seed -w @xellou/api"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
     "prettier": "^3.10.2",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+    "vitest": "^4.1.12"
   }
 }

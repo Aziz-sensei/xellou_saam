@@ -4,12 +4,18 @@ Suivi du bétail par colliers connectés (Sénégal). Espace Éleveur (pensé po
 
 ## Démarrer
 
-Prérequis : Node.js 20.19 ou plus récent.
+Prérequis : Node.js 20.19 ou plus récent, Docker Desktop.
 
 ```bash
 npm install
-npm run dev        # http://127.0.0.1:5173
-npm test           # règles métier (packages/shared)
+cp apps/api/.env.example apps/api/.env   # première fois seulement
+docker compose up -d                     # PostgreSQL 17 + TimescaleDB + PostGIS, Redis
+npm run db:migrate                       # crée les tables
+npm run db:seed                          # ferme de démonstration (14 bêtes, 7 jours de mesures)
+npm run dev:api                          # API : http://127.0.0.1:3000/api/v1 — docs : /api/docs
+npm run dev                              # Web : http://127.0.0.1:5173
+npm test                                 # tests unitaires
+npm run test:e2e                         # tests de bout en bout (base et Redis démarrés)
 npm run typecheck
 npm run build
 ```
@@ -20,7 +26,7 @@ npm run build
 |---|---|
 | `apps/web` | Application Web React (Vite, Tailwind, React Router, i18next) |
 | `packages/shared` | Types du domaine et règles du cahier des charges (fièvre, paliers, impayés…), testés |
-| `apps/api` | API NestJS — arrive au lot 1 |
+| `apps/api` | API NestJS + Prisma (PostgreSQL / PostGIS / TimescaleDB), documentation OpenAPI |
 | `docs/` | Analyse, architecture, risques, principes KISS, plan d'implémentation |
 | `design/` | Maquettes HTML de référence |
 

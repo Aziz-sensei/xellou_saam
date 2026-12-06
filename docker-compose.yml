@@ -1,0 +1,33 @@
+# Services de développement : PostgreSQL 17 + TimescaleDB + PostGIS, et Redis.
+# Démarrer : docker compose up -d
+name: xellou-sam
+
+services:
+  db:
+    image: timescale/timescaledb-ha:pg17
+    environment:
+      POSTGRES_USER: xellou
+      POSTGRES_PASSWORD: xellou_dev_only
+      POSTGRES_DB: xellou
+    ports:
+      - '127.0.0.1:5433:5432'  # 5433 : évite un PostgreSQL local déjà installé
+    volumes:
+      - db-data:/home/postgres/pgdata/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U xellou -d xellou']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '127.0.0.1:6379:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  db-data:

@@ -58,9 +58,19 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 - Polices auto‑hébergées (`@fontsource`) : l'application fonctionne sans Google Fonts, utile avec une connexion faible.
 - Icônes `lucide-react` (les mêmes que la maquette).
 
+### Ajouts du lot 1
+
+- API : NestJS 12, **TypeScript 6** (NestJS a besoin des métadonnées de décorateurs ; TypeScript 7 reste utilisé pour le Web et `shared`).
+- Prisma 7.10 (dernière version stable ; la 8 est encore en préversion) avec l'adaptateur `pg`.
+- Base : image `timescale/timescaledb-ha:pg17` (PostgreSQL 17, TimescaleDB 2.32, PostGIS 3.7), sur le port **5433** (un PostgreSQL local occupe déjà le 5432).
+- PostGIS installé dans le schéma `extensions` ; mesures des colliers dans une hypertable TimescaleDB (tranches de 7 jours).
+- Vitest 4.1 (la version 5 exige Node 22 ; la machine a Node 20.19).
+- Erreurs d'API au format `application/problem+json` (RFC 9457).
+
 ## 5. Suivi d'avancement
 
 | Lot | État | Date |
 |---|---|---|
 | 0 · Fondations | **Terminé** — monorepo, 33 tests des règles métier, application Web (2 espaces, accueil éleveur, choix de langue) | 06/12/2026 |
-| 1 · Backend de base | En attente de votre accord | — |
+| 1 · Backend de base | **Terminé** — API NestJS documentée (OpenAPI), schéma de 22 tables couvrant les 12 modules, migration, données de démonstration (14 bêtes, 4 712 mesures, 5 alertes, 4 vétérinaires), 10 tests unitaires + 4 tests de bout en bout | 06/12/2026 |
+| 2 · Comptes & accès | En attente de votre accord | — |

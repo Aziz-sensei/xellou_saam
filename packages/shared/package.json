@@ -5,10 +5,19 @@
   "description": "Types du domaine et règles métier du cahier des charges, partagés par le Web et l'API",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
   },
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"
-  }
+  },
+  "files": [
+    "dist",
+    "src"
+  ]
 }
