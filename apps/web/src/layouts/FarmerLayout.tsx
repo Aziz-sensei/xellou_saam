@@ -1,0 +1,163 @@
+import type { ReactNode } from 'react';
+import { Link, NavLink, Outlet } from 'react-router';
+import { useTranslation } from 'react-i18next';
+import {
+  Bell,
+  Headset,
+  House,
+  Languages,
+  Map,
+  PawPrint,
+  Stethoscope,
+  Wallet,
+  type LucideIcon,
+} from 'lucide-react';
+import { LANGUAGES } from '@xellou/shared';
+import { Logo } from '../components/Logo';
+import { buttonClass } from '../components/Button';
+import { ListenButton } from '../components/ListenButton';
+import { demoHerd } from '../mocks/demo';
+
+/** Règle KISS n°5 : 5 menus, pas plus, toujours au même endroit. */
+const NAV: { to: string; icon: LucideIcon; key: string }[] = [
+  { to: '/eleveur', icon: House, key: 'nav.home' },
+  { to: '/eleveur/betes', icon: PawPrint, key: 'nav.animals' },
+  { to: '/eleveur/carte', icon: Map, key: 'nav.map' },
+  { to: '/eleveur/veterinaire', icon: Stethoscope, key: 'nav.vet' },
+  { to: '/eleveur/payer', icon: Wallet, key: 'nav.pay' },
+];
+
+function hasUrgent() {
+  return demoHerd.some((a) => a.status === 'alert');
+}
+
+export function FarmerLayout() {
+  const { t, i18n } = useTranslation();
+  const urgent = hasUrgent();
+  const langName = LANGUAGES.find((l) => l.code === i18n.language)?.name ?? 'Français';
+
+  return (
+    <div className="min-h-dvh text-[17px] md:grid md:grid-cols-[248px_1fr]">
+      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-surface px-4 py-[22px] md:flex">
+        <div className="flex items-center gap-3 px-1.5 pb-6">
+          <Logo />
+          <div>
+            <b className="block font-display text-[21px] leading-none font-semibold">
+              {t('app.name')}
+            </b>
+            <small className="mt-1 block text-sm text-muted">{t('app.farm')}</small>
+          </div>
+        </div>
+        <nav className="grid gap-1.5" aria-label={t('nav.menu')}>
+          {NAV.map(({ to, icon: Icon, key }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={to === '/eleveur'}
+              className={({ isActive }) =>
+                `flex min-h-[58px] items-center gap-3.5 rounded-[14px] px-4 text-lg font-bold ${
+                  isActive ? 'bg-forest text-white' : 'text-ink-2 hover:bg-line-2'
+                }`
+              }
+            >
+              <Icon className="size-7" aria-hidden />
+              <span>{t(key)}</span>
+              {to === '/eleveur' && urgent && (
+                <span
+                  className="ml-auto size-3 rounded-full bg-alert ring-3 ring-white"
+                  aria-label={t('nav.alerts')}
+                />
+              )}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="mt-auto grid gap-2">
+          <Link to="/langue" className={buttonClass({ size: 'sm', full: true })}>
+            <Languages aria-hidden />
+            {langName}
+          </Link>
+          <a href="tel:+221000000000" className={buttonClass({ size: 'sm', full: true })}>
+            <Headset aria-hidden />
+            {t('nav.help')}
+          </a>
+        </div>
+      </aside>
+
+      <div className="min-w-0">
+        <Outlet />
+      </div>
+
+      <nav
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-surface px-1 pt-1.5 pb-[calc(8px+env(safe-area-inset-bottom))] md:hidden"
+        aria-label={t('nav.menu')}
+      >
+        {NAV.map(({ to, icon: Icon, key }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={to === '/eleveur'}
+            className={({ isActive }) =>
+              `relative grid justify-items-center gap-0.5 rounded-xl px-0.5 py-1.5 text-[13px] font-bold ${
+                isActive ? 'bg-sage text-forest' : 'text-ink-2'
+              }`
+            }
+          >
+            <Icon className="size-7" aria-hidden />
+            <span>{t(key)}</span>
+            {to === '/eleveur' && urgent && (
+              <span className="absolute top-1 right-[calc(50%-20px)] size-[11px] rounded-full border-2 border-white bg-alert" />
+            )}
+          </NavLink>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
+/** En-tête + contenu d'une page de l'Espace Éleveur. */
+export function FarmerPage({
+  title,
+  say,
+  children,
+}: {
+  title: string;
+  say?: string;
+  children: ReactNode;
+}) {
+  const { t } = useTranslation();
+  return (
+    <>
+      <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-line bg-canvas/90 px-3.5 py-2.5 backdrop-blur md:px-7 md:py-3.5">
+        <span className="md:hidden">
+          <Logo size={40} />
+        </span>
+        <h1 className="font-display text-[21px] leading-tight font-semibold md:text-[26px]">
+          {title}
+        </h1>
+        <div className="ml-auto flex items-center gap-2.5">
+          {say && <ListenButton text={say} />}
+          <Link
+            to="/langue"
+            className="hidden size-[52px] place-items-center rounded-[14px] border-2 border-line bg-surface md:grid"
+            aria-label={t('nav.language')}
+          >
+            <Languages className="size-6" aria-hidden />
+          </Link>
+          <Link
+            to="/eleveur"
+            className="relative grid size-[52px] place-items-center rounded-[14px] border-2 border-line bg-surface"
+            aria-label={t('nav.alerts')}
+          >
+            <Bell className="size-6" aria-hidden />
+            {hasUrgent() && (
+              <span className="absolute top-2.5 right-[11px] size-[11px] rounded-full border-2 border-white bg-alert" />
+            )}
+          </Link>
+        </div>
+      </header>
+      <main className="max-w-[1120px] px-3.5 pt-4 pb-28 md:px-7 md:pt-[26px] md:pb-16">
+        {children}
+      </main>
+    </>
+  );
+}

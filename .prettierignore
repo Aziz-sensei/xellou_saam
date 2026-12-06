@@ -1,0 +1,5 @@
+design/
+docs/
+dist/
+coverage/
+package-lock.json

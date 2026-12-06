@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+@import '@fontsource-variable/fraunces';
+
+/* Design tokens — maquette retenue « Sahel Premium · KISS » (docs/05-principes-kiss.md) */
+@theme {
+  --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+
+  --color-canvas: #f6f5f1;
+  --color-surface: #ffffff;
+  --color-ink: #13201a;
+  --color-ink-2: #3e4a44;
+  --color-muted: #6b7570;
+  --color-line: #e3e2db;
+  --color-line-2: #efeee8;
+
+  --color-forest: #0e3b2e;
+  --color-emerald: #1c7c54;
+  --color-sage: #e5eee7;
+  --color-gold: #c2913a;
+  --color-gold-soft: #f7efdf;
+
+  /* États : toujours icône + mot + couleur */
+  --color-ok: #1c7c54;
+  --color-ok-soft: #e4f2e9;
+  --color-watch: #b45309;
+  --color-watch-ring: #e39a2d;
+  --color-watch-soft: #fdf0dc;
+  --color-alert: #b42318;
+  --color-alert-soft: #fde8e6;
+  --color-alert-line: #f1c4be;
+  --color-off: #6b7570;
+  --color-off-soft: #eeefec;
+  --color-info: #1e5aa8;
+  --color-info-soft: #e8f0fb;
+
+  --color-wave: #1a8fe3;
+  --color-om: #e8590c;
+
+  --radius-card: 18px;
+  --shadow-card: 0 1px 2px rgb(16 24 20 / 0.05), 0 2px 6px rgb(16 24 20 / 0.05);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply m-0;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-card)];
+  }
+  .section-title {
+    @apply mt-8 mb-3.5 flex items-center gap-3 font-display text-[22px] font-semibold;
+  }
+}
+
+@keyframes beat {
+  50% {
+    transform: scale(1.06);
+  }
+}

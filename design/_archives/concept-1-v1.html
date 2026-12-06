@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xellou Sam · Concept 1 — Sahel Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --canvas:#F6F5F1;--surface:#FFFFFF;--ink:#0F1A16;--ink2:#3F4B45;--muted:#75807A;--line:#E6E5DF;--line2:#F0EFEA;
+  --forest:#0E3B2E;--emerald:#1C7C54;--sage:#E5EEE7;--gold:#C2913A;--goldsoft:#F7EFDF;
+  --danger:#B42318;--dangersoft:#FDEDEB;--warn:#B54708;--warnsoft:#FEF3E5;--ok:#1C7C54;--oksoft:#E7F3EC;--info:#1E5AA8;--infosoft:#EAF1FB;
+  --c1:#1C7C54;--c2:#C2913A;--c3:#6E93B5;--track:#EEF0EC;
+  --r:14px;--r-sm:9px;--shadow:0 1px 2px rgba(16,24,20,.04),0 1px 3px rgba(16,24,20,.06);--shadow-lg:0 12px 32px -12px rgba(14,59,46,.18);
+  --font:'Manrope',system-ui,sans-serif;--display:'Fraunces',Georgia,serif;
+}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--canvas);color:var(--ink);font:500 14px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.lucide{width:18px;height:18px;flex:none}
+h1,h2,h3,h4{margin:0;letter-spacing:-.01em}
+.num{font-variant-numeric:tabular-nums}
+/* ===== Shell ===== */
+.shell{display:grid;grid-template-columns:264px 1fr;min-height:calc(100vh - 40px)}
+.side{position:sticky;top:40px;height:calc(100vh - 40px);background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 14px}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px 18px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--forest);display:grid;place-items:center;color:#E9D7A8}
+.logo svg{width:20px;height:20px}
+.brand b{font:600 18px/1 var(--display);letter-spacing:-.01em}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;margin-top:3px;letter-spacing:.04em;text-transform:uppercase}
+.space-switch{display:grid;grid-template-columns:1fr 1fr;background:var(--line2);border-radius:10px;padding:3px;margin:0 4px 18px}
+.space-switch a{padding:7px 0;text-align:center;border-radius:8px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.space-switch a.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.nav-g{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#A3ABA6;padding:14px 10px 6px}
+.nav a{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:9px;color:var(--ink2);font-weight:600;font-size:13.5px}
+.nav a:hover{background:var(--line2)}
+.nav a.on{background:var(--sage);color:var(--forest)}
+.nav a.on .lucide{color:var(--emerald)}
+.nav .cnt{margin-left:auto;font-size:11px;font-weight:800;background:var(--dangersoft);color:var(--danger);padding:1px 7px;border-radius:20px}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:14px 6px 0;display:flex;gap:10px;align-items:center}
+.side-foot b{display:block;font-size:13px}.side-foot small{color:var(--muted);font-size:12px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12.5px;color:#fff;background:linear-gradient(135deg,#1C7C54,#0E3B2E);flex:none}
+.av.ovin{background:linear-gradient(135deg,#C2913A,#8A5F1D)}.av.bovin{background:linear-gradient(135deg,#6E93B5,#2F4E6E)}.av.caprin{background:linear-gradient(135deg,#9C7A63,#5A4031)}
+.main{min-width:0}
+.top{position:sticky;top:40px;z-index:5;background:rgba(246,245,241,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:14px 32px}
+.crumb{color:var(--muted);font-size:12.5px;font-weight:600}.crumb b{color:var(--ink)}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;width:min(340px,40vw);color:var(--muted)}
+.search input{border:0;outline:0;background:none;font:inherit;color:var(--ink);flex:1;min-width:0}
+.kbd{font-size:11px;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--muted)}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;position:relative;color:var(--ink2)}
+.icon-btn .dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--danger);border:2px solid var(--surface)}
+.burger{display:none}
+.page{padding:28px 32px 48px;max-width:1480px}
+.ph{display:flex;align-items:flex-end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.ph h1{font:600 30px/1.15 var(--display);letter-spacing:-.02em}.ph p{margin:6px 0 0;color:var(--muted)}
+.ph .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+/* ===== Components ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:13.5px;box-shadow:var(--shadow);white-space:nowrap}
+.btn:hover{border-color:#D3D2CA}
+.btn.pri{background:var(--forest);border-color:var(--forest);color:#fff}.btn.pri:hover{background:#0A2E23}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.ghost{background:none;border-color:transparent;box-shadow:none;color:var(--ink2)}
+.btn.danger{color:var(--danger);border-color:#F2C7C2}.btn.danger.solid{background:var(--danger);color:#fff;border-color:var(--danger)}
+.btn.sm{height:32px;padding:0 11px;font-size:12.5px;border-radius:8px}
+.btn.lg{height:48px;padding:0 22px;font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;gap:10px;padding:18px 20px 0}
+.card-h h3{font-size:15px;font-weight:750}.card-h .sub{color:var(--muted);font-size:12.5px;font-weight:500}
+.card-h .r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.card-b{padding:16px 20px 20px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s9{grid-column:span 9}.s12{grid-column:span 12}
+.kpi{padding:18px 20px 12px;display:flex;flex-direction:column;gap:6px}
+.kpi .l{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px;font-weight:700}
+.kpi .l .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--sage);color:var(--emerald)}
+.kpi .l .ic .lucide{width:15px;height:15px}
+.kpi .v{font:600 34px/1.05 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .v small{font:600 14px var(--font);color:var(--muted);margin-left:4px}
+.kpi .m{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.delta{display:inline-flex;align-items:center;gap:3px;font-weight:800;font-size:12px;padding:2px 7px;border-radius:20px;background:var(--oksoft);color:var(--ok)}
+.delta.down{background:var(--dangersoft);color:var(--danger)}
+.delta .lucide{width:13px;height:13px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:750;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-critical,.b-alert{background:var(--dangersoft);color:var(--danger)}.b-high{background:#FDE9DF;color:#B93815}.b-medium,.b-watch,.b-warn{background:var(--warnsoft);color:var(--warn)}
+.b-info{background:var(--infosoft);color:var(--info)}.b-ok,.b-online{background:var(--oksoft);color:var(--ok)}.b-off,.b-offline,.b-stock,.b-maint{background:#F0F1EF;color:#5F6964}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:12.5px;color:var(--ink2)}
+.chip.on{background:var(--forest);border-color:var(--forest);color:#fff}.chip .n{opacity:.6}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs a{padding:10px 0;font-weight:700;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}.tabs a.on{color:var(--ink);border-color:var(--forest)}
+table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.t th{text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8C958F;padding:11px 14px;border-bottom:1px solid var(--line);background:#FBFBF9;white-space:nowrap}
+.t td{padding:13px 14px;border-bottom:1px solid var(--line2);vertical-align:middle;white-space:nowrap}
+.t tr:hover td{background:#FAFAF7}.t tr:last-child td{border-bottom:0}
+.t .who{display:flex;align-items:center;gap:11px}.t .who b{display:block;font-weight:750}.t .who small{color:var(--muted);font-size:12px}
+.t-wrap{overflow-x:auto}
+.batt{display:inline-flex;align-items:center;gap:8px}.batt .bar{width:44px;height:6px;border-radius:6px;background:var(--track);overflow:hidden}.batt .bar i{display:block;height:100%;border-radius:6px;background:var(--emerald)}
+.batt.low .bar i{background:var(--danger)}.batt.mid .bar i{background:var(--gold)}
+.list-row{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line2)}.list-row:last-child{border-bottom:0}
+.sev-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.sev-ic.critical{background:var(--dangersoft);color:var(--danger)}.sev-ic.high{background:#FDE9DF;color:#B93815}.sev-ic.medium{background:var(--warnsoft);color:var(--warn)}.sev-ic.info{background:var(--infosoft);color:var(--info)}
+.sev-ic .lucide{width:16px;height:16px}
+.list-row b{font-weight:750}.list-row .meta{color:var(--muted);font-size:12.5px}.list-row .r{margin-left:auto;text-align:right;font-size:12px;color:var(--muted);white-space:nowrap}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);font-weight:600}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:0}
+.k-grid{stroke:var(--line2)}.k-tick{fill:#97A09A;font:600 10.5px var(--font)}.k-thr{font:800 10.5px var(--font)}
+.k-donut-v{font:600 24px var(--display);fill:var(--ink)}.k-donut-l{font:700 10.5px var(--font);fill:var(--muted)}
+.k-ring-t{font:800 12px var(--font);fill:var(--ink)}
+/* map */
+.m-map{display:block;width:100%;height:100%}
+.m-bg{fill:#EEF0E6}.m-field{fill:#E3E8D6}.m-field.alt{fill:#EDE6D3}.m-water{fill:none;stroke:#BFD6DE;stroke-width:26;stroke-linecap:round}
+.m-road{fill:none;stroke:#fff;stroke-width:12}.m-track{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:2 7;stroke-linecap:round}
+.m-tree{fill:#CAD6BA}.m-zone-ok{fill:rgba(28,124,84,.09);stroke:#1C7C54;stroke-width:2.4}.m-zone-warn{fill:none;stroke:#C2913A;stroke-width:1.6;stroke-dasharray:8 6}
+.m-zone-no{fill:rgba(180,35,24,.08);stroke:#B42318;stroke-width:2;stroke-dasharray:3 4}
+.m-zlabel{font:800 15px var(--font);fill:#1C7C54;letter-spacing:.02em}.m-zlabel.no{fill:#B42318}
+.m-build rect{fill:#fff;stroke:#BFC6BB}.m-label{font:700 15px var(--font);fill:#5D6762}.m-label.sm{font-size:13px}
+.m-animal .m-dot{fill:#1C7C54;stroke:#fff;stroke-width:3}.m-animal.watch .m-dot{fill:#C2913A}.m-animal.alert .m-dot{fill:#B42318}.m-animal.off .m-dot{fill:#9AA39E}
+.m-pulse{fill:#B42318;opacity:.25;animation:pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(.6);opacity:.45}100%{transform:scale(2.6);opacity:0}}
+.m-alabel{font:800 14px var(--font);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-trail{fill:none;stroke:#B42318;stroke-width:3;stroke-dasharray:7 6}
+.m-vet circle{fill:#1E5AA8;stroke:#fff;stroke-width:3}.m-vet path{stroke:#fff}.m-vet.closed circle{fill:#9AA39E}.m-vnum{font:800 14px var(--font);fill:var(--ink)}
+.m-cover{fill:rgba(30,90,168,.06);stroke:rgba(30,90,168,.35);stroke-dasharray:5 5}.m-farm circle{fill:var(--forest)}.m-farm .m-pulse{fill:var(--emerald)}
+.sn-land{fill:#EEF0E6;stroke:#C9CFC2;stroke-width:1}.sn-river{fill:none;stroke:#BFD6DE;stroke-width:2.5}
+.sn-bubble{fill:rgba(28,124,84,.18);stroke:#1C7C54;stroke-width:1}.sn-label{font:700 8.5px var(--font);fill:#4F5A55}
+.sn-alert{fill:#B42318}.sn-alert-pulse{fill:#B42318;animation:pulse 2s infinite;transform-box:fill-box;transform-origin:center}
+.map-box{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.map-legend{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;gap:12px;font-size:12px;font-weight:700}
+.map-legend span{display:flex;align-items:center;gap:6px}.map-legend i{width:9px;height:9px;border-radius:50%}
+/* specifics */
+.hero{background:linear-gradient(120deg,#0E3B2E 0%,#145440 60%,#1C6A4E 100%);color:#fff;border-radius:18px;padding:26px 28px;position:relative;overflow:hidden;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.hero::after{content:"";position:absolute;right:-60px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(233,215,168,.22),transparent 65%)}
+.hero h1{font:600 28px/1.2 var(--display);letter-spacing:-.02em}.hero p{margin:6px 0 0;color:#CFE0D6}
+.hero .stats{display:flex;gap:28px;margin-left:auto;position:relative;z-index:1}
+.hero .stats div b{display:block;font:600 30px/1 var(--display)}.hero .stats div small{color:#B6CCBF;font-weight:700;font-size:12px}
+.hero .stats .alert b{color:#FFB4A8}
+.callout{display:flex;gap:14px;align-items:center;border-radius:14px;padding:14px 16px;background:var(--dangersoft);border:1px solid #F5CAC4}
+.callout .sev-ic{background:#fff}
+.callout b{font-weight:800}.callout p{margin:2px 0 0;color:var(--ink2);font-size:13px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:13.5px}.kv dt{color:var(--muted);font-weight:600}.kv dd{margin:0;font-weight:700;text-align:right}
+.tl{position:relative;padding-left:22px}.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl div{position:relative;padding:0 0 16px}.tl div::before{content:"";position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--emerald)}
+.tl div.critical::before{border-color:var(--danger)}.tl div.medium::before{border-color:var(--gold)}
+.tl small{display:block;color:var(--muted);font-size:12px}
+.plan{padding:20px;border-radius:14px;border:1px solid var(--line);background:var(--surface);position:relative}
+.plan.feat{border-color:var(--forest);box-shadow:0 0 0 3px var(--sage)}
+.plan .p{font:600 30px/1 var(--display);margin:12px 0 2px}.plan .p small{font:600 13px var(--font);color:var(--muted)}
+.plan .save{position:absolute;top:16px;right:16px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.steps div{padding:14px 14px 0;border-top:3px solid var(--line)}.steps div b{display:block;font-size:13px}.steps div small{color:var(--muted);font-size:12px}
+.steps .s1{border-color:var(--info)}.steps .s2{border-color:var(--gold)}.steps .s3{border-color:var(--warn)}.steps .s4{border-color:var(--danger)}
+.swatch{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.swatch .c{height:76px}.swatch .d{padding:10px 12px;font-size:12px}.swatch .d b{display:block;font-size:13px}.swatch code{color:var(--muted);font-family:ui-monospace,monospace}
+.field{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.input{height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-weight:500;background:var(--surface);color:var(--ink);outline:none}
+.input:focus{border-color:var(--emerald);box-shadow:0 0 0 4px var(--sage)}
+.switch{width:40px;height:24px;border-radius:20px;background:var(--emerald);position:relative;display:inline-block}.switch::after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.section-t{font:600 22px var(--display);margin:34px 0 14px}
+.muted{color:var(--muted)}.mt{margin-top:20px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.split{display:grid;grid-template-columns:380px 1fr;gap:20px}
+.al-item{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line2);cursor:pointer}.al-item.on{background:var(--sage);box-shadow:inset 3px 0 0 var(--forest)}
+.al-item b{font-weight:750;display:block}.al-item small{color:var(--muted)}
+.vet-card{padding:18px}.vet-card h4{font-size:15px}.vet-card .row{margin-top:10px}
+.rssi{display:inline-flex;gap:2px;align-items:flex-end;height:14px}.rssi i{width:3px;background:var(--track);border-radius:1px}.rssi i.on{background:var(--emerald)}
+/* responsive */
+@media (max-width:1180px){.s3{grid-column:span 6}.s4,.s5{grid-column:span 6}.s7,.s8,.s9{grid-column:span 12}.split{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}.side{position:fixed;left:0;top:40px;z-index:20;width:272px;transform:translateX(-100%);transition:transform .25s;box-shadow:var(--shadow-lg)}
+  .side.open{transform:none}.burger{display:grid}.top{padding:12px 16px}.page{padding:20px 16px 40px}.search{display:none}
+  .s3,.s4,.s5,.s6{grid-column:span 12}.hero .stats{margin-left:0}.steps{grid-template-columns:1fr 1fr;row-gap:14px}
+}
+@media (max-width:560px){.ph h1{font-size:24px}.kpi .v{font-size:28px}.hero{padding:20px}.hero .stats{gap:18px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../shared/mock-data.js"></script>
+<script src="../shared/kit.js"></script>
+<script>
+const {fmt,fcfa,i,initials,spark,line,bars,donut,ring,farmMap,senegal,vetMap}=Kit, D=XS;
+const SEV={critical:'Critique',high:'Haute',medium:'Moyenne',info:'Info'};
+const ST={ok:'Normal',watch:'À surveiller',alert:'Alerte',off:'Hors ligne'};
+const CST={online:'En ligne',offline:'Hors ligne',warn:'Batterie faible',alert:'Alerte',stock:'En stock',maint:'Maintenance'};
+const LOGO=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c4 3 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 2-7 6-10Z"/><path d="M12 9v9M9 13l3 2 3-2"/></svg>`;
+const batt=b=>`<span class="batt ${b<15?'low':b<40?'mid':''}"><span class="bar"><i style="width:${b}%"></i></span><span class="num">${b} %</span></span>`;
+const rssi=v=>{if(v==null)return '<span class="muted">—</span>';const n=v>-90?4:v>-96?3:v>-102?2:1;return `<span class="rssi">${[5,8,11,14].map((h,k)=>`<i style="height:${h}px" class="${k<n?'on':''}"></i>`).join('')}</span> <span class="num muted">${v} dBm</span>`};
+
+function shell(space,active,crumb,content){
+  const admin=[['Pilotage'],['admin','layout-dashboard','Tableau de bord'],['alertes','siren','Centre d\'alertes',37],['#','bar-chart-3','Rapports'],['Parc'],['#','users','Éleveurs'],['#','warehouse','Exploitations'],['animaux','paw-print','Animaux & passeports'],['colliers','radio','Colliers IoT'],['Réseau'],['vets','stethoscope','Vétérinaires'],['Revenus'],['abonnements','wallet','Abonnements'],['Système'],['identite','settings','Paramètres']];
+  const farmer=[['Mon exploitation'],['eleveur','home','Accueil'],['animaux','paw-print','Mon cheptel'],['#','map','Carte'],['fiche','heart-pulse','Santé'],['#','fence','Zones & sécurité'],['Services'],['#','stethoscope','Vétérinaires'],['#','wallet','Abonnement'],['#','bell','Notifications',3]];
+  const nav=(space==='admin'?admin:farmer).map(n=>n.length===1?`<div class="nav-g">${n[0]}</div>`:`<a href="${n[0].startsWith('#')?n[0]:'#'+n[0]}" class="${n[0]===active?'on':''}">${i(n[1])}${n[2]}${n[3]?`<span class="cnt">${n[3]}</span>`:''}</a>`).join('');
+  const user=space==='admin'?['AD','Awa Diagne','Super Admin']:['MN','Moussa Ndiaye','Ferme Keur Moussa'];
+  return `<div class="shell"><aside class="side" id="side"><div class="brand"><span class="logo">${LOGO}</span><div><b>Xellou Sam</b><small>Élevage connecté</small></div></div>
+  <div class="space-switch"><a href="#admin" class="${space==='admin'?'on':''}">Administration</a><a href="#eleveur" class="${space!=='admin'?'on':''}">Éleveur</a></div>
+  <nav class="nav">${nav}</nav><div class="side-foot"><span class="av">${user[0]}</span><div><b>${user[1]}</b><small>${user[2]}</small></div></div></aside>
+  <main class="main"><header class="top"><button class="icon-btn burger" onclick="document.getElementById('side').classList.toggle('open')" aria-label="Menu">${i('menu')}</button>
+  <div class="crumb">${crumb}</div><label class="search">${i('search')}<input placeholder="Rechercher un animal, un collier, un éleveur…" aria-label="Rechercher"><span class="kbd">Ctrl K</span></label>
+  <button class="icon-btn" aria-label="Langue">${i('languages')}</button><button class="icon-btn" aria-label="Notifications">${i('bell')}<span class="dot"></span></button></header>
+  <div class="page">${content}</div></main></div>`;
+}
+const kpi=(ic,l,v,unit,delta,sp,color)=>`<div class="card kpi s3"><div class="l"><span class="ic">${i(ic)}</span>${l}</div><div class="v">${v}${unit?`<small>${unit}</small>`:''}</div><div class="m">${delta}</div>${sp?`<div style="margin-top:4px">${spark(sp,{color:color||'var(--c1)',h:34})}</div>`:''}</div>`;
+const alertRow=a=>`<div class="list-row"><span class="sev-ic ${a.sev}">${i(a.icon)}</span><div><b>${a.type}</b><div class="meta">${a.animal} · ${a.farm} · ${a.region}</div></div><div class="r"><span class="badge b-${a.sev}">${SEV[a.sev]}</span><div style="margin-top:6px">il y a ${a.ago}</div></div></div>`;
+
+/* ---------- Écrans ---------- */
+const V={};
+V.identite=()=>shell('admin','identite','Concept 1 · <b>Identité visuelle</b>',`
+<div class="ph"><div><h1>Sahel Premium</h1><p>Concept 1 — AgriTech Premium. Une startup technologique crédible, sobre et rassurante.</p></div></div>
+<div class="grid"><div class="card s7"><div class="card-b"><h3 style="font:600 20px var(--display)">Philosophie</h3>
+<p class="muted" style="margin:8px 0 0">Le calme d'un outil haut de gamme : beaucoup d'air, une hiérarchie typographique affirmée, et une seule couleur forte par écran. Le vert forêt ancre l'univers agricole, l'or du mil récolté signale la valeur (revenus, animaux de prix), le rouge est réservé aux urgences. Les chiffres clés sont composés en serif (Fraunces) pour une signature éditoriale qui distingue Xellou Sam des tableaux de bord génériques.</p>
+<ul class="muted" style="margin:12px 0 0;padding-left:18px;line-height:1.8"><li>Navigation latérale groupée par intention (Pilotage, Parc, Réseau, Revenus)</li><li>Cartes blanches à bord fin, ombre minimale, rayon 14 px</li><li>Une couleur = un sens : vert normal · or attention · rouge urgence · bleu info</li><li>Statuts toujours doublés : pastille + mot</li></ul></div></div>
+<div class="card s5"><div class="card-b"><h3 style="font:600 20px var(--display)">Typographie</h3>
+<div style="font:600 44px/1 var(--display);letter-spacing:-.02em;margin-top:14px">2 318 <span style="font-size:16px;color:var(--muted);font-family:var(--font)">animaux</span></div><div class="muted" style="font-size:12px;margin:4px 0 14px">Fraunces 600 — titres & chiffres clés</div>
+<div style="font-weight:800;font-size:18px">Manrope — Interface</div><div class="muted">Regular 400 · Medium 500 · Bold 700 · ExtraBold 800. Chiffres tabulaires pour les tableaux.</div>
+<div style="font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8C958F;margin-top:12px">Libellé de section · 11,5 px</div></div></div></div>
+<h2 class="section-t">Palette</h2>
+<div class="grid">${[['Forêt','#0E3B2E','Primaire, navigation'],['Émeraude','#1C7C54','Données, état normal'],['Sauge','#E5EEE7','Surfaces actives'],['Or du mil','#C2913A','Accent, valeur, attention'],['Encre','#0F1A16','Texte'],['Toile','#F6F5F1','Fond'],['Alerte','#B42318','Urgences'],['Info','#1E5AA8','Informations']].map(c=>`<div class="swatch s3"><div class="c" style="background:${c[1]}"></div><div class="d"><b>${c[0]}</b><code>${c[1]}</code> · ${c[2]}</div></div>`).join('')}</div>
+<h2 class="section-t">Composants</h2>
+<div class="grid"><div class="card s6"><div class="card-h"><h3>Boutons</h3></div><div class="card-b"><div class="row"><button class="btn pri">${i('plus')}Ajouter un animal</button><button class="btn">${i('download')}Exporter</button><button class="btn gold">${i('wallet')}Recharger</button><button class="btn ghost">Annuler</button><button class="btn danger">${i('shield-alert')}Déclarer volé</button></div><div class="row mt"><button class="btn pri sm">Petit</button><button class="btn pri">Moyen</button><button class="btn pri lg">Grand · 48 px</button></div></div></div>
+<div class="card s6"><div class="card-h"><h3>Statuts & badges</h3></div><div class="card-b"><div class="row"><span class="badge b-ok">Normal</span><span class="badge b-watch">À surveiller</span><span class="badge b-critical">Critique</span><span class="badge b-high">Haute</span><span class="badge b-info">Info</span><span class="badge b-off">Hors ligne</span></div><div class="row mt"><span class="chip on">Tous <span class="n">14</span></span><span class="chip">Ovins <span class="n">9</span></span><span class="chip">${i('filter')}Filtres</span></div></div></div>
+<div class="card s6"><div class="card-h"><h3>Formulaires</h3></div><div class="card-b"><div class="grid" style="gap:14px"><label class="field s6">Nom de l'animal<input class="input" value="Teranga"></label><label class="field s6">Race<select class="input"><option>Ladoum</option><option>Touabire</option></select></label><label class="field s12">Rayon de la zone (m)<input class="input" value="200"></label><div class="s12 row"><span class="switch"></span><span style="font-weight:700">Alertes SMS activées</span></div></div></div></div>
+<div class="card s6"><div class="card-h"><h3>Graphique</h3><span class="sub">Température 24 h · seuil CDC</span></div><div class="card-b">${line({series:[{values:D.farmer.tempDay,color:'var(--c1)',fill:true}],labels:D.labels.hours,h:170,min:38.2,max:40.6,thr:{v:39.5,label:'Seuil fièvre 39,5 °C'},fmtY:v=>v.toFixed(1)+'°'})}</div></div>
+<div class="card s8"><div class="card-h"><h3>Tableau</h3></div><div class="card-b" style="padding:12px 0 0"><table class="t"><thead><tr><th>Animal</th><th>Race</th><th>Santé</th><th>Batterie</th></tr></thead><tbody>${D.animals.slice(0,3).map(a=>`<tr><td><div class="who"><span class="av ${a.species}">${initials(a.name)}</span><div><b>${a.name}</b><small>${a.id}</small></div></div></td><td>${a.breed}</td><td><span class="badge b-${a.status}">${ST[a.status]}</span></td><td>${batt(a.bat)}</td></tr>`).join('')}</tbody></table></div></div>
+<div class="card s4"><div class="card-h"><h3>Icônes</h3><span class="sub">Lucide · trait 1,75</span></div><div class="card-b"><div class="row" style="gap:16px;color:var(--forest)">${['thermometer','activity','map-pin','radio','battery-medium','shield-alert','scissors','fence','stethoscope','syringe','wallet','bell'].map(n=>i(n)).join('')}</div></div></div></div>`);
+
+V.admin=()=>{const A=D.admin;return shell('admin','admin','Administration · <b>Tableau de bord</b>',`
+<div class="ph"><div><h1>Bonjour Awa</h1><p>Samedi 5 décembre 2026 · Vue d'ensemble de la plateforme</p></div><div class="acts"><button class="btn">${i('calendar')}30 derniers jours</button><button class="btn pri">${i('download')}Rapport mensuel</button></div></div>
+<div class="grid">
+${kpi('users','Éleveurs actifs',fmt(A.breeders),'',`<span class="delta">${i('trending-up')}+${A.breedersDelta} %</span> vs novembre`,[300,318,331,349,362,377,391,412])}
+${kpi('paw-print','Animaux suivis',fmt(A.animals),'',`<span class="delta">${i('trending-up')}+${A.animalsDelta} %</span> · ${fmt(A.farms)} exploitations`,A.growth)}
+${kpi('radio','Colliers connectés',fmt(A.online),`/ ${fmt(A.animals)}`,`<span class="delta down">${fmt(A.offline)} hors ligne</span> 95,1 % en ligne`,[94.2,94.8,95.4,95.0,95.6,94.9,95.1],'var(--c3)')}
+${kpi('wallet','Revenu récurrent (MRR)','4,38','M FCFA',`<span class="delta">${i('trending-up')}+${A.mrrDelta} %</span> encaissé 3,92 M`,A.revenue,'var(--c2)')}
+<div class="card s8"><div class="card-h"><h3>Croissance du parc</h3><span class="sub">Animaux équipés · 12 mois</span><div class="r"><span class="chip on">Animaux</span><span class="chip">Revenus</span></div></div><div class="card-b">${line({series:[{values:A.growth,color:'var(--c1)',fill:true,end:true}],labels:D.labels.months,h:230,min:0,max:2500,xEvery:1})}</div></div>
+<div class="card s4"><div class="card-h"><h3>Santé des abonnements</h3></div><div class="card-b"><div style="display:flex;justify-content:center">${donut([{v:A.subs.active,color:'#1C7C54'},{v:A.subs.reminder,color:'#6E93B5'},{v:A.subs.degraded,color:'#C2913A'},{v:A.subs.suspended,color:'#B42318'}],{size:172,stroke:20,center:'88 %',sub:'à jour'})}</div>
+<div style="display:grid;gap:9px;margin-top:16px;font-size:13px">${[['#1C7C54','Actifs',A.subs.active],['#6E93B5','En rappel (J‑3 → J)',A.subs.reminder],['#C2913A','Mode dégradé (J+5)',A.subs.degraded],['#B42318','SIM suspendue (J+10)',A.subs.suspended]].map(r=>`<div class="row" style="justify-content:space-between"><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:${r[0]};margin-right:8px"></i>${r[1]}</span><b class="num">${fmt(r[2])}</b></div>`).join('')}</div></div></div>
+<div class="card s5"><div class="card-h"><h3>Alertes prioritaires</h3><span class="badge b-critical">${A.critical} critiques</span><div class="r"><a class="btn sm ghost" href="#alertes">Tout voir ${i('chevron-right')}</a></div></div><div class="card-b" style="padding-top:6px">${D.alerts.slice(0,5).map(alertRow).join('')}</div></div>
+<div class="card s4"><div class="card-h"><h3>Répartition</h3><span class="sub">Colliers par région</span></div><div class="card-b">${senegal({regions:A.regions,alerts:true})}<div class="legend" style="margin-top:8px"><span><i style="background:rgba(28,124,84,.35)"></i>Densité de colliers</span><span><i style="background:#B42318;border-radius:50%"></i>≥ 5 alertes</span></div></div></div>
+<div class="card s3"><div class="card-h"><h3>Activité récente</h3></div><div class="card-b">${D.activity.slice(0,5).map(a=>`<div class="list-row"><span class="sev-ic info" style="width:30px;height:30px">${i(a.icon)}</span><div style="font-size:13px">${a.text}<div class="meta">il y a ${a.ago}</div></div></div>`).join('')}</div></div>
+<div class="card s12"><div class="card-h"><h3>État de la flotte</h3><span class="sub">Batterie, connectivité et firmware</span><div class="r"><a class="btn sm" href="#colliers">Supervision IoT ${i('arrow-up-right')}</a></div></div><div class="card-b"><div class="grid">
+<div class="s4"><div class="muted" style="font-weight:700;font-size:12.5px;margin-bottom:6px">Niveau de batterie</div>${bars({values:A.battery.map(b=>b.v),labels:A.battery.map(b=>b.l),h:160,color:'var(--c1)'})}</div>
+<div class="s5"><div class="muted" style="font-weight:700;font-size:12.5px;margin-bottom:6px">Messages reçus · 24 h</div>${line({series:[{values:A.uplinks24,color:'var(--c3)',fill:true}],labels:D.labels.hours,h:160,min:400,max:1000,xEvery:4})}</div>
+<div class="s3" style="display:grid;gap:14px;align-content:start">${[['Firmware 1.4.2 (à jour)',86,'var(--c1)'],['Charge solaire active',78,'var(--c2)'],['Sangles intègres',99.6,'var(--c1)']].map(r=>`<div class="row" style="flex-wrap:nowrap">${ring(Math.round(r[1]),{size:54,stroke:6,color:r[2]})}<div><b style="font-size:13.5px">${r[0]}</b><div class="muted" style="font-size:12px">${r[1]} % du parc</div></div></div>`).join('')}</div>
+</div></div></div></div>`)};
+
+V.eleveur=()=>{const F=D.farmer;const alerts=D.alerts.filter(a=>a.breeder==='Moussa Ndiaye');return shell('farmer','eleveur','Ferme Keur Moussa · <b>Accueil</b>',`
+<div class="hero"><div style="position:relative;z-index:1"><div style="font-size:12.5px;font-weight:700;color:#E9D7A8;letter-spacing:.06em;text-transform:uppercase">Ferme Keur Moussa · Pout</div><h1>Bonjour Moussa, 2 animaux ont besoin de vous.</h1><p>10 animaux vont bien · dernière synchronisation il y a 1 min</p><div class="row" style="margin-top:16px"><a class="btn gold" href="#fiche">${i('stethoscope')}Voir Teranga</a><a class="btn" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;box-shadow:none" href="#alertes">${i('scissors')}Alerte sangle · Bamba</a></div></div>
+<div class="stats"><div><b>14</b><small>Animaux</small></div><div><b>10</b><small>En bonne santé</small></div><div class="alert"><b>2</b><small>Alertes</small></div><div><b>18 j</b><small>Crédit restant</small></div></div></div>
+<div class="grid mt">
+<div class="card s8"><div class="card-h"><h3>Carte du troupeau</h3><span class="sub">Positions en temps réel</span><div class="r"><span class="chip on">Carte</span><span class="chip">Satellite</span></div></div><div class="card-b"><div class="map-box" style="height:440px">${farmMap({animals:D.animals,labels:true,trail:true})}<div class="map-legend"><span><i style="background:#1C7C54"></i>Normal</span><span><i style="background:#C2913A"></i>À surveiller</span><span><i style="background:#B42318"></i>Alerte</span><span><i style="background:#9AA39E"></i>Hors ligne</span></div></div></div></div>
+<div class="s4" style="display:grid;gap:20px;align-content:start">
+<div class="card"><div class="card-h"><h3>Alertes récentes</h3></div><div class="card-b" style="padding-top:4px">${alerts.slice(0,4).map(a=>`<div class="list-row"><span class="sev-ic ${a.sev}">${i(a.icon)}</span><div><b>${a.animal}</b><div class="meta">${a.type}</div></div><div class="r">${a.ago}</div></div>`).join('')}</div></div>
+<div class="card"><div class="card-h"><h3>Mon abonnement</h3><span class="badge b-ok">Actif</span></div><div class="card-b"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><div style="font:600 30px var(--display)">18 jours</div><div class="muted" style="font-size:12.5px">Prochaine échéance le ${F.nextDue}</div></div>${ring(60,{size:58,stroke:6,color:'var(--c2)',text:'18 j'})}</div><div class="muted" style="font-size:12.5px;margin:12px 0">Grande ferme · 14 × 1 800 = <b style="color:var(--ink)">25 200 FCFA / mois</b></div><button class="btn gold" style="width:100%;justify-content:center">${i('smartphone')}Recharger avec Wave ou Orange Money</button></div></div></div>
+<div class="card s4"><div class="card-h"><h3>Santé du troupeau</h3></div><div class="card-b"><div class="row" style="flex-wrap:nowrap;gap:18px">${donut([{v:10,color:'#1C7C54'},{v:2,color:'#C2913A'},{v:2,color:'#B42318'}],{size:120,stroke:14,center:'10/14',sub:'normaux'})}<div style="display:grid;gap:8px;font-size:13px;flex:1"><div class="row" style="justify-content:space-between"><span class="badge b-ok">Normal</span><b>10</b></div><div class="row" style="justify-content:space-between"><span class="badge b-watch">À surveiller</span><b>2</b></div><div class="row" style="justify-content:space-between"><span class="badge b-alert">Alerte</span><b>2</b></div></div></div><div class="muted" style="font-size:12.5px;margin-top:14px;font-weight:700">Rumination moyenne · 7 jours</div>${spark(F.herdRum7,{h:44,color:'var(--c1)',dot:true})}</div></div>
+<div class="card s5"><div class="card-h"><h3>Mes animaux</h3><div class="r"><a class="btn sm ghost" href="#animaux">Tout voir ${i('chevron-right')}</a></div></div><div class="card-b" style="padding:10px 0 4px"><table class="t"><tbody>${D.animals.filter(a=>a.status!=='ok').concat(D.animals.filter(a=>a.status==='ok').slice(0,2)).map(a=>`<tr><td><div class="who"><span class="av ${a.species}">${initials(a.name)}</span><div><b>${a.name}</b><small>${a.breed}</small></div></div></td><td><span class="badge b-${a.status}">${ST[a.status]}</span></td><td class="num">${a.temp?a.temp.toFixed(1)+' °C':'—'}</td></tr>`).join('')}</tbody></table></div></div>
+<div class="card s3"><div class="card-h"><h3>Mes colliers</h3></div><div class="card-b"><div style="display:grid;gap:12px">${[['radio','En ligne','13 / 14','ok'],['battery-low','Batterie < 15 %','1','watch'],['wifi-off','Hors ligne','1','off'],['scissors','Sangle rompue','1','alert']].map(r=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="row" style="flex-wrap:nowrap">${i(r[0])}<span style="font-weight:600">${r[1]}</span></span><span class="badge b-${r[3]}">${r[2]}</span></div>`).join('')}</div></div></div>
+</div>`)};
+
+V.animaux=()=>shell('farmer','animaux','Ferme Keur Moussa · <b>Mon cheptel</b>',`
+<div class="ph"><div><h1>Mon cheptel</h1><p>14 animaux équipés · 9 ovins, 3 bovins, 2 caprins</p></div><div class="acts"><button class="btn">${i('download')}Exporter</button><button class="btn pri">${i('plus')}Ajouter un animal</button></div></div>
+<div class="row" style="margin-bottom:16px"><span class="chip on">Tous <span class="n">14</span></span><span class="chip">Ovins <span class="n">9</span></span><span class="chip">Bovins <span class="n">3</span></span><span class="chip">Caprins <span class="n">2</span></span><span class="chip">À surveiller <span class="n">4</span></span><label class="search" style="margin-left:auto;display:flex">${i('search')}<input placeholder="Nom, ID, RFID…"></label></div>
+<div class="card"><div class="t-wrap"><table class="t"><thead><tr><th>Animal</th><th>Race · sexe</th><th>Santé</th><th>Température</th><th>Rumination</th><th>Batterie</th><th>Dernier signal</th><th>Collier</th><th></th></tr></thead><tbody>
+${D.animals.map(a=>`<tr><td><a class="who" href="#fiche"><span class="av ${a.species}">${initials(a.name)}</span><div><b>${a.name}</b><small>${a.id}</small></div></a></td><td>${a.breed}<div class="muted" style="font-size:12px">${a.sex} · ${a.age}</div></td><td><span class="badge b-${a.status}">${ST[a.status]}</span></td>
+<td class="num" style="${a.temp>39.5?'color:var(--danger);font-weight:800':''}">${a.temp?a.temp.toFixed(1)+' °C':'—'}</td><td class="num">${a.rumDelta==null?'—':`<span style="color:${a.rumDelta<=-30?'var(--danger)':a.rumDelta<-10?'var(--warn)':'var(--ink2)'};font-weight:700">${a.rumDelta>0?'+':''}${a.rumDelta} %</span>`}</td>
+<td>${batt(a.bat)}</td><td class="muted">${a.seen}</td><td class="muted num">${a.collar}</td><td><button class="icon-btn" style="width:32px;height:32px" aria-label="Actions">${i('more-horizontal')}</button></td></tr>`).join('')}</tbody></table></div></div>`);
+
+V.fiche=()=>{const a=D.animals[1],F=D.farmer;return shell('farmer','fiche','Mon cheptel · <b>Teranga</b>',`
+<div class="card" style="padding:22px;display:flex;gap:20px;align-items:center;flex-wrap:wrap"><span class="av ovin" style="width:76px;height:76px;font-size:24px;border-radius:20px">TE</span>
+<div><div class="row"><h1 style="font:600 28px var(--display)">Teranga</h1><span class="badge b-alert">Alerte critique</span></div><div class="muted" style="margin-top:4px">Ladoum · Brebis · 2 ans · ${a.id} · RFID ${a.rfid}</div></div>
+<div class="acts row" style="margin-left:auto"><button class="btn">${i('map-pin')}Localiser</button><button class="btn">${i('lightbulb')}Allumer la LED</button><button class="btn">${i('volume-2')}Haut-parleur</button><button class="btn danger">${i('shield-alert')}Déclarer volé</button></div></div>
+<div class="callout mt"><span class="sev-ic critical">${i('thermometer')}</span><div><b>Fièvre + immobilité : 40,2 °C depuis 47 min, rumination −38 %</b><p>Le croisement température / mouvement déclenche une alerte vétérinaire prioritaire. 3 vétérinaires sont disponibles maintenant.</p></div><button class="btn danger solid" style="margin-left:auto">${i('phone')}Appeler Dr Diallo · 6,2 km</button></div>
+<div class="tabs mt"><a class="on">Santé</a><a>Passeport</a><a>Localisation</a><a>Carnet sanitaire</a><a>Historique</a></div>
+<div class="grid">
+<div class="s8" style="display:grid;gap:20px">
+<div class="card"><div class="card-h"><h3>Température corporelle</h3><span class="sub">Dernières 24 h · sonde TMP117</span><div class="r"><span class="chip on">24 h</span><span class="chip">7 j</span><span class="chip">30 j</span></div></div><div class="card-b">${line({series:[{values:F.tempDay,color:'var(--danger)',fill:true,end:true}],labels:D.labels.hours,h:220,min:38.2,max:40.6,thr:{v:39.5,label:'Seuil fièvre 39,5 °C',color:'var(--gold)'},fmtY:v=>v.toFixed(1)+'°'})}</div></div>
+<div class="grid" style="gap:20px"><div class="card s7"><div class="card-h"><h3>Rumination</h3><span class="sub">Minutes / jour · moyenne 460</span></div><div class="card-b">${bars({values:F.rum7,labels:D.labels.days7,h:170,color:'var(--c1)',hi:6,max:520})}</div></div>
+<div class="card s5"><div class="card-h"><h3>Activité 24 h</h3></div><div class="card-b">${bars({values:F.act24,h:170,color:'var(--c3)',gap:.2,radius:2,ticks:2})}<div class="muted" style="font-size:12px;margin-top:6px">Quasi-immobilité depuis 04 h 00</div></div></div></div>
+<div class="card"><div class="card-h"><h3>Carnet sanitaire</h3><div class="r"><button class="btn sm">${i('plus')}Ajouter</button></div></div><div class="card-b" style="padding:10px 0 0"><table class="t"><thead><tr><th>Date</th><th>Type</th><th>Produit / acte</th><th>Par</th><th>Prochaine échéance</th></tr></thead><tbody>${D.health.map(h=>`<tr><td class="num">${h.date}</td><td><span class="badge ${h.type==='Vaccin'?'b-ok':h.type==='Traitement'?'b-watch':'b-info'}">${h.type}</span></td><td style="font-weight:700">${h.label}</td><td class="muted">${h.by}</td><td class="num">${h.next}</td></tr>`).join('')}</tbody></table></div></div></div>
+<div class="s4" style="display:grid;gap:20px;align-content:start">
+<div class="card"><div class="card-h"><h3>Passeport numérique</h3><span class="badge b-ok">Vérifié</span></div><div class="card-b"><dl class="kv"><dt>Propriétaire</dt><dd>Moussa Ndiaye</dd><dt>Naissance</dt><dd>02/09/2024</dd><dt>Père · Mère</dt><dd>Serigne · Sokhna</dd><dt>Poids</dt><dd>78 kg</dd><dt>Valeur estimée</dt><dd>${fcfa(a.value)}</dd><dt>Statut</dt><dd style="color:var(--ok)">Actif</dd></dl><div class="row mt"><button class="btn sm">${i('qr-code')}QR code</button><button class="btn sm">${i('file-text')}PDF officiel</button><button class="btn sm">${i('repeat')}Transférer</button></div></div></div>
+<div class="card"><div class="card-h"><h3>Collier C-1043</h3><span class="badge b-online">En ligne</span></div><div class="card-b"><dl class="kv"><dt>Batterie</dt><dd>${batt(64)}</dd><dt>Charge solaire</dt><dd>Active</dd><dt>Signal LoRa</dt><dd>${rssi(-88)}</dd><dt>Sangle</dt><dd style="color:var(--ok)">Intègre</dd><dt>Fermoir</dt><dd>Verrouillé</dd><dt>Dernier message</dt><dd>il y a 2 min</dd></dl></div></div>
+<div class="card"><div class="card-h"><h3>Derniers événements</h3></div><div class="card-b"><div class="tl">${D.timeline.map(t=>`<div class="${t.sev}"><b style="font-size:13px">${t.text}</b><small>${t.ago}</small></div>`).join('')}</div></div></div></div></div>`)};
+
+V.colliers=()=>shell('admin','colliers','Parc · <b>Colliers IoT</b>',`
+<div class="ph"><div><h1>Supervision des colliers</h1><p>2 318 colliers déployés · 46 en stock · réseau LoRa 868 MHz</p></div><div class="acts"><button class="btn">${i('cpu')}Déployer un firmware</button><button class="btn pri">${i('plus')}Enregistrer des colliers</button></div></div>
+<div class="grid">
+${kpi('radio','En ligne','2 204','',`<span class="delta">95,1 %</span> du parc`,[2101,2120,2150,2160,2181,2190,2204])}
+${kpi('wifi-off','Hors ligne > 1 h','114','',`<span class="delta down">+8</span> depuis hier`,[96,101,99,104,110,106,114],'var(--danger)')}
+${kpi('battery-low','Batterie < 15 %','47','',`Seuil CDC : 15 %`,[52,50,49,51,48,46,47],'var(--c2)')}
+${kpi('scissors','Incidents sécurité','3','',`2 sangles · 1 fermoir`,[1,0,2,1,0,1,3],'var(--danger)')}
+<div class="card s12"><div class="card-h"><h3>Parc de colliers</h3><div class="r"><span class="chip on">Tous</span><span class="chip">Alertes <span class="n">2</span></span><span class="chip">Batterie faible <span class="n">2</span></span><span class="chip">Hors ligne <span class="n">1</span></span><span class="chip">${i('filter')}Firmware</span></div></div><div class="card-b" style="padding:14px 0 0"><div class="t-wrap"><table class="t"><thead><tr><th>Collier</th><th>Animal · éleveur</th><th>État</th><th>Batterie</th><th>Solaire</th><th>Signal</th><th>Dernier message</th><th>Sangle</th><th>Fermoir</th><th>Firmware</th><th></th></tr></thead><tbody>
+${D.collars.map(c=>`<tr><td><b class="num">${c.id}</b></td><td>${c.animal}<div class="muted" style="font-size:12px">${c.breeder}</div></td><td><span class="badge b-${c.state}">${CST[c.state]}</span></td><td>${batt(c.bat)}</td><td class="muted">${c.solar}</td><td>${rssi(c.rssi)}</td><td class="muted">${c.last}</td><td style="${c.strap==='Rompue'?'color:var(--danger);font-weight:800':''}">${c.strap}</td><td style="${c.lock==='Forcé'?'color:var(--danger);font-weight:800':''}">${c.lock}</td><td class="num muted">${c.fw}</td><td><button class="btn sm ghost">${i('more-horizontal')}</button></td></tr>`).join('')}</tbody></table></div></div></div></div>`);
+
+V.alertes=()=>{const a=D.alerts[0];return shell('admin','alertes','Pilotage · <b>Centre d\'alertes</b>',`
+<div class="ph"><div><h1>Centre d'alertes</h1><p>37 alertes ouvertes · temps moyen de prise en charge 6 min</p></div><div class="acts"><button class="btn">${i('history')}Historique</button><button class="btn">${i('settings-2')}Règles & seuils</button></div></div>
+<div class="row" style="margin-bottom:16px"><span class="chip on">Toutes <span class="n">37</span></span><span class="chip">Critiques <span class="n">4</span></span><span class="chip">Hautes <span class="n">11</span></span><span class="chip">Moyennes <span class="n">22</span></span><span class="chip">Sanitaires</span><span class="chip">Sécurité</span><span class="chip">Techniques</span></div>
+<div class="split"><div class="card" style="overflow:hidden">${D.alerts.map((x,k)=>`<div class="al-item ${k===0?'on':''}"><span class="sev-ic ${x.sev}">${i(x.icon)}</span><div style="min-width:0;flex:1"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${x.type}</b><small>${x.ago}</small></div><small>${x.animal} · ${x.farm} · ${x.region}</small><div class="row" style="margin-top:6px"><span class="badge b-${x.sev}">${SEV[x.sev]}</span><span class="badge b-off">${x.status}</span></div></div></div>`).join('')}</div>
+<div class="card"><div class="card-b" style="padding:22px"><div class="row"><span class="sev-ic critical" style="width:44px;height:44px">${i('scissors')}</span><div><div class="row"><h2 style="font:600 22px var(--display)">${a.type}</h2><span class="badge b-critical">Critique</span></div><div class="muted">${a.id} · déclenchée il y a ${a.ago} · ${a.detail}</div></div></div>
+<div class="map-box mt" style="height:280px">${farmMap({animals:[D.animals[10]],trail:true,labels:true})}<div class="map-legend"><span><i style="background:#B42318"></i>Dernière position · 14.7531, -17.0412</span></div></div>
+<div class="grid mt"><div class="s6"><dl class="kv"><dt>Animal</dt><dd>Bamba · Touabire</dd><dt>Collier</dt><dd>C-1052</dd><dt>Éleveur</dt><dd>Moussa Ndiaye</dd><dt>Téléphone</dt><dd>+221 77 100 20 30</dd></dl></div><div class="s6"><dl class="kv"><dt>Distance hors zone</dt><dd>1,8 km</dd><dt>Vitesse</dt><dd>5 km/h</dd><dt>Notifications</dt><dd>Push · SMS · Appel</dd><dt>Assignée à</dt><dd>Non assignée</dd></dl></div></div>
+<h3 style="margin:22px 0 10px;font-size:14px">Suivi</h3><div class="tl"><div class="critical"><b style="font-size:13px">Rupture de la boucle conductrice détectée</b><small>09:41:07 · interruption GPIO</small></div><div><b style="font-size:13px">Push + SMS envoyés à l'éleveur</b><small>09:41:12</small></div><div><b style="font-size:13px">Position mise à jour · suivi rapproché activé</b><small>09:43:30</small></div></div>
+<div class="row mt"><button class="btn pri">${i('user-check')}M'assigner</button><button class="btn">${i('phone')}Appeler l'éleveur</button><button class="btn danger">${i('shield-alert')}Passer en statut VOLÉ</button><button class="btn ghost" style="margin-left:auto">Clore l'alerte</button></div></div></div></div>`)};
+
+V.vets=()=>shell('admin','vets','Réseau · <b>Vétérinaires</b>',`
+<div class="ph"><div><h1>Vétérinaires partenaires</h1><p>38 praticiens · 11 de garde cette nuit · 8 régions couvertes</p></div><div class="acts"><button class="btn">${i('upload')}Importer</button><button class="btn pri">${i('plus')}Ajouter un vétérinaire</button></div></div>
+<div class="grid"><div class="s7" style="display:grid;gap:14px;grid-template-columns:1fr 1fr;align-content:start">${D.vets.map((v,k)=>`<div class="card vet-card"><div class="row" style="flex-wrap:nowrap"><span class="av" style="background:linear-gradient(135deg,#1E5AA8,#123A6E)">${initials(v.name.replace('Dr ',''))}</span><div style="min-width:0"><h4>${v.name}</h4><div class="muted" style="font-size:12.5px">${v.cabinet}</div></div></div>
+<div class="row"><span class="badge ${v.open==='Fermé'?'b-off':'b-ok'}">${v.open} · ${v.until}</span>${v.night?'<span class="badge b-info">Garde de nuit</span>':''}</div>
+<dl class="kv" style="margin-top:12px;font-size:12.5px"><dt>Spécialité</dt><dd>${v.spec}</dd><dt>Langues</dt><dd>${v.langs.join(', ')}</dd><dt>Note · réponse</dt><dd>★ ${v.rating} · ${v.resp}</dd><dt>Consultation</dt><dd>${v.fee}</dd></dl>
+<div class="row"><button class="btn sm">${i('phone')}Appeler</button><button class="btn sm">${i('message-circle')}WhatsApp</button><button class="btn sm ghost" style="margin-left:auto">${i('pencil')}</button></div></div>`).join('')}</div>
+<div class="card s5"><div class="card-h"><h3>Zones de couverture</h3><span class="sub">Thiès</span></div><div class="card-b"><div class="map-box" style="height:420px">${vetMap({vets:D.vets})}<div class="map-legend"><span><i style="background:#1E5AA8"></i>Ouvert / garde</span><span><i style="background:#9AA39E"></i>Fermé</span></div></div></div></div></div>`);
+
+V.abonnements=()=>{const S=D.admin.subs;return shell('admin','abonnements','Revenus · <b>Abonnements & paiements</b>',`
+<div class="ph"><div><h1>Abonnements & paiements</h1><p>Prépaiement par crédit-jours · Wave & Orange Money</p></div><div class="acts"><button class="btn">${i('download')}Exporter</button><button class="btn pri">${i('send')}Relancer les retards</button></div></div>
+<div class="grid">
+${kpi('check-circle-2','Abonnements actifs',fmt(S.active),'',`88 % du parc`,[1700,1780,1850,1910,1970,2010,2041])}
+${kpi('bell-ring','En rappel',fmt(S.reminder),'',`J‑3 → J`,[80,85,90,88,94,92,96],'var(--c3)')}
+${kpi('gauge','Mode dégradé',fmt(S.degraded),'',`Depuis J+5`,[90,96,101,108,104,110,112],'var(--c2)')}
+${kpi('ban','SIM suspendue',fmt(S.suspended),'',`Depuis J+10`,[50,55,61,58,64,66,69],'var(--danger)')}
+<div class="card s12"><div class="card-h"><h3>Cycle de recouvrement</h3><span class="sub">Règles du cahier des charges — calendrier de rappel à unifier (voir Livrable 3, R‑12)</span></div><div class="card-b"><div class="steps"><div class="s1"><b>J‑3 → J</b><small>Rappels SMS, push et vocal avec lien de paiement</small></div><div class="s2"><b>J+5 · Mode dégradé</b><small>Graphiques santé et TinyML désactivés, GPS conservé</small></div><div class="s3"><b>J+10 · Suspension</b><small>Ligne IoT suspendue chez l'opérateur</small></div><div class="s4" style="border-color:var(--emerald)"><b>Régularisation</b><small>Réactivation des services en moins de 30 s</small></div></div></div></div>
+<div class="s12"><h2 class="section-t" style="margin-top:6px">Grille tarifaire</h2><div class="grid">${D.plans.map((p,k)=>`<div class="plan s3 ${k===2?'feat':''}">${p.save?`<span class="badge b-ok save">${p.save}</span>`:''}<b>${p.name}</b><div class="muted" style="font-size:12.5px">${p.range}</div><div class="p">${fmt(p.month)} <small>FCFA / animal / mois</small></div><div class="muted" style="font-size:12.5px">${fmt(p.year)} FCFA / an</div><button class="btn sm mt" style="width:100%;justify-content:center">${i('pencil')}Modifier</button></div>`).join('')}</div></div>
+<div class="card s5"><div class="card-h"><h3>Encaissements</h3><span class="sub">M FCFA / mois</span></div><div class="card-b">${bars({values:D.admin.revenue,labels:D.labels.months,h:220,color:'var(--c2)',hi:11,fmtY:v=>v.toFixed(1)})}</div></div>
+<div class="card s7"><div class="card-h"><h3>Derniers paiements</h3></div><div class="card-b" style="padding:12px 0 0"><div class="t-wrap"><table class="t"><thead><tr><th>Référence</th><th>Client</th><th>Moyen</th><th>Montant</th><th>Statut</th><th>Date</th></tr></thead><tbody>${D.payments.map(p=>`<tr><td class="num muted">${p.ref}</td><td style="font-weight:700">${p.who}</td><td>${p.method}</td><td class="num" style="font-weight:800">${fcfa(p.amount)}</td><td><span class="badge ${p.status==='Confirmé'?'b-ok':p.status==='Échoué'?'b-critical':'b-watch'}">${p.status}</span></td><td class="muted num">${p.date}</td></tr>`).join('')}</tbody></table></div></div></div></div>`)};
+
+Kit.boot({home:'../index.html',name:'Concept 1 — Sahel Premium',defaultIndex:1,routes:{
+  identite:{label:'Identité visuelle',render:V.identite},admin:{label:'Admin · Tableau de bord',render:V.admin},eleveur:{label:'Éleveur · Tableau de bord',render:V.eleveur},
+  animaux:{label:'Éleveur · Cheptel',render:V.animaux},fiche:{label:'Éleveur · Fiche animal',render:V.fiche},colliers:{label:'Admin · Colliers IoT',render:V.colliers},
+  alertes:{label:'Admin · Alertes',render:V.alertes},vets:{label:'Admin · Vétérinaires',render:V.vets},abonnements:{label:'Admin · Abonnements',render:V.abonnements}}});
+</script>
+</body>
+</html>

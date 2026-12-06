@@ -1,0 +1,64 @@
+{
+  "app": {
+    "name": "Xellou Sam",
+    "farm": "Ferme Keur Moussa",
+    "admin": "Administration",
+    "demo": "Données de démonstration"
+  },
+  "nav": {
+    "home": "Accueil",
+    "animals": "Mes bêtes",
+    "map": "Carte",
+    "vet": "Vétérinaire",
+    "pay": "Payer",
+    "language": "Langue",
+    "help": "Appeler l'aide",
+    "alerts": "Alertes",
+    "menu": "Menu"
+  },
+  "admin": {
+    "dashboard": "Tableau de bord",
+    "alerts": "Alertes",
+    "breeders": "Éleveurs",
+    "animals": "Animaux",
+    "collars": "Colliers",
+    "vets": "Vétérinaires",
+    "subscriptions": "Abonnements",
+    "reports": "Rapports",
+    "settings": "Paramètres",
+    "search": "Animal, collier, éleveur…",
+    "role": "Super Admin"
+  },
+  "status": { "ok": "Va bien", "watch": "À surveiller", "alert": "Urgent", "off": "Pas de signal" },
+  "listen": "Écouter",
+  "language": {
+    "title": "Choisissez votre langue",
+    "hint": "Touchez le haut-parleur pour écouter.",
+    "listenTo": "Écouter {{name}}",
+    "pending": "Traduction en préparation : l'application s'affiche en français pour le moment."
+  },
+  "home": {
+    "needYou_one": "{{count}} bête a besoin de vous",
+    "needYou_other": "{{count}} bêtes ont besoin de vous",
+    "allGood": "Toutes vos bêtes vont bien",
+    "others": "Les autres : {{ok}} vont bien, {{watch}} à surveiller.",
+    "todo": "À faire maintenant",
+    "herd": "Mon troupeau",
+    "goodCount": "vont bien",
+    "watchCount": "à surveiller",
+    "paidDays": "{{count}} jours",
+    "paid": "payés",
+    "myAnimals": "Mes bêtes",
+    "seeAll": "Tout voir"
+  },
+  "soon": {
+    "title": "Bientôt disponible",
+    "body": "Cet écran sera construit au lot {{lot}} : {{what}}.",
+    "back": "Retour à l'accueil"
+  },
+  "where": {
+    "inside": "Dans le pâturage",
+    "outside": "Hors de la zone · {{km}} km",
+    "noSignal": "Pas de signal depuis {{h}} h"
+  }
+}

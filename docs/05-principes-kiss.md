@@ -1,0 +1,43 @@
+# XELLOU SAM — Principes de design KISS (Espace Éleveur)
+
+> Règle d'or : **si un écran ne peut pas être compris sans lire, il n'est pas terminé.**
+> Ces règles s'appliquent d'abord à l'Espace Éleveur. L'Espace Admin (équipe interne) peut être plus dense, mais garde le même vocabulaire et les mêmes couleurs d'état.
+> Version visuelle : `design/concept-1-agritech-premium.html#principes`.
+
+## Les 10 règles
+
+1. **Une phrase avant un chiffre.** « Teranga est malade » plutôt que « T° 40,2 °C ». Les chiffres restent dans « Plus d'informations ».
+2. **Icône + mot + couleur.** Jamais la couleur seule (daltonisme, plein soleil).
+
+   | État | Couleur | Icône | Mot |
+   |---|---|---|---|
+   | Normal | Vert `#1C7C54` | coche dans un cercle | Va bien |
+   | Attention | Orange `#B45309` | point d'exclamation | À surveiller |
+   | Urgence | Rouge `#B42318` | sirène | Urgent |
+   | Sans données | Gris `#6B7570` | wifi barré | Pas de signal |
+
+3. **Tout peut s'écouter.** Bouton « Écouter » (bleu `#1E5AA8`) sur chaque message important. En production : voix **enregistrées** en Wolof, Pulaar, Sérère et Français (la synthèse vocale automatique ne couvre pas ces langues de façon fiable). Les mêmes messages servent pour l'appel vocal d'alerte.
+4. **La photo d'abord.** Chaque bête est reconnue par sa photo (prise à la pose du collier). Le nom et le numéro viennent ensuite.
+5. **5 menus, pas plus.** Accueil · Mes bêtes · Carte · Vétérinaire · Payer. Toujours au même endroit : à gauche sur ordinateur, en bas sur téléphone.
+6. **Une action principale par alerte.** Un seul grand bouton évident (« Appeler le vétérinaire », « Voir où il est »).
+7. **Gros boutons.** 52 px minimum, 64 px pour l'action principale. Texte de base 17 px.
+8. **Le lieu en mots.** « Dans le pâturage », « Hors de la zone · 1,8 km » plutôt que des coordonnées.
+9. **Confirmer ce qui est grave.** Déclarer un vol se fait en 2 étapes, avec l'explication de ce qui va se passer.
+10. **Un humain à portée.** Bouton « Appeler l'aide » toujours visible.
+
+## Typographie
+
+- Titres et phrases d'état : **Fraunces** 600.
+- Texte : **Atkinson Hyperlegible** (conçue pour la lecture difficile : I / l / 1 et O / 0 bien distincts).
+
+## À éviter dans l'Espace Éleveur
+
+- Tableaux, graphiques non expliqués, abréviations (T°, RSSI, ACT), codes internes (XS-0143, RG-03).
+- Menus cachés (hamburger), gestes non visibles (balayage, appui long).
+- Deux boutons de même poids pour une même alerte.
+
+## Points ouverts
+
+- Vraies photos d'animaux et pictogrammes testés sur le terrain.
+- Enregistrement des voix (qui, quel budget, combien de messages).
+- Test d'utilisabilité avec 5 à 8 éleveurs, dont au moins 2 qui ne lisent pas, avant de figer le design system.

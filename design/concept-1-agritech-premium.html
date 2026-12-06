@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xellou Sam · Maquette retenue — Sahel Premium (KISS)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --chrome:40px;
+  --canvas:#F6F5F1;--surface:#FFFFFF;--ink:#13201A;--ink2:#3E4A44;--muted:#6B7570;--line:#E3E2DB;--line2:#EFEEE8;
+  --forest:#0E3B2E;--emerald:#1C7C54;--sage:#E5EEE7;--gold:#C2913A;--goldsoft:#F7EFDF;
+  --ok:#1C7C54;--oksoft:#E4F2E9;--warn:#B45309;--warnsoft:#FDF0DC;--danger:#B42318;--dangersoft:#FDE8E6;--info:#1E5AA8;--infosoft:#E8F0FB;--off:#6B7570;--offsoft:#EEEFEC;
+  --wave:#1A8FE3;--om:#E8590C;
+  --c1:#1C7C54;--c2:#C2913A;--c3:#6E93B5;--track:#ECEEEA;
+  --font:'Atkinson Hyperlegible',system-ui,sans-serif;--display:'Fraunces',Georgia,serif;
+  --r:18px;--shadow:0 1px 2px rgba(16,24,20,.05),0 2px 6px rgba(16,24,20,.05);
+}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--canvas);color:var(--ink);font:400 17px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,h3,h4{margin:0}
+.lucide{width:24px;height:24px;flex:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ================= ÉLEVEUR ================= */
+.f-shell{display:grid;grid-template-columns:248px 1fr;min-height:calc(100vh - var(--chrome))}
+.f-side{position:sticky;top:var(--chrome);height:calc(100vh - var(--chrome));background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 16px}
+.brand{display:flex;align-items:center;gap:12px;padding:0 6px 24px}
+.logo{width:44px;height:44px;border-radius:13px;background:var(--forest);display:grid;place-items:center;color:#E9D7A8;flex:none}
+.logo svg{width:24px;height:24px}
+.brand b{font:600 21px/1 var(--display)}.brand small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.f-nav{display:grid;gap:6px}
+.f-nav a{display:flex;align-items:center;gap:14px;min-height:58px;padding:0 16px;border-radius:14px;font-weight:700;font-size:18px;color:var(--ink2)}
+.f-nav a .lucide{width:28px;height:28px}
+.f-nav a:hover{background:var(--line2)}
+.f-nav a.on{background:var(--forest);color:#fff}
+.f-nav a .dot{margin-left:auto;width:12px;height:12px;border-radius:50%;background:var(--danger);box-shadow:0 0 0 3px #fff}
+.f-nav a.on .dot{box-shadow:0 0 0 3px var(--forest)}
+.f-side .foot{margin-top:auto;display:grid;gap:8px}
+.f-main{min-width:0}
+.f-top{position:sticky;top:var(--chrome);z-index:10;display:flex;align-items:center;gap:12px;padding:14px 28px;background:rgba(246,245,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.f-top h1{font:600 26px/1.15 var(--display)}
+.f-top .r{margin-left:auto;display:flex;gap:10px;align-items:center}
+.f-top .mlogo{display:none}
+.f-page{padding:26px 28px 60px;max-width:1120px}
+.bottom{display:none}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 20px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-weight:700;font-size:17px;white-space:nowrap;text-align:center}
+.btn:hover{border-color:#CFCEC6}
+.btn.pri{background:var(--forest);border-color:var(--forest);color:#fff}
+.btn.ok{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.btn.red{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn.out-red{color:var(--danger);border-color:#F1C4BE}
+.btn.wave{background:var(--wave);border-color:var(--wave);color:#fff}.btn.om{background:var(--om);border-color:var(--om);color:#fff}
+.btn.xl{min-height:64px;font-size:19px;padding:0 26px;border-radius:16px}.btn.xl .lucide{width:28px;height:28px}
+.btn.sm{min-height:44px;font-size:15.5px;padding:0 14px;border-radius:12px}
+.btn.full{width:100%}
+.listen{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:40px;border:0;background:var(--infosoft);color:var(--info);font-weight:700;font-size:16px;white-space:nowrap}
+.listen .lucide{width:22px;height:22px}
+.listen.on-dark{background:rgba(255,255,255,.16);color:#fff}
+.ibtn{width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;position:relative}
+.ibtn .dot{position:absolute;top:10px;right:11px;width:11px;height:11px;border-radius:50%;background:var(--danger);border:2px solid #fff}
+
+/* états : icône + mot + couleur */
+.st{display:inline-flex;align-items:center;gap:7px;padding:6px 14px 6px 10px;border-radius:40px;font-weight:700;font-size:16px;white-space:nowrap}
+.st .lucide{width:20px;height:20px}
+.st.ok{background:var(--oksoft);color:var(--ok)}.st.watch{background:var(--warnsoft);color:var(--warn)}.st.alert{background:var(--dangersoft);color:var(--danger)}.st.off{background:var(--offsoft);color:var(--off)}.st.info{background:var(--infosoft);color:var(--info)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.sec{font:600 22px var(--display);margin:30px 0 14px;display:flex;align-items:center;gap:12px}
+.sec .r{margin-left:auto}.sec .btn{font-family:var(--font)}
+.strip a span{text-align:center;line-height:1.2}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* bandeau de statut */
+.status{border-radius:24px;padding:24px 26px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;color:#fff;position:relative;overflow:hidden}
+.status.alert{background:linear-gradient(120deg,#8E1C13,#B42318)}
+.status.ok{background:linear-gradient(120deg,#0E3B2E,#1C6A4E)}
+.status .ic{width:76px;height:76px;border-radius:22px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+.status .ic .lucide{width:42px;height:42px}
+.status h2{font:600 30px/1.15 var(--display)}
+.status p{margin:6px 0 0;font-size:18px;opacity:.92}
+.status .r{margin-left:auto}
+
+/* actions à faire */
+.todo{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:16px 18px 16px 16px;border-radius:20px;background:var(--surface);border:2px solid #F1C4BE;box-shadow:var(--shadow)}
+.todo h3{font-size:21px}.todo p{margin:3px 0 0;color:var(--ink2)}
+.todo .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+/* photos d'animaux */
+.photo{position:relative;border-radius:18px;display:grid;place-items:center;overflow:visible;flex:none}
+.photo svg.sil{width:72%;height:72%}
+.photo .badge{position:absolute;right:-6px;bottom:-6px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;border:3px solid #fff}
+.photo .badge .lucide{width:18px;height:18px}
+.photo.ok{box-shadow:0 0 0 4px var(--ok)}.photo.watch{box-shadow:0 0 0 4px #E39A2D}.photo.alert{box-shadow:0 0 0 4px var(--danger)}.photo.off{box-shadow:0 0 0 4px #A9B0AC}
+.badge.ok{background:var(--ok)}.badge.watch{background:#D98512}.badge.alert{background:var(--danger)}.badge.off{background:#8C948F}
+
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{display:flex;gap:16px;align-items:center;padding:20px;border-radius:20px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.tile .ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;flex:none}
+.tile .ic .lucide{width:32px;height:32px}
+.tile b{display:block;font:600 34px/1 var(--display)}.tile span{font-weight:700;color:var(--ink2);font-size:17px}
+.ic.ok{background:var(--oksoft);color:var(--ok)}.ic.watch{background:var(--warnsoft);color:var(--warn)}.ic.alert{background:var(--dangersoft);color:var(--danger)}.ic.gold{background:var(--goldsoft);color:#8A6216}.ic.info{background:var(--infosoft);color:var(--info)}.ic.off{background:var(--offsoft);color:var(--off)}
+
+.strip{display:flex;gap:18px;overflow-x:auto;padding:8px 4px 14px;scrollbar-width:thin}
+.strip a{display:grid;justify-items:center;gap:8px;min-width:96px;font-weight:700}
+.animals{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.acard{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px;display:grid;gap:12px}
+.acard.alert{border:2px solid #F1C4BE}.acard.watch{border:2px solid #F3D9AE}
+.acard h3{font-size:22px}.acard .where{display:flex;align-items:center;gap:8px;color:var(--ink2);font-weight:700}
+.acard .where .lucide{width:20px;height:20px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 18px;border-radius:40px;border:2px solid var(--line);background:var(--surface);font-weight:700;font-size:17px}
+.chip.on{background:var(--forest);border-color:var(--forest);color:#fff}
+
+.facts{display:grid;gap:12px}
+.fact{display:flex;gap:16px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.fact .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;flex:none}
+.fact b{font-size:19px;display:block}.fact span{color:var(--ink2)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center;font-weight:700;color:var(--ink2);font-size:15px}
+.days i{display:grid;place-items:center;height:52px;border-radius:14px;margin-bottom:6px;color:#fff}
+.days i .lucide{width:24px;height:24px}
+details.more{border-radius:18px;border:2px solid var(--line);background:var(--surface)}
+details.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:18px 20px;font-weight:700;font-size:18px}
+details.more summary::-webkit-details-marker{display:none}
+details.more[open] summary .chev{transform:rotate(180deg)}
+details.more .in{padding:0 20px 20px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:16px}.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:700;text-align:right}
+
+.mapbox{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#EEF0E6}
+.mapkey{position:absolute;left:12px;bottom:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap}
+.mapkey span{background:#fff;border-radius:40px;padding:7px 14px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.mapkey i{width:13px;height:13px;border-radius:50%}
+
+.vet{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:18px;border-radius:20px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.vet .face{width:64px;height:64px;border-radius:18px;background:var(--infosoft);color:var(--info);display:grid;place-items:center;font:600 22px var(--display)}
+.vet h3{font-size:21px}.vet .meta{color:var(--ink2);margin-top:2px}
+.vet .acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.paid{display:grid;grid-template-columns:repeat(30,1fr);gap:4px;margin:16px 0 8px}
+.paid i{height:30px;border-radius:5px;background:var(--emerald)}.paid i.e{background:var(--track)}
+.hist{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line2)}.hist:last-child{border:0}
+
+.full-alert{min-height:calc(100vh - var(--chrome));background:linear-gradient(170deg,#7A160F,#B42318 55%,#C8392C);color:#fff;display:grid;place-items:center;padding:28px 18px}
+.full-alert .box{width:min(560px,100%);display:grid;gap:20px;text-align:center;justify-items:center}
+.full-alert .big{width:120px;height:120px;border-radius:36px;background:rgba(255,255,255,.15);display:grid;place-items:center;animation:beat 1.4s ease-in-out infinite}
+.full-alert .big .lucide{width:64px;height:64px}
+@keyframes beat{50%{transform:scale(1.06)}}
+.full-alert h1{font:600 34px/1.15 var(--display)}
+.full-alert p{margin:0;font-size:19px;opacity:.92}
+.full-alert .btn{width:100%}
+.full-alert .ghost{background:none;border:0;color:#fff;text-decoration:underline;font-weight:700;font-size:16px;padding:10px}
+
+.lang{min-height:calc(100vh - var(--chrome));display:grid;place-items:center;padding:28px 18px;background:radial-gradient(ellipse at top,#E5EEE7,var(--canvas) 60%)}
+.lang .box{width:min(640px,100%);display:grid;gap:14px;text-align:center}
+.lang h1{font:600 32px var(--display)}
+.lang .opt{display:flex;align-items:center;gap:16px;min-height:84px;padding:0 22px;border-radius:22px;background:var(--surface);border:2px solid var(--line);font-weight:700;font-size:24px;text-align:left;box-shadow:var(--shadow)}
+.lang .opt:hover{border-color:var(--emerald)}
+.lang .opt .sp{margin-left:auto;width:52px;height:52px;border-radius:50%;border:0;background:var(--infosoft);color:var(--info);display:grid;place-items:center}
+.lang .opt small{display:block;font-size:15px;color:var(--muted);font-weight:400}
+
+.note{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--goldsoft);color:#6B4A0E;font-size:15.5px}
+.note .lucide{width:22px;height:22px}
+
+.phones{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;padding:30px 20px 60px}
+.phone{width:390px;max-width:100%;display:grid;gap:12px;justify-items:center}
+.phone .frame{width:390px;max-width:100%;height:780px;border-radius:44px;border:12px solid #111;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.phone b{font-size:16px}
+
+/* ================= ADMIN ================= */
+.a-shell{display:grid;grid-template-columns:248px 1fr;min-height:calc(100vh - var(--chrome))}
+.a-side{position:sticky;top:var(--chrome);height:calc(100vh - var(--chrome));background:var(--surface);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column}
+.a-nav{display:grid;gap:3px}
+.a-nav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:11px;font-weight:700;font-size:15.5px;color:var(--ink2)}
+.a-nav a .lucide{width:20px;height:20px}
+.a-nav a:hover{background:var(--line2)}.a-nav a.on{background:var(--sage);color:var(--forest)}
+.a-nav .cnt{margin-left:auto;font-size:13px;background:var(--danger);color:#fff;padding:1px 8px;border-radius:20px}
+.a-main{min-width:0}
+.a-top{position:sticky;top:var(--chrome);z-index:5;display:flex;align-items:center;gap:12px;padding:14px 30px;background:rgba(246,245,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.a-top h1{font:600 24px var(--display)}
+.a-top .search{margin-left:auto;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--muted);width:min(320px,36vw)}
+.a-top .search input{border:0;outline:0;font:inherit;font-size:15px;flex:1;min-width:0;background:none}
+.a-page{padding:26px 30px 56px;max-width:1440px}
+.g{display:grid;gap:18px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.g>*{min-width:0}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.ch{display:flex;align-items:center;gap:10px;padding:18px 20px 0}.ch h3{font-size:17px}.ch .sub{color:var(--muted);font-size:14.5px}.ch .r{margin-left:auto;display:flex;gap:8px}
+.cb{padding:14px 20px 20px}
+.kpi{padding:18px 20px;display:flex;gap:14px;align-items:center}
+.kpi .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center}
+.kpi b{display:block;font:600 30px/1.05 var(--display)}.kpi span{color:var(--ink2);font-weight:700;font-size:15px}.kpi small{display:block;color:var(--muted);font-size:13.5px}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+.t th{text-align:left;font-size:13px;font-weight:700;color:var(--muted);padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap;background:#FBFBF9}
+.t td{padding:13px 14px;border-bottom:1px solid var(--line2);white-space:nowrap;vertical-align:middle}
+.t tr:hover td{background:#FAFAF7}
+.tw{overflow-x:auto}
+.ast{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:20px;font-weight:700;font-size:13.5px;white-space:nowrap}
+.ast .lucide{width:15px;height:15px}
+.ast.alert,.ast.critical{background:var(--dangersoft);color:var(--danger)}.ast.high{background:#FDE9DF;color:#B93815}.ast.watch,.ast.medium,.ast.warn{background:var(--warnsoft);color:var(--warn)}.ast.ok,.ast.online{background:var(--oksoft);color:var(--ok)}.ast.info{background:var(--infosoft);color:var(--info)}.ast.off,.ast.offline,.ast.stock,.ast.maint{background:var(--offsoft);color:var(--off)}
+.lrow{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line2)}.lrow:last-child{border:0}
+.lrow .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}.lrow .ic .lucide{width:20px;height:20px}
+.lrow b{font-size:15.5px}.lrow .meta{color:var(--muted);font-size:14px}.lrow .r{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.hbar{display:grid;grid-template-columns:110px 1fr 56px;gap:12px;align-items:center;padding:7px 0;font-size:15px}
+.hbar span.b{height:12px;border-radius:6px;background:var(--track);overflow:hidden}.hbar span.b i{display:block;height:100%;border-radius:6px;background:var(--emerald)}
+.batt{display:inline-flex;align-items:center;gap:8px;font-weight:700}.batt .bar{width:44px;height:8px;border-radius:6px;background:var(--track);overflow:hidden}.batt .bar i{display:block;height:100%;background:var(--emerald)}
+.batt.low{color:var(--danger)}.batt.low .bar i{background:var(--danger)}.batt.mid .bar i{background:var(--gold)}
+.split{display:grid;grid-template-columns:380px 1fr;gap:18px}
+.al-item{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line2)}.al-item.on{background:var(--sage);box-shadow:inset 4px 0 0 var(--forest)}
+.al-item b{display:block;font-size:15.5px}.al-item small{color:var(--muted);font-size:14px}
+.tl{position:relative;padding-left:24px}.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl div{position:relative;padding:0 0 14px;font-size:15px}.tl div::before{content:"";position:absolute;left:-22px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--emerald)}
+.tl div.critical::before{border-color:var(--danger)}.tl small{display:block;color:var(--muted);font-size:13.5px}
+.plan{padding:20px;border-radius:16px;border:1px solid var(--line);background:#fff}.plan.feat{border:2px solid var(--forest)}
+.plan .p{font:600 30px/1 var(--display);margin:10px 0 2px}.plan .p small{font:700 14px var(--font);color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.steps div{padding:16px;border-radius:14px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--line)}
+.steps b{display:block}.steps small{color:var(--muted);font-size:14px}
+
+/* charts & maps */
+.k-grid{stroke:var(--line2)}.k-tick{fill:#8A938E;font:700 11px var(--font)}.k-thr{font:700 11px var(--font)}
+.k-donut-v{font:600 24px var(--display);fill:var(--ink)}.k-donut-l{font:700 11px var(--font);fill:var(--muted)}.k-ring-t{font:700 13px var(--font);fill:var(--ink)}
+.m-map{display:block;width:100%;height:100%}
+.m-bg{fill:#EEF0E6}.m-field{fill:#E3E8D6}.m-field.alt{fill:#EDE6D3}.m-water{fill:none;stroke:#BFD6DE;stroke-width:26;stroke-linecap:round}
+.m-road{fill:none;stroke:#fff;stroke-width:12}.m-track{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:2 7;stroke-linecap:round}.m-tree{fill:#CAD6BA}
+.m-zone-ok{fill:rgba(28,124,84,.1);stroke:#1C7C54;stroke-width:3.5}.m-zone-warn{fill:none;stroke:#C2913A;stroke-width:2;stroke-dasharray:9 7}.m-zone-no{fill:rgba(180,35,24,.08);stroke:#B42318;stroke-width:2.5;stroke-dasharray:4 5}
+.m-zlabel{font:700 17px var(--font);fill:#1C7C54}.m-zlabel.no{fill:#B42318}.m-build rect{fill:#fff;stroke:#BFC6BB}.m-label{font:700 16px var(--font);fill:#5D6762}.m-label.sm{font-size:15px}
+.m-animal .m-dot{fill:#1C7C54;stroke:#fff;stroke-width:4}.m-animal.watch .m-dot{fill:#D98512}.m-animal.alert .m-dot{fill:#B42318}.m-animal.off .m-dot{fill:#9AA39E}
+.m-pulse{fill:#B42318;opacity:.25;animation:pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(.6);opacity:.45}100%{transform:scale(2.6);opacity:0}}
+.m-alabel{font:700 17px var(--font);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px}
+.m-trail{fill:none;stroke:#B42318;stroke-width:4;stroke-dasharray:9 7}
+.m-vet circle{fill:#1E5AA8;stroke:#fff;stroke-width:3}.m-vet path{stroke:#fff}.m-vet.closed circle{fill:#9AA39E}.m-vnum{font:700 17px var(--font);fill:var(--ink)}
+.m-cover{fill:rgba(30,90,168,.06);stroke:rgba(30,90,168,.35);stroke-dasharray:5 5}.m-farm circle{fill:var(--forest)}.m-farm .m-pulse{fill:var(--emerald)}
+
+/* principes */
+.rule{display:flex;gap:16px;padding:18px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.rule .n{width:44px;height:44px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font:600 20px var(--display);flex:none}
+.rule b{font-size:18px;display:block}.rule p{margin:4px 0 0;color:var(--ink2);font-size:15.5px}
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dodont>div{padding:18px;border-radius:18px;border:2px solid}
+.dodont .no{border-color:#F1C4BE;background:#FFF8F7}.dodont .yes{border-color:#BFDCC9;background:#F6FBF8}
+.swatch{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}.swatch .c{height:70px}.swatch .d{padding:10px 12px;font-size:14.5px}.swatch code{color:var(--muted)}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:1100px){.s3{grid-column:span 6}.s4,.s5{grid-column:span 6}.s7,.s8{grid-column:span 12}.split{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+  .f-shell,.a-shell{grid-template-columns:1fr}.f-side,.a-side{display:none}
+  .f-top{padding:10px 14px}.f-top h1{font-size:21px}.f-top .mlogo{display:grid;width:40px;height:40px;border-radius:12px}.f-top .hide-m{display:none}
+  .f-page{padding:16px 14px 112px}
+  .bottom{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+  .bottom a{display:grid;justify-items:center;gap:3px;padding:6px 2px;font-size:13px;font-weight:700;color:var(--ink2);border-radius:12px;position:relative}
+  .bottom a .lucide{width:28px;height:28px}
+  .bottom a.on{color:var(--forest);background:var(--sage)}
+  .bottom a .dot{position:absolute;top:4px;right:calc(50% - 20px);width:11px;height:11px;border-radius:50%;background:var(--danger);border:2px solid #fff}
+  .status{padding:20px}.status h2{font-size:24px}.status .ic{width:60px;height:60px}.status .r{margin-left:0;width:100%}
+  .todo{grid-template-columns:auto 1fr}.todo .acts{grid-column:1/-1;justify-content:stretch}.todo .acts .btn{flex:1}
+  .tiles{grid-template-columns:1fr}.tile{padding:14px 16px}
+  .a-top{padding:12px 14px}.a-top .search{display:none}.a-page{padding:16px 14px 40px}
+  .s3,.s4,.s5,.s6{grid-column:span 12}.dodont{grid-template-columns:1fr}
+  .btn{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="shared/mock-data.js"></script>
+<script src="shared/kit.js"></script>
+<script>
+const {fmt,fcfa,i,initials,line,donut,farmMap,vetMap}=Kit, D=XS;
+const A=D.animals, byName=n=>A.find(a=>a.name===n);
+/* ---- vocabulaire simple ---- */
+const ST={ok:['Va bien','circle-check'],watch:['À surveiller','circle-alert'],alert:['Urgent','siren'],off:['Pas de signal','wifi-off']};
+const st=(s,txt)=>`<span class="st ${s}">${i(ST[s][1])}${txt||ST[s][0]}</span>`;
+const WHERE={Bamba:['map-pin-off','Hors de la zone · 1,8 km'],Fatou:['wifi-off','Pas de signal depuis 3 h']};
+const where=a=>{const w=WHERE[a.name]||['map-pin','Dans le pâturage'];return `<span class="where">${i(w[0])}${w[1]}</span>`};
+const SAY=(t,label='Écouter',cls='')=>`<button class="listen ${cls}" data-say="${t.replace(/"/g,'&quot;')}">${i('volume-2')}${label}</button>`;
+/* ---- "photos" d'animaux (silhouettes en attendant les vraies photos) ---- */
+const SIL={ovin:`<svg class="sil" viewBox="0 0 100 100"><ellipse cx="50" cy="56" rx="30" ry="24" fill="#FFF8EA"/><circle cx="34" cy="44" r="12" fill="#FFF8EA"/><circle cx="50" cy="38" r="13" fill="#FFF8EA"/><circle cx="66" cy="44" r="12" fill="#FFF8EA"/><ellipse cx="50" cy="60" rx="12" ry="16" fill="#3B2A1C"/><ellipse cx="35" cy="56" rx="7" ry="3.5" fill="#3B2A1C" transform="rotate(-25 35 56)"/><ellipse cx="65" cy="56" rx="7" ry="3.5" fill="#3B2A1C" transform="rotate(25 65 56)"/><circle cx="45" cy="58" r="1.8" fill="#FFF8EA"/><circle cx="55" cy="58" r="1.8" fill="#FFF8EA"/></svg>`,
+bovin:`<svg class="sil" viewBox="0 0 100 100"><path d="M22 36 C14 30 12 22 18 18 C20 26 26 30 32 32Z M78 36 C86 30 88 22 82 18 C80 26 74 30 68 32Z" fill="#FFF8EA"/><ellipse cx="50" cy="52" rx="20" ry="24" fill="#3B3F5C"/><ellipse cx="50" cy="70" rx="13" ry="9" fill="#C9B9D9"/><circle cx="43" cy="48" r="2.2" fill="#fff"/><circle cx="57" cy="48" r="2.2" fill="#fff"/><ellipse cx="28" cy="44" rx="8" ry="4" fill="#3B3F5C" transform="rotate(-20 28 44)"/><ellipse cx="72" cy="44" rx="8" ry="4" fill="#3B3F5C" transform="rotate(20 72 44)"/></svg>`,
+caprin:`<svg class="sil" viewBox="0 0 100 100"><path d="M38 30 C34 20 38 12 44 10 C42 18 44 24 46 30Z M62 30 C66 20 62 12 56 10 C58 18 56 24 54 30Z" fill="#6B5B3E"/><ellipse cx="50" cy="52" rx="16" ry="22" fill="#5E7046"/><path d="M44 72 L50 86 L56 72Z" fill="#5E7046"/><circle cx="44" cy="48" r="2" fill="#fff"/><circle cx="56" cy="48" r="2" fill="#fff"/><ellipse cx="32" cy="46" rx="8" ry="3.5" fill="#5E7046" transform="rotate(-15 32 46)"/><ellipse cx="68" cy="46" rx="8" ry="3.5" fill="#5E7046" transform="rotate(15 68 46)"/></svg>`};
+const BG={ovin:['#F3DFC2','#E7C597'],bovin:['#DDE1EE','#BFC8E0'],caprin:['#E3EAD7','#C6D6B2']};
+const photo=(a,size=96)=>`<span class="photo ${a.status}" style="width:${size}px;height:${size}px;background:linear-gradient(150deg,${BG[a.species][0]},${BG[a.species][1]})">${SIL[a.species]}<span class="badge ${a.status}">${i(ST[a.status][1])}</span></span>`;
+const LOGO=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c4 3 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 2-7 6-10Z"/><path d="M12 9v9M9 13l3 2 3-2"/></svg>`;
+const order={alert:0,watch:1,off:2,ok:3};
+const km=v=>String(v).replace('.',',');
+
+/* ================= SHELL ÉLEVEUR : 5 menus maximum ================= */
+const FNAV=[['eleveur','home','Accueil',1],['betes','paw-print','Mes bêtes'],['carte','map','Carte'],['veto','stethoscope','Vétérinaire'],['payer','wallet','Payer']];
+function farmer(active,title,content,say){
+  const link=n=>`<a href="#${n[0]}" class="${n[0]===active?'on':''}">${i(n[1])}<span>${n[2]}</span>${n[3]?'<span class="dot" aria-label="Alerte"></span>':''}</a>`;
+  return `<div class="f-shell"><aside class="f-side"><div class="brand"><span class="logo">${LOGO}</span><div><b>Xellou Sam</b><small>Ferme Keur Moussa</small></div></div>
+  <nav class="f-nav" aria-label="Menu">${FNAV.map(link).join('')}</nav>
+  <div class="foot"><a class="btn sm full" href="#langue">${i('languages')}Français</a><a class="btn sm full" href="#">${i('headset')}Appeler l'aide</a></div></aside>
+  <div class="f-main"><header class="f-top"><span class="logo mlogo">${LOGO}</span><h1>${title}</h1><div class="r">${say?SAY(say):''}<a class="ibtn hide-m" href="#langue" aria-label="Langue">${i('languages')}</a><a class="ibtn" href="#alerte" aria-label="Messages">${i('bell')}<span class="dot"></span></a></div></header>
+  <main class="f-page">${content}</main></div></div>
+  <nav class="bottom" aria-label="Menu">${FNAV.map(link).join('')}</nav>`;
+}
+
+const V={};
+
+/* ---- 0. Choix de la langue (premier écran) ---- */
+V.langue=()=>`<div class="lang"><div class="box"><span class="logo" style="width:64px;height:64px;border-radius:18px;margin:0 auto">${LOGO}</span><h1>Choisissez votre langue</h1>
+<p style="margin:0 0 6px;color:var(--ink2)">Touchez le haut-parleur pour écouter.</p>
+${[['Wolof','Wolof'],['Pulaar','Pulaar'],['Seereer','Sérère'],['Français','Français']].map((l,k)=>`<a class="opt" href="#eleveur" style="${k===3?'border-color:var(--emerald)':''}"><span>${l[0]}<small>${l[1]}</small></span><button class="sp" data-say="${l[1]}" aria-label="Écouter ${l[1]}">${i('volume-2')}</button></a>`).join('')}
+<div class="note" style="text-align:left">${i('info')}<div>Ce choix n'est demandé qu'une fois, puis reste accessible partout (bouton langue). Les voix en Wolof, Pulaar et Sérère devront être enregistrées par des locuteurs : la synthèse vocale automatique ne couvre pas ces langues de façon fiable.</div></div></div></div>`;
+
+/* ---- 1. Accueil ---- */
+V.eleveur=()=>{const t=byName('Teranga'),b=byName('Bamba'),nOk=A.filter(a=>a.status==='ok').length,nW=A.filter(a=>a.status==='watch'||a.status==='off').length;return farmer('eleveur','Accueil',`
+<div class="status alert"><span class="ic">${i('siren')}</span><div><h2>2 bêtes ont besoin de vous</h2><p>Les autres : ${nOk} vont bien, ${nW} à surveiller.</p></div><div class="r">${SAY('Bonjour Moussa. Deux bêtes ont besoin de vous. Teranga est malade. La sangle de Bamba a été coupée. Les autres : '+nOk+' vont bien, '+nW+' à surveiller.','Écouter','on-dark')}</div></div>
+<h2 class="sec">À faire maintenant</h2>
+<div style="display:grid;gap:14px">
+<div class="todo">${photo(b,84)}<div><h3>La sangle de Bamba a été coupée</h3><p>Il est hors de la zone, à 1,8 km. Il bouge.</p></div><div class="acts"><a class="btn red xl" href="#alerte">${i('map-pin')}Voir où il est</a></div></div>
+<div class="todo">${photo(t,84)}<div><h3>Teranga est malade</h3><p>Elle a de la fièvre et ne bouge presque plus.</p></div><div class="acts"><a class="btn ok xl" href="#veto">${i('phone')}Appeler le vétérinaire</a></div></div></div>
+<h2 class="sec">Mon troupeau</h2>
+<div class="tiles"><a class="tile" href="#betes"><span class="ic ok">${i('circle-check')}</span><div><b>${nOk}</b><span>vont bien</span></div></a><a class="tile" href="#betes"><span class="ic watch">${i('circle-alert')}</span><div><b>${nW}</b><span>à surveiller</span></div></a><a class="tile" href="#payer"><span class="ic gold">${i('calendar-check')}</span><div><b>18 jours</b><span>payés</span></div></a></div>
+<h2 class="sec">Mes bêtes <a class="btn sm r" href="#betes">Tout voir ${i('chevron-right')}</a></h2>
+<div class="card" style="padding:14px 16px"><div class="strip">${[...A].sort((x,y)=>order[x.status]-order[y.status]).map(a=>`<a href="#fiche">${photo(a,80)}<span>${a.name}</span></a>`).join('')}</div></div>`)};
+
+/* ---- 2. Mes bêtes ---- */
+const LBL={Teranga:'Malade',Bamba:'Sangle coupée',Coumba:'Mange moins','Mame Diarra':'Collier à recharger'};
+V.betes=()=>farmer('betes','Mes bêtes',`
+<div class="chips"><a class="chip on">${i('layout-grid')}Toutes · 14</a><a class="chip">${i('siren')}Urgent · 2</a><a class="chip">${i('circle-alert')}À surveiller · 2</a><a class="chip" style="margin-left:auto">${i('plus')}Ajouter une bête</a></div>
+<div class="animals">${[...A].sort((x,y)=>order[x.status]-order[y.status]).map(a=>`<a class="acard ${a.status}" href="#fiche"><div class="row" style="flex-wrap:nowrap;gap:16px">${photo(a,88)}<div style="min-width:0"><h3>${a.name}</h3><div style="color:var(--muted)">${a.breed}</div></div></div><div>${st(a.status,LBL[a.name])}</div>${where(a)}</a>`).join('')}</div>
+<div class="note" style="margin-top:20px">${i('lightbulb')}<div>Chaque bête est reconnue d'abord par <b>sa photo</b>, prise par l'éleveur au moment de la pose du collier. Le nom et le numéro ne sont qu'un complément.</div></div>`);
+
+/* ---- 3. Une bête (Teranga) ---- */
+V.fiche=()=>{const a=byName('Teranga'),F=D.farmer;return farmer('fiche','Teranga',`
+<a class="btn sm" href="#betes" style="margin-bottom:16px">${i('arrow-left')}Mes bêtes</a>
+<div class="card" style="padding:22px;display:flex;gap:22px;align-items:center;flex-wrap:wrap">${photo(a,128)}<div style="flex:1;min-width:220px"><div class="row">${st('alert','Malade')}</div><h2 style="font:600 36px var(--display);margin-top:8px">Teranga</h2><div style="color:var(--ink2);font-size:18px">Brebis Ladoum · 2 ans</div></div>${SAY('Teranga est malade. Elle a de la fièvre. Elle rumine moins que d’habitude. Elle ne bouge presque plus depuis quatre heures du matin. Appelez le vétérinaire.')}</div>
+<h2 class="sec">Que se passe-t-il ?</h2>
+<div class="facts"><div class="fact"><span class="ic alert">${i('thermometer')}</span><div><b>Elle a de la fièvre</b><span>Depuis 47 minutes</span></div></div><div class="fact"><span class="ic alert">${i('utensils-crossed')}</span><div><b>Elle rumine moins que d'habitude</b><span>Elle mange mal depuis 2 jours</span></div></div><div class="fact"><span class="ic watch">${i('bed')}</span><div><b>Elle ne bouge presque plus</b><span>Depuis 4 h du matin</span></div></div></div>
+<div class="row" style="margin-top:18px"><a class="btn ok xl" href="#veto" style="flex:1 1 280px">${i('phone')}Appeler le vétérinaire</a><a class="btn xl" href="#carte" style="flex:1 1 200px">${i('map-pin')}Où est-elle ?</a><button class="btn xl" style="flex:1 1 200px">${i('lightbulb')}Allumer sa lumière</button></div>
+<h2 class="sec">Ces 7 derniers jours</h2>
+<div class="card" style="padding:20px"><div class="days">${['Dim','Lun','Mar','Mer','Jeu','Ven','Auj.'].map((d,k)=>{const s=k<5?'ok':k===5?'watch':'alert';return `<div><i style="background:${s==='ok'?'var(--ok)':s==='watch'?'#D98512':'var(--danger)'}">${i(ST[s][1])}</i>${d}</div>`}).join('')}</div><div style="color:var(--ink2);margin-top:12px">Elle allait bien jusqu'à jeudi. Elle a commencé à moins manger vendredi.</div></div>
+<details class="more" style="margin-top:22px"><summary>${i('folder-open')}Plus d'informations <span style="color:var(--muted);font-weight:400;font-size:15px">(passeport, vaccins, chiffres)</span>${i('chevron-down','chev')}</summary><div class="in">
+<div class="g" style="gap:16px"><div class="s6"><h3 style="margin-bottom:10px">Passeport</h3><dl class="kv"><dt>Propriétaire</dt><dd>Moussa Ndiaye</dd><dt>Puce RFID</dt><dd>${a.rfid}</dd><dt>Née le</dt><dd>02/09/2024</dd><dt>Parents</dt><dd>Serigne · Sokhna</dd><dt>Poids</dt><dd>78 kg</dd><dt>Valeur</dt><dd>${fcfa(a.value)}</dd></dl><div class="row" style="margin-top:12px"><button class="btn sm">${i('qr-code')}Code QR</button><button class="btn sm">${i('repeat')}Vendre</button></div></div>
+<div class="s6"><h3 style="margin-bottom:10px">Vaccins et soins</h3>${D.health.map(h=>`<div class="lrow"><span class="ic ${h.type==='Vaccin'?'ok':'info'}">${i(h.type==='Vaccin'?'syringe':'pill')}</span><div><b>${h.label}</b><div class="meta">${h.date}</div></div></div>`).join('')}</div>
+<div class="s12"><h3 style="margin-bottom:6px">Température (pour le vétérinaire)</h3>${line({series:[{values:F.tempDay,color:'var(--danger)',fill:true,end:true}],labels:D.labels.hours,h:180,min:38.2,max:40.6,thr:{v:39.5,label:'Fièvre au-dessus de 39,5 °C'},fmtY:v=>v.toFixed(1)+'°'})}</div></div></div></details>
+<div style="margin-top:22px;display:flex;justify-content:center"><a class="btn out-red" href="#vol">${i('shield-alert')}Elle a été volée</a></div>`)};
+
+/* ---- 4. Alerte urgente plein écran ---- */
+V.alerte=()=>`<div class="full-alert"><div class="box"><span class="big">${i('scissors')}</span><h1>La sangle de Bamba a été coupée</h1><p>Il y a 4 minutes. Bamba est à 1,8 km de la ferme, près du marigot. Il bouge.</p>
+${SAY('Attention. La sangle de Bamba a été coupée il y a quatre minutes. Bamba est à un kilomètre huit cents de la ferme. Il bouge.','Écouter le message','on-dark')}
+<div class="mapbox" style="height:230px;width:100%;border:0">${farmMap({animals:[byName('Bamba')],trail:true,labels:true,zoneLabels:false})}</div>
+<a class="btn xl" href="#carte" style="color:var(--danger)">${i('map-pin')}Voir où il est</a>
+<a class="btn xl" href="#vol" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff">${i('shield-alert')}Il a été volé</a>
+<a class="ghost" href="#eleveur">C'est moi qui ai retiré le collier</a></div></div>`;
+
+/* ---- 5. Déclarer un vol (confirmation en 2 étapes) ---- */
+V.vol=()=>farmer('betes','Déclarer un vol',`
+<div class="card" style="padding:26px;max-width:640px;margin:0 auto;display:grid;gap:18px;text-align:center;justify-items:center">${photo(byName('Bamba'),120)}<h2 style="font:600 30px var(--display)">Bamba a été volé ?</h2>
+<p style="margin:0;color:var(--ink2);font-size:18px">Si vous confirmez, Xellou Sam va :</p>
+<div class="facts" style="width:100%;text-align:left"><div class="fact"><span class="ic info">${i('megaphone')}</span><div><b>Prévenir les marchés (loumas)</b><span>Bamba ne pourra pas être revendu</span></div></div><div class="fact"><span class="ic info">${i('map-pin')}</span><div><b>Suivre sa position</b><span>Vous serez prévenu de chaque déplacement</span></div></div><div class="fact"><span class="ic info">${i('file-text')}</span><div><b>Préparer un papier pour la gendarmerie</b><span>Avec la photo et le passeport</span></div></div></div>
+${SAY('Si vous confirmez, Xellou Sam va prévenir les marchés, suivre la position de Bamba, et préparer un papier pour la gendarmerie.')}
+<button class="btn red xl full">${i('shield-alert')}Oui, Bamba a été volé</button><a class="btn xl full" href="#eleveur">Non, revenir</a></div>`);
+
+/* ---- 6. Carte ---- */
+V.carte=()=>farmer('carte','Carte',`
+<div class="status alert"><span class="ic">${i('map-pin-off')}</span><div><h2>Bamba est hors de la zone</h2><p>Les 13 autres bêtes sont dans le pâturage.</p></div><div class="r">${SAY('Bamba est hors de la zone. Les treize autres bêtes sont dans le pâturage.','Écouter','on-dark')}</div></div>
+<div class="mapbox" style="height:520px;margin-top:18px">${farmMap({animals:A,labels:true,trail:true,zoneLabels:false,r:11})}<div class="mapkey"><span><i style="background:var(--ok)"></i>Va bien</span><span><i style="background:#D98512"></i>À surveiller</span><span><i style="background:var(--danger)"></i>Urgent</span><span><i style="border:3px solid var(--ok);border-radius:4px;background:none"></i>Mon pâturage</span></div></div>
+<div class="row" style="margin-top:16px"><button class="btn xl" style="flex:1 1 260px">${i('lightbulb')}Allumer toutes les lumières</button><button class="btn xl" style="flex:1 1 260px">${i('fence')}Changer mon pâturage</button></div>
+<div class="note" style="margin-top:16px">${i('info')}<div>Le pâturage est dessiné avec un agent Xellou Sam lors de l'installation. L'éleveur peut ensuite seulement l'agrandir ou le déplacer en touchant la carte.</div></div>`);
+
+/* ---- 7. Vétérinaire ---- */
+V.veto=()=>farmer('veto','Vétérinaire',`
+<div class="card" style="padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:2px solid #F1C4BE">${photo(byName('Teranga'),64)}<div style="flex:1;min-width:200px"><b style="font-size:19px">Pour Teranga</b><div style="color:var(--ink2)">Sa fiche sera envoyée au vétérinaire que vous appelez.</div></div><span class="st ok">${i('check')}Envoi activé</span></div>
+<h2 class="sec">Disponibles maintenant</h2>
+<div style="display:grid;gap:14px">${D.vets.filter(v=>v.open!=='Fermé').map(v=>`<div class="vet"><span class="face">${initials(v.name.replace('Dr ',''))}</span><div><h3>${v.name}</h3><div class="meta">${v.cabinet}</div><div class="row" style="margin-top:8px;gap:8px">${st('ok',v.open==='De garde'?'De garde cette nuit':'Ouvert maintenant')}<span class="st info">${i('navigation')}à ${km(v.dist)} km</span><span class="st info">${i('message-circle')}${v.langs.slice(0,2).join(', ')}</span></div></div>
+<div class="acts"><a class="btn ok xl" href="#">${i('phone')}Appeler</a><a class="btn xl" href="#">${i('message-circle')}WhatsApp</a></div></div>`).join('')}</div>
+<details class="more" style="margin-top:18px"><summary>${i('moon')}Fermés en ce moment (1)${i('chevron-down','chev')}</summary><div class="in">${D.vets.filter(v=>v.open==='Fermé').map(v=>`<div class="lrow"><span class="ic off">${i('clock')}</span><div><b>${v.name}</b><div class="meta">${v.until} · à ${km(v.dist)} km</div></div></div>`).join('')}</div></details>`,'Voici les vétérinaires disponibles maintenant. Le plus proche est le docteur Diallo, à six kilomètres.');
+
+/* ---- 8. Payer ---- */
+V.payer=()=>farmer('payer','Payer',`
+<div class="card" style="padding:24px"><div class="row"><span class="ic ok" style="width:64px;height:64px;border-radius:18px;display:grid;place-items:center">${i('calendar-check')}</span><div style="flex:1;min-width:200px"><div style="font:600 32px var(--display)">Payé pour 18 jours</div><div style="color:var(--ink2);font-size:18px">Jusqu'au 23 décembre</div></div>${st('ok','Tout fonctionne')}</div>
+<div class="paid" aria-label="18 jours payés sur 30">${Array.from({length:30},(_,k)=>`<i class="${k<18?'':'e'}"></i>`).join('')}</div><div style="display:flex;justify-content:space-between;color:var(--muted);font-size:15px"><span>Aujourd'hui</span><span>23 déc.</span></div></div>
+<h2 class="sec">Ajouter 1 mois</h2>
+<div class="card" style="padding:22px;display:grid;gap:16px"><div class="row" style="justify-content:space-between"><div><div style="font:600 30px var(--display)">25 200 FCFA</div><div style="color:var(--ink2)">pour vos 14 bêtes · 30 jours</div></div>${SAY('Pour ajouter un mois, payez vingt-cinq mille deux cents francs avec Wave ou Orange Money.')}</div>
+<div class="row"><button class="btn wave xl" style="flex:1 1 220px">${i('smartphone')}Payer avec Wave</button><button class="btn om xl" style="flex:1 1 220px">${i('smartphone')}Payer avec Orange Money</button></div>
+<div style="color:var(--muted);font-size:15px">Vous validez le paiement sur votre téléphone. Les jours sont ajoutés tout de suite.</div></div>
+<h2 class="sec">Mes paiements</h2>
+<div class="card" style="padding:6px 20px">${D.farmerPayments.map(p=>`<div class="hist"><span class="ic ok" style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center">${i('check')}</span><div style="flex:1"><b>${fcfa(p.amount)}</b><div style="color:var(--muted)">${p.date} · ${p.method}</div></div><span class="st ok">+${p.days} jours</span></div>`).join('')}</div>
+<details class="more" style="margin-top:18px"><summary>${i('info')}Comment le prix est-il calculé ?${i('chevron-down','chev')}</summary><div class="in" style="color:var(--ink2)">Plus vous avez de bêtes, moins chaque bête coûte. Avec 14 bêtes, vous payez 1 800 FCFA par bête et par mois (contre 3 500 FCFA pour 1 à 3 bêtes).</div></details>`,'Votre abonnement est payé pour dix-huit jours.');
+
+/* ---- 9. Aperçu téléphone ---- */
+V.telephone=()=>`<div class="phones">${[['eleveur','Accueil'],['alerte','Alerte urgente'],['fiche','Une bête'],['payer','Payer']].map(p=>`<div class="phone"><div class="frame"><iframe src="?embed#${p[0]}" title="${p[1]}" loading="lazy"></iframe></div><b>${p[1]}</b></div>`).join('')}</div>`;
+
+/* ================= ADMIN (simplifié, pour l'équipe) ================= */
+const SEV={critical:'Critique',high:'Haute',medium:'Moyenne',info:'Info'};
+const sevIc=s=>s==='critical'||s==='high'?'alert':s==='medium'?'watch':'info';
+const CST={online:['En ligne','ok'],offline:['Hors ligne','off'],warn:['Batterie faible','watch'],alert:['Incident','alert'],stock:['En stock','off'],maint:['Réparation','off']};
+const batt=b=>`<span class="batt ${b<15?'low':b<40?'mid':''}"><span class="bar"><i style="width:${b}%"></i></span>${b} %</span>`;
+function admin(active,title,content){
+  const N=[['admin','layout-dashboard','Tableau de bord'],['alertes','siren','Alertes',37],['#','users','Éleveurs'],['#','paw-print','Animaux'],['colliers','radio','Colliers'],['vets','stethoscope','Vétérinaires'],['abonnements','wallet','Abonnements'],['#','file-bar-chart','Rapports'],['principes','settings','Paramètres']];
+  return `<div class="a-shell"><aside class="a-side"><div class="brand"><span class="logo">${LOGO}</span><div><b>Xellou Sam</b><small>Administration</small></div></div><nav class="a-nav">${N.map(n=>`<a href="${n[0].startsWith('#')?n[0]:'#'+n[0]}" class="${n[0]===active?'on':''}">${i(n[1])}${n[2]}${n[3]?`<span class="cnt">${n[3]}</span>`:''}</a>`).join('')}</nav>
+  <div style="margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px 6px 0;border-top:1px solid var(--line)"><span class="logo" style="width:38px;height:38px;border-radius:50%;font-weight:700;font-size:14px;color:#fff">AD</span><div><b style="font-size:15px">Awa Diagne</b><div style="color:var(--muted);font-size:13.5px">Super Admin</div></div></div></aside>
+  <div class="a-main"><header class="a-top"><h1>${title}</h1><label class="search">${i('search')}<input placeholder="Animal, collier, éleveur…" aria-label="Rechercher"></label><button class="ibtn" aria-label="Notifications" style="width:44px;height:44px">${i('bell')}<span class="dot"></span></button></header><div class="a-page">${content}</div></div></div>`;
+}
+const aRow=a=>`<div class="lrow"><span class="ic ${sevIc(a.sev)}">${i(a.icon)}</span><div><b>${a.type}</b><div class="meta">${a.animal} · ${a.farm} · ${a.region}</div></div><div class="r"><span class="ast ${a.sev}">${SEV[a.sev]}</span><span class="meta">${a.ago}</span></div></div>`;
+
+V.admin=()=>{const X=D.admin;return admin('admin','Tableau de bord',`
+<div class="card" style="border:2px solid #F1C4BE"><div class="ch"><span class="ic alert" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center">${i('siren')}</span><h3 style="font-size:19px">À traiter maintenant · 4 urgences</h3><div class="r"><a class="btn sm" href="#alertes">Ouvrir les alertes ${i('chevron-right')}</a></div></div><div class="cb">${D.alerts.slice(0,4).map(aRow).join('')}</div></div>
+<div class="g" style="margin-top:18px">
+${[['users','Éleveurs',fmt(X.breeders),'+35 ce mois','ok'],['paw-print','Animaux suivis',fmt(X.animals),'486 exploitations','ok'],['radio','Colliers en ligne','95 %',`${X.offline} hors ligne`,'info'],['wallet','Revenu mensuel','4,38 M','FCFA · +6,8 %','gold']].map(k=>`<div class="card kpi s3"><span class="ic ${k[4]}">${i(k[0])}</span><div><b>${k[2]}</b><span>${k[1]}</span><small>${k[3]}</small></div></div>`).join('')}
+<div class="card s8"><div class="ch"><h3>Animaux équipés</h3><span class="sub">12 derniers mois</span></div><div class="cb">${line({series:[{values:X.growth,color:'var(--c1)',fill:true,end:true}],labels:D.labels.months,h:230,min:0,max:2500,xEvery:1})}</div></div>
+<div class="card s4"><div class="ch"><h3>Abonnements</h3></div><div class="cb" style="display:grid;justify-items:center;gap:14px">${donut([{v:X.subs.active,color:'#1C7C54'},{v:X.subs.reminder,color:'#6E93B5'},{v:X.subs.degraded,color:'#C2913A'},{v:X.subs.suspended,color:'#B42318'}],{size:170,stroke:20,center:'88 %',sub:'à jour'})}<div style="display:grid;gap:8px;width:100%;font-size:15px">${[['ok','Payé',X.subs.active],['info','Rappel envoyé',X.subs.reminder],['watch','Mode réduit (J+5)',X.subs.degraded],['alert','Ligne suspendue (J+10)',X.subs.suspended]].map(r=>`<div class="row" style="justify-content:space-between"><span class="ast ${r[0]}">${r[1]}</span><b>${fmt(r[2])}</b></div>`).join('')}</div></div></div>
+<div class="card s6"><div class="ch"><h3>Animaux par région</h3></div><div class="cb">${X.regions.map(r=>`<div class="hbar"><span>${r.name}</span><span class="b"><i style="width:${r.v/612*100}%"></i></span><b class="num" style="text-align:right">${r.v}</b></div>`).join('')}</div></div>
+<div class="card s6"><div class="ch"><h3>État des colliers</h3><div class="r"><a class="btn sm" href="#colliers">Voir ${i('chevron-right')}</a></div></div><div class="cb">${[['battery-full','Batterie bonne','1 989','ok'],['battery-low','Batterie < 15 %','47','watch'],['wifi-off','Sans signal > 1 h','114','off'],['scissors','Sangle ou fermoir attaqué','3','alert']].map(r=>`<div class="lrow"><span class="ic ${r[3]}">${i(r[0])}</span><b style="flex:1">${r[1]}</b><b class="num" style="font:600 22px var(--display)">${r[2]}</b></div>`).join('')}</div></div></div>`)};
+
+V.alertes=()=>{const a=D.alerts[0];return admin('alertes','Alertes',`
+<div class="row" style="margin-bottom:16px"><span class="chip on">Toutes · 37</span><span class="chip">${i('siren')}Critiques · 4</span><span class="chip">Hautes · 11</span><span class="chip">Moyennes · 22</span></div>
+<div class="split"><div class="card" style="overflow:hidden">${D.alerts.map((x,k)=>`<div class="al-item ${k===0?'on':''}"><span class="ic ${sevIc(x.sev)}" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none">${i(x.icon)}</span><div style="flex:1;min-width:0"><b>${x.type}</b><small>${x.animal} · ${x.region} · il y a ${x.ago}</small><div style="margin-top:6px"><span class="ast ${x.sev}">${SEV[x.sev]}</span> <span class="ast off">${x.status}</span></div></div></div>`).join('')}</div>
+<div class="card" style="padding:22px"><div class="row"><span class="ast critical">Critique</span><span style="color:var(--muted);font-size:14px">${a.id} · il y a ${a.ago}</span></div><h2 style="font:600 26px var(--display);margin:10px 0 4px">${a.type}</h2><div style="color:var(--ink2)">${a.animal} · ${a.farm} · ${a.breeder} — ${a.detail}</div>
+<div class="mapbox" style="height:280px;margin-top:16px">${farmMap({animals:[byName('Bamba')],trail:true,labels:true})}</div>
+<h3 style="margin:20px 0 10px;font-size:16px">Ce qui s'est passé</h3><div class="tl"><div class="critical"><b>Boucle de la sangle rompue</b><small>09:41:07</small></div><div><b>Éleveur prévenu : notification, SMS, appel vocal</b><small>09:41:12</small></div><div><b>Position suivie toutes les minutes</b><small>09:43:30</small></div></div>
+<div class="row" style="margin-top:14px"><button class="btn pri">${i('user-check')}Je m'en occupe</button><button class="btn">${i('phone')}Appeler l'éleveur</button><button class="btn out-red">${i('shield-alert')}Statut VOLÉ</button><button class="btn" style="margin-left:auto">Clore</button></div></div></div>`)};
+
+V.colliers=()=>admin('colliers','Colliers',`
+<div class="g">${[['radio','En ligne','2 204','ok'],['wifi-off','Hors ligne > 1 h','114','off'],['battery-low','Batterie < 15 %','47','watch'],['scissors','Incidents sécurité','3','alert']].map(k=>`<div class="card kpi s3"><span class="ic ${k[3]}">${i(k[0])}</span><div><b>${k[2]}</b><span>${k[1]}</span></div></div>`).join('')}
+<div class="card s12"><div class="ch"><h3>Tous les colliers</h3><div class="r"><span class="chip on">Tous</span><span class="chip">À problème · 5</span><button class="btn sm pri">${i('plus')}Enregistrer</button></div></div><div class="cb" style="padding:12px 0 0"><div class="tw"><table class="t"><thead><tr><th>Collier</th><th>Animal · éleveur</th><th>État</th><th>Batterie</th><th>Dernier signal</th><th>Sécurité</th><th></th></tr></thead><tbody>
+${D.collars.map(c=>`<tr><td><b>${c.id}</b><div style="color:var(--muted);font-size:13.5px">v${c.fw}</div></td><td>${c.animal}<div style="color:var(--muted);font-size:13.5px">${c.breeder}</div></td><td><span class="ast ${CST[c.state][1]}">${CST[c.state][0]}</span></td><td>${batt(c.bat)}</td><td>${c.last==='—'?'—':'il y a '+c.last}</td><td>${c.strap==='Rompue'?`<span class="ast alert">${i('scissors')}Sangle coupée</span>`:c.lock==='Forcé'?`<span class="ast alert">${i('lock-open')}Fermoir forcé</span>`:'<span class="ast ok">OK</span>'}</td><td><button class="btn sm">Détails</button></td></tr>`).join('')}</tbody></table></div></div></div></div>`);
+
+V.vets=()=>admin('vets','Vétérinaires',`
+<div class="row" style="margin-bottom:16px"><div style="color:var(--ink2)"><b>38 partenaires</b> · 11 de garde cette nuit</div><button class="btn pri" style="margin-left:auto">${i('plus')}Ajouter un vétérinaire</button></div>
+<div class="g"><div class="s7" style="display:grid;gap:14px;align-content:start">${D.vets.map(v=>`<div class="card" style="padding:16px 18px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap"><span class="logo" style="width:52px;height:52px;border-radius:15px;background:var(--infosoft);color:var(--info);font:600 18px var(--display)">${initials(v.name.replace('Dr ',''))}</span><div style="flex:1;min-width:220px"><div class="row" style="gap:8px"><b style="font-size:17px">${v.name}</b><span class="ast ${v.open==='Fermé'?'off':'ok'}">${v.open}</span>${v.night?'<span class="ast info">Garde de nuit</span>':''}</div><div style="color:var(--ink2);font-size:15px">${v.cabinet} · ${v.spec}</div><div style="color:var(--muted);font-size:14px">${v.langs.join(', ')} · ★ ${v.rating} · répond en ${v.resp}</div></div><button class="btn sm">${i('pencil')}Modifier</button></div>`).join('')}</div>
+<div class="card s5"><div class="ch"><h3>Zones couvertes</h3></div><div class="cb"><div class="mapbox" style="height:440px">${vetMap({vets:D.vets})}</div></div></div></div>`);
+
+V.abonnements=()=>{const S=D.admin.subs;return admin('abonnements','Abonnements',`
+<div class="g">${[['circle-check','Payé',fmt(S.active),'ok'],['bell-ring','Rappel envoyé',S.reminder,'info'],['gauge','Mode réduit (J+5)',S.degraded,'watch'],['phone-off','Ligne suspendue (J+10)',S.suspended,'alert']].map(k=>`<div class="card kpi s3"><span class="ic ${k[3]}">${i(k[0])}</span><div><b>${k[2]}</b><span>${k[1]}</span></div></div>`).join('')}
+<div class="s12"><h2 class="sec" style="margin-top:8px">Si l'éleveur ne paie pas</h2><div class="steps">${[['var(--info)','Avant l\'échéance','Rappels SMS et vocaux dans sa langue, avec le lien de paiement'],['var(--gold)','J+5','Santé et rumination mises en pause, GPS conservé'],['var(--danger)','J+10','Ligne du collier suspendue'],['var(--emerald)','Paiement reçu','Tout redémarre en moins de 30 secondes']].map(s=>`<div style="border-top-color:${s[0]}"><b>${s[1]}</b><small>${s[2]}</small></div>`).join('')}</div><div class="note" style="margin-top:12px">${i('info')}<div>Règles du cahier des charges. Le calendrier des rappels et les alertes conservées en mode réduit restent à trancher (Livrable 3 : R‑12, R‑14).</div></div></div>
+<div class="s12"><h2 class="sec" style="margin-top:8px">Tarifs</h2><div class="g">${D.plans.map((p,k)=>`<div class="plan s3 ${k===2?'feat':''}"><b>${p.name}</b><div style="color:var(--muted);font-size:14.5px">${p.range}</div><div class="p">${fmt(p.month)} <small>FCFA / bête / mois</small></div><div style="color:var(--muted);font-size:14px">${p.save?p.save+' · ':''}${fmt(p.year)} FCFA / an</div></div>`).join('')}</div></div>
+<div class="card s12"><div class="ch"><h3>Derniers paiements</h3></div><div class="cb" style="padding:12px 0 0"><div class="tw"><table class="t"><thead><tr><th>Client</th><th>Montant</th><th>Moyen</th><th>Statut</th><th>Date</th></tr></thead><tbody>${D.payments.map(p=>`<tr><td><b>${p.who}</b></td><td class="num"><b>${fcfa(p.amount)}</b></td><td>${p.method}</td><td><span class="ast ${p.status==='Confirmé'?'ok':p.status==='Échoué'?'alert':'watch'}">${p.status}</span></td><td style="color:var(--muted)">${p.date}</td></tr>`).join('')}</tbody></table></div></div></div></div>`)};
+
+/* ================= PRINCIPES KISS ================= */
+V.principes=()=>admin('principes','Principes de design · KISS',`
+<div class="card" style="padding:26px"><div style="font-weight:700;color:var(--emerald);letter-spacing:.08em;text-transform:uppercase;font-size:13px">Maquette retenue · v2</div><h2 style="font:600 32px var(--display);margin:6px 0 8px">Sahel Premium, version simple</h2><p style="margin:0;color:var(--ink2);font-size:17px;max-width:820px">Même identité que la v1 (vert forêt, or du mil, titres en serif), mais conçue d'abord pour un éleveur qui ne sait pas lire. <b>Si un écran ne peut pas être compris sans lire, il n'est pas terminé.</b></p></div>
+<h2 class="sec">Les 10 règles</h2>
+<div class="g">${[['Une phrase avant un chiffre','« Teranga est malade » plutôt que « T° 40,2 °C ». Les chiffres restent dans « Plus d\'informations ».'],['Icône + mot + couleur','Jamais la couleur seule : vert ✓ Va bien · orange ! À surveiller · rouge sirène Urgent · gris Pas de signal.'],['Tout peut s\'écouter','Bouton « Écouter » sur chaque message important, en Wolof, Pulaar, Sérère ou Français (voix enregistrées).'],['La photo d\'abord','Chaque bête est reconnue par sa photo. Le nom et le numéro viennent ensuite.'],['5 menus, pas plus','Accueil · Mes bêtes · Carte · Vétérinaire · Payer. Toujours au même endroit (en bas sur téléphone).'],['Une action principale','Chaque alerte propose un seul grand bouton évident (« Appeler le vétérinaire », « Voir où il est »).'],['Gros boutons','52 px minimum, 64 px pour les actions principales. Texte de base 17 px.'],['Le lieu en mots','« Dans le pâturage », « Hors de la zone · 1,8 km » plutôt que des coordonnées GPS.'],['Confirmer ce qui est grave','Déclarer un vol se fait en 2 étapes, avec l\'explication de ce qui va se passer.'],['Un humain à portée','Bouton « Appeler l\'aide » toujours visible pour joindre l\'équipe Xellou Sam.']].map((r,k)=>`<div class="rule s6"><span class="n">${k+1}</span><div><b>${r[0]}</b><p>${r[1]}</p></div></div>`).join('')}</div>
+<h2 class="sec">Exemple</h2>
+<div class="dodont"><div class="no"><b style="color:var(--danger)">À éviter</b><p style="font-family:ui-monospace,monospace;font-size:15px;color:var(--ink2);margin:10px 0 0">XS-0143 · T° 40,2 °C · Δrum −38 % · ACT 9/100 · RSSI −88 dBm · Alerte RG‑03</p></div><div class="yes"><b style="color:var(--ok)">À faire</b><div class="row" style="margin-top:10px;flex-wrap:nowrap">${photo(byName('Teranga'),56)}<div><b style="font-size:18px">Teranga est malade</b><div style="color:var(--ink2)">Elle a de la fièvre.</div></div></div><a class="btn ok" style="margin-top:12px" href="#veto">${i('phone')}Appeler le vétérinaire</a></div></div>
+<h2 class="sec">Couleurs</h2>
+<div class="g">${[['Forêt','#0E3B2E','Navigation, boutons principaux'],['Émeraude · Va bien','#1C7C54','État normal, appeler'],['Orange · À surveiller','#B45309','Attention'],['Rouge · Urgent','#B42318','Urgences uniquement'],['Or du mil','#C2913A','Abonnement, valeur'],['Bleu · Écouter','#1E5AA8','Audio, information'],['Toile','#F6F5F1','Fond'],['Encre','#13201A','Texte']].map(c=>`<div class="swatch s3"><div class="c" style="background:${c[1]}"></div><div class="d"><b>${c[0]}</b><br><code>${c[1]}</code> · ${c[2]}</div></div>`).join('')}</div>
+<h2 class="sec">Typographie</h2>
+<div class="card" style="padding:22px"><div style="font:600 40px var(--display)">Teranga est malade</div><div style="color:var(--muted);font-size:14px">Fraunces 600 — titres et phrases d'état</div><div style="font-size:21px;font-weight:700;margin-top:14px">Atkinson Hyperlegible remplace Manrope</div><div style="color:var(--ink2)">Police conçue pour les personnes qui lisent difficilement : I, l et 1 bien différents, ainsi que O et 0. Texte de base 17 px côté éleveur, 15 px côté admin.</div></div>
+<h2 class="sec">Composants</h2>
+<div class="card" style="padding:22px;display:grid;gap:14px"><div class="row">${st('ok')}${st('watch')}${st('alert')}${st('off')}</div><div class="row"><button class="btn ok xl">${i('phone')}Appeler le vétérinaire</button><button class="btn xl">${i('map-pin')}Où est-elle ?</button>${SAY('Ceci est un exemple de lecture à voix haute.')}</div><div class="row"><button class="btn wave">${i('smartphone')}Payer avec Wave</button><button class="btn om">${i('smartphone')}Payer avec Orange Money</button><button class="btn out-red">${i('shield-alert')}Déclarer un vol</button></div></div>`);
+
+Kit.boot({name:'Maquette retenue — Sahel Premium · KISS',defaultIndex:2,iconAttrs:{'stroke-width':2},routes:{
+  principes:{label:'Principes KISS',render:V.principes},langue:{label:'Éleveur · Langue',render:V.langue},eleveur:{label:'Éleveur · Accueil',render:V.eleveur},
+  betes:{label:'Éleveur · Mes bêtes',render:V.betes},fiche:{label:'Éleveur · Une bête',render:V.fiche},alerte:{label:'Éleveur · Alerte urgente',render:V.alerte},
+  vol:{label:'Éleveur · Déclarer un vol',render:V.vol},carte:{label:'Éleveur · Carte',render:V.carte},veto:{label:'Éleveur · Vétérinaire',render:V.veto},
+  payer:{label:'Éleveur · Payer',render:V.payer},telephone:{label:'Aperçu téléphone',render:V.telephone},
+  admin:{label:'Admin · Tableau de bord',render:V.admin},alertes:{label:'Admin · Alertes',render:V.alertes},colliers:{label:'Admin · Colliers',render:V.colliers},
+  vets:{label:'Admin · Vétérinaires',render:V.vets},abonnements:{label:'Admin · Abonnements',render:V.abonnements}}});
+
+/* Lecture à voix haute — démo : voix française du navigateur. En production : voix enregistrées en Wolof, Pulaar, Sérère. */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;e.preventDefault();e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='fr-FR';u.rate=.92;speechSynthesis.speak(u);},true);
+</script>
+</body>
+</html>

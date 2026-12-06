@@ -1,0 +1,14 @@
+{
+  "name": "@xellou/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Types du domaine et règles métier du cahier des charges, partagés par le Web et l'API",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

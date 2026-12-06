@@ -1,0 +1,66 @@
+# XELLOU SAM — Plan d'implémentation de la plateforme Web
+
+> Démarré le 6 décembre 2026, après validation du design (Sahel Premium · KISS).
+> Périmètre : plateforme Web (Espace Éleveur + Espace Admin) et son backend. Pas d'application mobile, mais un backend réutilisable par une future application.
+> Référence : `docs/01` (fonctionnel), `docs/02` (architecture), `docs/03` (risques), `docs/05` (principes KISS).
+
+## 1. Inventaire des fonctionnalités du cahier des charges
+
+Légende de priorité : **P1** indispensable au premier pilote · **P2** nécessaire au lancement commercial · **P3** plus tard.
+
+| Module | Fonctionnalités | Règles | Priorité |
+|---|---|---|---|
+| M1 Comptes | Connexion éleveur par téléphone + code SMS ; connexion équipe par e‑mail + mot de passe + 2FA ; rôles et périmètres ; choix de la langue | — | P1 |
+| M2 Exploitations | Créer / modifier une exploitation, localisation, propriétaires | — | P1 |
+| M3 Cheptel & passeport | Bêtes avec photo, race, naissance, filiation, valeur, RFID ; carnet sanitaire ; statut VOLÉ ; transfert de propriété ; export PDF du passeport | RG‑12, RG‑13 | P1 (VOLÉ) · P2 (transfert, PDF) |
+| M4 Flotte de colliers | Stock, association collier ↔ bête datée, batterie, signal, firmware, SIM, sangle et fermoir ; commandes (lumière, haut‑parleur) | RG‑05, RG‑06, RG‑11 | P1 |
+| M5 Télémétrie & santé | Réception des mesures, température, rumination, activité ; historique et courbes | RG‑01 à RG‑04 | P1 |
+| M6 Carte & pâturages | Position des bêtes, trajet, zones cercle / polygone, autorisée / interdite | RG‑09, RG‑10 | P1 |
+| M7 Alertes | Moteur de règles, sévérité, workflow (nouvelle → en cours → résolue), assignation, historique ; temps réel | RG‑01 à RG‑06, RG‑11 | P1 |
+| M8 Vétérinaires | Annuaire, horaires, garde, zone ; recherche des plus proches et disponibles ; partage de fiche | RG‑19 | P1 |
+| M9 Abonnements & paiements | Paliers, crédit‑jours, paiement Wave / Orange Money, relances, mode réduit J+5, suspension J+10, réactivation < 30 s | RG‑15 à RG‑18 | P2 |
+| M10 Notifications | In‑app, SMS, rappels vaccins J‑7 / J‑1 / J0, messages vocaux en langues locales | RG‑14, RG‑20 | P1 (in‑app, SMS) · P3 (vocal) |
+| M11 Rapports | Statistiques, exports CSV / PDF | — | P2 |
+| M12 Paramètres & audit | Seuils, délais, langues, journal d'audit des actions sensibles | — | P2 |
+| Hors périmètre Web | Déverrouillage du fermoir (BLE/NFC, téléphone), registre public des loumas, espace vétérinaire | RG‑07, RG‑08 | P3 |
+
+## 2. Découpage en lots
+
+Chaque lot se termine par une démonstration et un point d'avancement. Le lot suivant ne démarre qu'après votre accord.
+
+| Lot | Contenu | Livrable visible |
+|---|---|---|
+| **0 · Fondations** | Monorepo, outillage, package `shared` (règles métier testées), application Web avec design system, polices, langues, navigation des deux espaces | Application qui démarre en local, avec les deux espaces et les composants KISS |
+| 1 · Backend de base | API NestJS, base PostgreSQL + PostGIS + TimescaleDB et Redis (Docker), schéma de données, données de démonstration | API documentée (OpenAPI), base remplie |
+| 2 · Comptes & accès | Connexion téléphone + code (SMS simulé en développement), connexion équipe + 2FA, rôles, périmètres | Se connecter comme éleveur ou admin |
+| 3 · Éleveurs, exploitations, cheptel | M1 à M3 de bout en bout (écrans + API), photos, passeport, déclaration de vol | Gérer ses bêtes pour de vrai |
+| 4 · Colliers & télémétrie | M4 + M5, **simulateur de colliers** (en attendant le choix du réseau), courbes | Bêtes « vivantes » sur l'écran |
+| 5 · Carte & pâturages | M6, carte, dessin des zones, sorties de zone | Carte du troupeau |
+| 6 · Alertes & temps réel | M7 + M10 in‑app / SMS simulé, workflow admin | Alerte reçue en direct |
+| 7 · Vétérinaires | M8, recherche par distance et disponibilité | « Appeler le vétérinaire » fonctionne |
+| 8 · Abonnements & paiements | M9 avec paiement en mode bac à sable | Recharger, mode réduit, réactivation |
+| 9 · Rapports, paramètres, audit | M11, M12 | Exports, réglages |
+| 10 · Mise en production | Sécurité, performances, déploiement Docker, sauvegardes | Plateforme en ligne |
+
+## 3. Décisions nécessaires plus tard (non bloquantes pour les lots 0 à 4)
+
+| Avant le lot | Décision | Référence |
+|---|---|---|
+| 5 | Fond de carte : MapLibre + OpenStreetMap (gratuit) ou Google Maps (payant) | D‑06 |
+| 6 | Fournisseur SMS | D‑07 |
+| 8 | Comptes marchands Wave / Orange Money ; calendrier unique des relances ; alertes conservées en mode réduit | R‑12, R‑13, R‑14 |
+| Raccordement des vrais colliers | Réseau LoRaWAN ou cellulaire | D‑05, R‑01 |
+
+## 4. Choix techniques confirmés pour le lot 0
+
+- npm workspaces (déjà installé, pas d'outil global supplémentaire) : `apps/web`, `packages/shared` ; `apps/api` arrive au lot 1.
+- TypeScript 7, React 19, Vite 8, Tailwind CSS 4, React Router 8, react‑i18next, TanStack Query, Vitest.
+- Polices auto‑hébergées (`@fontsource`) : l'application fonctionne sans Google Fonts, utile avec une connexion faible.
+- Icônes `lucide-react` (les mêmes que la maquette).
+
+## 5. Suivi d'avancement
+
+| Lot | État | Date |
+|---|---|---|
+| 0 · Fondations | **Terminé** — monorepo, 33 tests des règles métier, application Web (2 espaces, accueil éleveur, choix de langue) | 06/12/2026 |
+| 1 · Backend de base | En attente de votre accord | — |

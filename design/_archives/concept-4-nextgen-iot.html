@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xellou Sam · Concept 4 — Nexus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --void:#05070D;--deep:#0A0F1A;--glass:rgba(255,255,255,.035);--glass2:rgba(255,255,255,.06);--edge:rgba(148,163,184,.14);--edge2:rgba(148,163,184,.24);
+  --text:#E6EDF7;--muted:#8A97AD;--dim:#5B6880;
+  --lime:#B7F34A;--cyan:#3DD6F5;--violet:#8B7CF6;--red:#FF4D6D;--amber:#FFB547;
+  --c1:#B7F34A;--c2:#3DD6F5;--c3:#8B7CF6;--danger:#FF4D6D;--track:rgba(148,163,184,.12);--surface:#0A0F1A;
+  --font:'Space Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--void);color:var(--text);font:400 14px/1.5 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh;
+  background-image:radial-gradient(1200px 600px at 70% -10%,rgba(61,214,245,.08),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(139,124,246,.08),transparent 60%)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}
+.lucide{width:17px;height:17px;flex:none}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em}
+.mono{font-family:var(--mono)}
+/* command bar */
+.cmdbar{position:sticky;top:40px;z-index:20;height:60px;display:flex;align-items:center;gap:14px;padding:0 20px 0 96px;background:rgba(5,7,13,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--edge)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo .hex{width:30px;height:30px;display:grid;place-items:center;color:var(--void);background:var(--lime);clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
+.logo small{font:500 11px var(--mono);color:var(--muted);letter-spacing:.08em}
+.palette{flex:1;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;height:38px;padding:0 14px;border-radius:10px;background:var(--glass);border:1px solid var(--edge);color:var(--muted)}
+.palette input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;min-width:0}
+.palette kbd{font:500 11px var(--mono);border:1px solid var(--edge2);border-radius:5px;padding:1px 6px}
+.livepill{display:flex;align-items:center;gap:8px;font:500 12px var(--mono);color:var(--lime);padding:6px 10px;border-radius:20px;background:rgba(183,243,74,.08);border:1px solid rgba(183,243,74,.22);white-space:nowrap}
+.livepill i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.3}}
+.gb{width:38px;height:38px;border-radius:10px;border:1px solid var(--edge);background:var(--glass);display:grid;place-items:center;position:relative}
+.gb .d{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+/* dock */
+.dock{position:fixed;left:18px;top:50%;transform:translateY(-40%);z-index:25;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:18px;background:rgba(10,15,26,.78);backdrop-filter:blur(14px);border:1px solid var(--edge)}
+.dock a{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--muted);position:relative;transition:background .2s,color .2s}
+.dock a:hover{background:var(--glass2);color:var(--text)}
+.dock a.on{background:rgba(183,243,74,.12);color:var(--lime);box-shadow:inset 0 0 0 1px rgba(183,243,74,.35)}
+.dock a .n{position:absolute;top:4px;right:4px;font:600 9px/15px var(--mono);min-width:15px;height:15px;border-radius:8px;background:var(--red);color:#fff;text-align:center}
+.dock a[data-t]:hover::after{content:attr(data-t);position:absolute;left:58px;white-space:nowrap;padding:6px 10px;border-radius:8px;background:#111827;border:1px solid var(--edge);font-size:12px;color:var(--text)}
+.dock hr{border:0;height:1px;background:var(--edge);margin:4px 6px}
+.stage{padding:20px 22px 40px 96px}
+/* glass */
+.gl{background:var(--glass);border:1px solid var(--edge);border-radius:16px;backdrop-filter:blur(12px);position:relative;min-width:0}
+.gl.hl::before{content:"";position:absolute;inset:-1px;border-radius:16px;padding:1px;background:linear-gradient(140deg,rgba(183,243,74,.5),transparent 40%,transparent 60%,rgba(61,214,245,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.gh{display:flex;align-items:center;gap:10px;padding:14px 16px 0}
+.gh h3{font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.gh .r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.gbd{padding:12px 16px 16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s9{grid-column:span 9}.s12{grid-column:span 12}
+.big{font:600 34px/1 var(--font);letter-spacing:-.03em}.big small{font:500 13px var(--mono);color:var(--muted);margin-left:4px;letter-spacing:0}
+.lbl{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:6px;font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;border:1px solid;white-space:nowrap}
+.tag.critical,.tag.alert{color:var(--red);border-color:rgba(255,77,109,.4);background:rgba(255,77,109,.08)}
+.tag.high{color:#FF8A5B;border-color:rgba(255,138,91,.4);background:rgba(255,138,91,.08)}
+.tag.medium,.tag.watch,.tag.warn{color:var(--amber);border-color:rgba(255,181,71,.4);background:rgba(255,181,71,.07)}
+.tag.info{color:var(--cyan);border-color:rgba(61,214,245,.4);background:rgba(61,214,245,.07)}
+.tag.ok,.tag.online{color:var(--lime);border-color:rgba(183,243,74,.4);background:rgba(183,243,74,.07)}
+.tag.off,.tag.offline,.tag.stock,.tag.maint{color:var(--muted);border-color:var(--edge2);background:var(--glass)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--edge2);background:var(--glass);font-weight:500;white-space:nowrap}
+.btn:hover{background:var(--glass2)}
+.btn.pri{background:var(--lime);border-color:var(--lime);color:#0A1200;font-weight:600}.btn.pri:hover{box-shadow:0 0 24px rgba(183,243,74,.35)}
+.btn.dg{border-color:rgba(255,77,109,.45);color:var(--red)}.btn.dg.solid{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.sm{height:30px;padding:0 10px;font-size:12.5px;border-radius:8px}
+/* hero map */
+.hero{position:relative;height:620px;border-radius:20px;overflow:hidden;border:1px solid var(--edge);background:radial-gradient(ellipse at center,#0C1424 0%,#05070D 75%)}
+.hero .mapc{position:absolute;inset:0 22% 0 18%;display:grid;place-items:center}
+.hero .ov{position:absolute;display:grid;gap:12px}
+.hero .ov.l{left:16px;top:16px;width:270px}.hero .ov.r{right:16px;top:16px;bottom:16px;width:320px;grid-template-rows:auto 1fr}
+.hero .ov.b{left:300px;right:352px;bottom:16px}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px);pointer-events:none}
+.stream{overflow:auto;padding:0 6px 6px}
+.ev{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:10px;border-radius:10px;margin:6px 0;background:rgba(255,255,255,.02);border:1px solid transparent;animation:in .5s ease both}
+.ev.critical{border-color:rgba(255,77,109,.3);background:rgba(255,77,109,.06)}
+.ev .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center}
+.ev.critical .ic{background:rgba(255,77,109,.15);color:var(--red)}.ev.high .ic{background:rgba(255,138,91,.15);color:#FF8A5B}.ev.medium .ic{background:rgba(255,181,71,.12);color:var(--amber)}.ev.info .ic{background:rgba(61,214,245,.12);color:var(--cyan)}
+.ev b{font-weight:600;font-size:13px;display:block}.ev small{color:var(--muted);font-size:12px}.ev .t{font:500 11px var(--mono);color:var(--dim)}
+@keyframes in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt{padding:12px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid var(--edge)}
+.mt .v{font:600 22px var(--font);letter-spacing:-.02em;margin-top:2px}.mt .v small{font:500 11px var(--mono);color:var(--muted)}
+.mt .d{font:500 11px var(--mono);color:var(--lime)}.mt .d.dn{color:var(--red)}
+/* charts */
+.k-grid{stroke:rgba(148,163,184,.08)}.k-tick{fill:var(--dim);font:500 10px var(--mono)}.k-thr{font:600 10px var(--mono)}.k-donut-v{font:600 22px var(--font);fill:var(--text)}.k-donut-l{font:500 10px var(--mono);fill:var(--muted)}.k-ring-t{font:600 12px var(--mono);fill:var(--text)}
+.k-chart path[stroke]{filter:drop-shadow(0 0 4px currentColor)}
+/* maps */
+.m-map{display:block;width:100%;height:100%}
+.m-bg{fill:#070B14}.m-field{fill:rgba(61,214,245,.025);stroke:rgba(61,214,245,.08)}.m-field.alt{fill:rgba(139,124,246,.03)}
+.m-water{fill:none;stroke:rgba(61,214,245,.18);stroke-width:22;stroke-linecap:round}.m-road{fill:none;stroke:rgba(148,163,184,.14);stroke-width:8}.m-track{fill:none;stroke:rgba(148,163,184,.14);stroke-width:2;stroke-dasharray:2 6}
+.m-tree{fill:rgba(183,243,74,.07)}
+.m-zone-ok{fill:rgba(183,243,74,.05);stroke:#B7F34A;stroke-width:2;filter:drop-shadow(0 0 6px rgba(183,243,74,.6))}.m-zone-warn{fill:none;stroke:rgba(255,181,71,.6);stroke-width:1.2;stroke-dasharray:4 6}
+.m-zone-no{fill:rgba(255,77,109,.06);stroke:#FF4D6D;stroke-width:1.6;stroke-dasharray:3 4}
+.m-zlabel{font:500 13px var(--mono);fill:#B7F34A;letter-spacing:.06em}.m-zlabel.no{fill:#FF4D6D}.m-build rect{fill:rgba(148,163,184,.1);stroke:rgba(148,163,184,.35)}.m-label{font:500 13px var(--mono);fill:#5B6880}.m-label.sm{font-size:12px}
+.m-animal .m-dot{fill:#B7F34A;stroke:#05070D;stroke-width:2;filter:drop-shadow(0 0 6px #B7F34A)}.m-animal.watch .m-dot{fill:#FFB547;filter:drop-shadow(0 0 6px #FFB547)}.m-animal.alert .m-dot{fill:#FF4D6D;filter:drop-shadow(0 0 8px #FF4D6D)}.m-animal.off .m-dot{fill:#5B6880;filter:none}
+.m-pulse{fill:none;stroke:#FF4D6D;stroke-width:2;animation:rp 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes rp{0%{transform:scale(.6);opacity:1}100%{transform:scale(3);opacity:0}}
+.m-alabel{font:500 13px var(--mono);fill:#C9D3E3}.m-trail{fill:none;stroke:#FF4D6D;stroke-width:2;stroke-dasharray:4 5;filter:drop-shadow(0 0 4px #FF4D6D);animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-18}}
+.m-vet circle{fill:#8B7CF6;stroke:#05070D;stroke-width:2;filter:drop-shadow(0 0 6px #8B7CF6)}.m-vet path{stroke:#05070D}.m-vet.closed circle{fill:#5B6880;filter:none}.m-vnum{font:600 14px var(--mono);fill:#C9D3E3}
+.m-cover{fill:rgba(139,124,246,.05);stroke:rgba(139,124,246,.4);stroke-dasharray:3 5}.m-farm circle{fill:#3DD6F5}.m-farm .m-pulse{stroke:#3DD6F5}
+.sn-land{fill:rgba(61,214,245,.03);stroke:rgba(61,214,245,.45);stroke-width:.8;filter:drop-shadow(0 0 6px rgba(61,214,245,.35))}.sn-river{fill:none;stroke:rgba(61,214,245,.25);stroke-width:1.5}
+.sn-grid{stroke:rgba(148,163,184,.06);stroke-width:.4}.sn-dot{fill:#B7F34A;opacity:.75}.sn-bubble{fill:none}.sn-label{font:500 7px var(--mono);fill:#8A97AD;letter-spacing:.05em}
+.sn-alert{fill:#FF4D6D}.sn-alert-pulse{fill:none;stroke:#FF4D6D;stroke-width:1;animation:rp 1.8s infinite;transform-box:fill-box;transform-origin:center}
+/* radar */
+.radar{position:relative;aspect-ratio:1;max-height:560px;margin:0 auto}
+.radar svg{width:100%;height:100%}
+.sweep{transform-origin:300px 300px;animation:sw 6s linear infinite}@keyframes sw{to{transform:rotate(360deg)}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.at{padding:14px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid var(--edge);display:grid;gap:10px;transition:border-color .2s}
+.at:hover{border-color:var(--edge2)}.at.alert{border-color:rgba(255,77,109,.35);background:rgba(255,77,109,.05)}.at.watch{border-color:rgba(255,181,71,.3)}
+.at .top{display:flex;align-items:center;gap:10px}.at .top b{font-size:15px;font-weight:600}.at .top small{display:block;font:500 11px var(--mono);color:var(--muted)}
+.at .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.at .row3 div{font:500 10px var(--mono);color:var(--muted)}.at .row3 b{display:block;font:600 15px var(--font);color:var(--text)}
+.hexav{width:38px;height:38px;display:grid;place-items:center;font:600 12px var(--mono);clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);background:rgba(183,243,74,.14);color:var(--lime)}
+.hexav.watch{background:rgba(255,181,71,.15);color:var(--amber)}.hexav.alert{background:rgba(255,77,109,.18);color:var(--red)}.hexav.off{background:var(--glass2);color:var(--muted)}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:10px 12px;border-bottom:1px solid var(--edge);white-space:nowrap}
+.t td{padding:11px 12px;border-bottom:1px solid rgba(148,163,184,.07);white-space:nowrap}
+.t tr:hover td{background:rgba(255,255,255,.02)}
+.tw{overflow-x:auto}
+.bb{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono)}.bb span{display:inline-block;width:52px;height:4px;border-radius:2px;background:var(--track);overflow:hidden}.bb span i{display:block;height:100%}
+.ticker{display:flex;gap:28px;white-space:nowrap;font:500 12px var(--mono);color:var(--muted);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker div{display:flex;gap:28px;animation:tk 40s linear infinite}@keyframes tk{to{transform:translateX(-50%)}}
+.ticker b{color:var(--text);font-weight:500}.ticker .r{color:var(--red)}.ticker .g{color:var(--lime)}
+.swatch{border-radius:14px;overflow:hidden;border:1px solid var(--edge)}.swatch .c{height:70px}.swatch .d{padding:10px 12px;font-size:12.5px;background:var(--glass)}.swatch code{font-family:var(--mono);color:var(--muted)}
+.inp{height:42px;border-radius:10px;border:1px solid var(--edge2);background:rgba(255,255,255,.03);color:var(--text);padding:0 12px;font:inherit;width:100%}.inp:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 3px rgba(183,243,74,.15)}
+.seg{display:inline-flex;border:1px solid var(--edge);border-radius:8px;padding:2px;background:var(--glass)}.seg a{padding:4px 10px;border-radius:6px;font:500 11.5px var(--mono);color:var(--muted)}.seg a.on{background:var(--glass2);color:var(--text)}
+.hairline{height:1px;background:linear-gradient(90deg,transparent,var(--edge2),transparent);margin:12px 0}
+.gauge-row{display:flex;gap:14px;align-items:center}
+@media (max-width:1280px){.hero{height:auto;display:grid;gap:12px;padding:12px}.hero .mapc,.hero .ov{position:static;inset:auto;width:auto!important}.hero .mapc{height:420px}.s3{grid-column:span 6}.s4,.s5{grid-column:span 6}.s7,.s8,.s9{grid-column:span 12}}
+@media (max-width:860px){
+  .dock{top:auto;bottom:10px;left:50%;transform:translateX(-50%);flex-direction:row;padding:6px;border-radius:16px}.dock hr,.dock .hm{display:none}.dock a{width:44px;height:44px}
+  .cmdbar{padding:0 12px}.palette{display:none}.logo small{display:none}.stage{padding:14px 12px 96px}.s3,.s4,.s5,.s6{grid-column:span 12}.hero .mapc{height:320px}.metrics[style]{grid-template-columns:1fr 1fr!important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../shared/mock-data.js"></script>
+<script src="../shared/kit.js"></script>
+<script>
+const {fmt,fcfa,i,initials,spark,line,bars,donut,ring,farmMap,senegal,vetMap}=Kit, D=XS;
+const SEV={critical:'Critique',high:'Haute',medium:'Moyenne',info:'Info'},ST={ok:'Nominal',watch:'Surveiller',alert:'Alerte',off:'Hors ligne'};
+const CST={online:'En ligne',offline:'Hors ligne',warn:'Batt. faible',alert:'Alerte',stock:'Stock',maint:'Maint.'};
+const COL={ok:'#B7F34A',watch:'#FFB547',alert:'#FF4D6D',off:'#5B6880'};
+const bb=b=>`<span class="bb"><span><i style="width:${b}%;background:${b<15?'#FF4D6D':b<40?'#FFB547':'#B7F34A'}"></i></span>${b}%</span>`;
+
+function shell(space,active,content){
+  const A=[['admin','scan-eye','Supervision'],['alertes','siren','Alertes',37],['colliers','radio-tower','Flotte IoT'],['animaux','paw-print','Animaux'],['#','users','Éleveurs'],['vets','stethoscope','Vétérinaires'],['abonnements','wallet','Abonnements']];
+  const F=[['eleveur','radar','Mon troupeau'],['animaux','paw-print','Animaux'],['fiche','heart-pulse','Santé'],['#','fence','Zones'],['#','stethoscope','Vétérinaires'],['#','wallet','Crédit']];
+  const nav=(space==='admin'?A:F).map((n,k)=>`<a href="${n[0].startsWith('#')?n[0]:'#'+n[0]}" class="${n[0]===active?'on':''} ${k>4?'hm':''}" data-t="${n[2]}" aria-label="${n[2]}">${i(n[1])}${n[3]?`<span class="n">${n[3]}</span>`:''}</a>`).join('');
+  return `<header class="cmdbar"><div class="logo"><span class="hex">${i('activity')}</span><div>XELLOU SAM<br><small>${space==='admin'?'MISSION CONTROL':'FERME KEUR MOUSSA'}</small></div></div>
+  <label class="palette">${i('search')}<input placeholder="Aller à… animal, collier, éleveur, alerte" aria-label="Palette de commandes"><kbd>Ctrl K</kbd></label>
+  <span class="livepill"><i></i>LIVE · ${space==='admin'?'2 204 nœuds':'13/14 colliers'}</span><button class="gb" aria-label="Notifications">${i('bell')}<span class="d"></span></button><button class="gb" aria-label="Langue">${i('languages')}</button></header>
+  <nav class="dock" aria-label="Navigation">${nav}<hr><a href="${space==='admin'?'#eleveur':'#admin'}" data-t="${space==='admin'?'Espace éleveur':'Espace admin'}" aria-label="Changer d'espace">${i('repeat')}</a><a href="#identite" class="hm" data-t="Système" aria-label="Système">${i('settings')}</a></nav>
+  <main class="stage">${content}</main>`;
+}
+const ev=(a,k)=>`<div class="ev ${a.sev}" style="animation-delay:${k*.08}s"><span class="ic">${i(a.icon)}</span><div><b>${a.type}</b><small>${a.animal} · ${a.region}</small></div><span class="t">${a.ago}</span></div>`;
+const ticker=()=>{const it=`<span><b>C-1052</b> <span class="r">STRAP_BREAK</span> 14.7531,-17.0412</span><span><b>C-1043</b> T=40.2°C ACT=9</span><span><b>WV-88213</b> <span class="g">+25 200 FCFA</span> crédit +30 j</span><span><b>GW-THIES-04</b> 312 nœuds · RSSI moy −91</span><span><b>C-0907</b> GEOFENCE_EXIT +240 m</span><span><b>OTA</b> v1.4.2 → 312 colliers <span class="g">OK</span></span><span><b>C-0733</b> BATT=9%</span>`;return `<div class="ticker"><div>${it}${it}</div></div>`};
+
+function radar(){
+  const cx=300,cy=300,ox=440,oy=300;let s=`<defs><radialGradient id="rg"><stop offset="0" stop-color="rgba(183,243,74,.08)"/><stop offset="1" stop-color="rgba(183,243,74,0)"/></radialGradient><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="rgba(183,243,74,0)"/><stop offset="1" stop-color="rgba(183,243,74,.35)"/></linearGradient></defs>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="280" fill="url(#rg)" stroke="rgba(148,163,184,.18)"/>`;
+  [70,140,210].forEach(r=>s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(148,163,184,.12)" stroke-dasharray="2 5"/>`);
+  s+=`<line x1="20" y1="300" x2="580" y2="300" stroke="rgba(148,163,184,.1)"/><line x1="300" y1="20" x2="300" y2="580" stroke="rgba(148,163,184,.1)"/>`;
+  [['250 m',70],['500 m',140],['1 km',210],['2 km',280]].forEach(t=>s+=`<text x="${cx+4}" y="${cy-t[1]+14}" fill="#5B6880" font-family="JetBrains Mono" font-size="11">${t[0]}</text>`);
+  s+=`<circle cx="${cx}" cy="${cy}" r="210" fill="none" stroke="#B7F34A" stroke-width="1.5" opacity=".55" style="filter:drop-shadow(0 0 6px #B7F34A)"/><text x="${cx+150}" y="${cy+160}" fill="#B7F34A" font-family="JetBrains Mono" font-size="11" opacity=".8">ZONE AUTORISÉE</text>`;
+  s+=`<g class="sweep"><path d="M300 300 L580 300 A280 280 0 0 0 498 102 Z" fill="url(#sg)" opacity=".5"/></g>`;
+  D.animals.forEach(a=>{let dx=(a.x-ox),dy=(a.y-oy);const d=Math.hypot(dx,dy)||1;let r=a.name==='Bamba'?262:Math.min(d*1.05,200);const x=cx+dx/d*r,y=cy+dy/d*r;const c=COL[a.status];
+    s+=`<g>${a.status==='alert'?`<circle cx="${x}" cy="${y}" r="8" class="m-pulse"/>`:''}<circle cx="${x}" cy="${y}" r="${a.status==='alert'?6:4.5}" fill="${c}" style="filter:drop-shadow(0 0 6px ${c})"/><text x="${x+9}" y="${y+4}" fill="${a.status==='ok'?'#8A97AD':c}" font-family="JetBrains Mono" font-size="11">${a.name}</text></g>`});
+  s+=`<circle cx="${cx}" cy="${cy}" r="7" fill="#3DD6F5" style="filter:drop-shadow(0 0 8px #3DD6F5)"/><text x="${cx+10}" y="${cy+18}" fill="#3DD6F5" font-family="JetBrains Mono" font-size="11">ENCLOS</text>`;
+  return `<svg viewBox="0 0 600 600" role="img" aria-label="Radar du troupeau">${s}</svg>`;
+}
+
+const V={};
+V.identite=()=>shell('admin','#',`
+<div class="grid"><div class="gl hl s7"><div class="gbd" style="padding:26px"><div class="lbl">Concept 4</div><h1 style="font-size:46px;margin-top:6px">Nexus</h1><p style="color:var(--muted);font-size:16px;max-width:620px">Une plateforme IoT de nouvelle génération : chaque collier est un nœud vivant d'un réseau. Fond profond pour faire « briller » les signaux, verre dépoli pour superposer les couches d'information sur la carte, mouvement discret pour rendre le temps réel perceptible.</p>
+<div class="hairline"></div><ul style="color:var(--muted);line-height:1.9;padding-left:18px;margin:0"><li>Aucune barre latérale : <b style="color:var(--text)">dock flottant</b> + <b style="color:var(--text)">palette de commandes</b> (Ctrl K)</li><li>La carte est la page : panneaux de verre superposés</li><li>Lumière = information : seule la donnée importante émet un halo</li><li>Animations ≤ 2 s, désactivées si « réduire les animations » est actif</li></ul></div></div>
+<div class="gl s5"><div class="gbd" style="padding:26px"><div class="lbl">Typographie</div><div style="font:600 52px/1 var(--font);letter-spacing:-.04em;margin-top:12px">2 204<span style="color:var(--lime)">.</span></div><div style="color:var(--muted);font-size:12.5px">Space Grotesk 600 — titres et grands nombres</div><div style="font:500 15px var(--mono);margin-top:16px;color:var(--cyan)">C-1052 · RSSI −97 dBm · 14.7531</div><div style="color:var(--muted);font-size:12.5px">JetBrains Mono — télémétrie, identifiants, libellés techniques</div></div></div></div>
+<div class="grid" style="margin-top:16px">${[['Vide','#05070D'],['Signal lime','#B7F34A'],['Cyan','#3DD6F5'],['Violet','#8B7CF6'],['Rouge alerte','#FF4D6D'],['Ambre','#FFB547'],['Texte','#E6EDF7'],['Atténué','#8A97AD']].map(c=>`<div class="swatch s3"><div class="c" style="background:${c[1]};${c[0]==='Vide'?'box-shadow:inset 0 0 0 1px rgba(148,163,184,.2)':''}"></div><div class="d"><b>${c[0]}</b> · <code>${c[1]}</code></div></div>`).join('')}</div>
+<div class="grid" style="margin-top:16px"><div class="gl s4"><div class="gh"><h3>Boutons</h3></div><div class="gbd" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri">${i('zap')}Action</button><button class="btn">${i('download')}Exporter</button><button class="btn dg">${i('shield-alert')}Volé</button><button class="btn sm">Petit</button><span class="seg"><a class="on">24H</a><a>7J</a><a>30J</a></span></div></div>
+<div class="gl s4"><div class="gh"><h3>États</h3></div><div class="gbd" style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag critical">Critique</span><span class="tag high">Haute</span><span class="tag medium">Moyenne</span><span class="tag info">Info</span><span class="tag ok">Nominal</span><span class="tag off">Hors ligne</span></div></div>
+<div class="gl s4"><div class="gh"><h3>Champ</h3></div><div class="gbd"><input class="inp" placeholder="Rayon de la zone (m)" value="200"></div></div>
+<div class="gl s6"><div class="gh"><h3>Graphique</h3></div><div class="gbd">${line({series:[{values:D.admin.uplinks24,color:'#3DD6F5',fill:true}],labels:D.labels.hours,h:160,min:400,max:1000,xEvery:4})}</div></div>
+<div class="gl s6"><div class="gh"><h3>Indicateurs</h3></div><div class="gbd gauge-row">${ring(95,{size:90,stroke:7,color:'#B7F34A'})}${ring(86,{size:90,stroke:7,color:'#3DD6F5'})}${ring(12,{size:90,stroke:7,color:'#FF4D6D'})}</div></div></div>`);
+
+V.admin=()=>{const A=D.admin;return shell('admin','admin',`
+<div class="hero"><div class="scan"></div><div class="mapc">${senegal({regions:A.regions,dots:true,grid:true,alerts:true,bubbles:false})}</div>
+<div class="ov l"><div class="gl hl"><div class="gbd"><div class="lbl">Nœuds actifs</div><div class="big" style="font-size:48px;margin-top:6px">2 204<small>/ 2 318</small></div><div style="margin-top:10px">${spark([2101,2120,2150,2160,2181,2190,2204],{h:36,color:'#B7F34A'})}</div><div class="hairline"></div><div class="metrics">
+<div class="mt"><div class="lbl">Éleveurs</div><div class="v">${A.breeders}</div><div class="d">+${A.breedersDelta}%</div></div><div class="mt"><div class="lbl">Exploit.</div><div class="v">${A.farms}</div><div class="d">+${A.farmsDelta}%</div></div>
+<div class="mt"><div class="lbl">Hors ligne</div><div class="v">${A.offline}</div><div class="d dn">+8 / 24 h</div></div><div class="mt"><div class="lbl">MRR</div><div class="v">4,38<small> M</small></div><div class="d">+${A.mrrDelta}%</div></div></div></div></div>
+<div class="gl"><div class="gbd" style="display:flex;gap:14px;align-items:center">${donut([{v:A.critical,color:'#FF4D6D'},{v:A.high,color:'#FF8A5B'},{v:A.medium,color:'#FFB547'}],{size:86,stroke:9,center:'37',sub:'ALERTES',gap:3,track:'rgba(148,163,184,.1)'})}<div style="display:grid;gap:4px;font:500 12px var(--mono)"><span style="color:var(--red)">● ${A.critical} critiques</span><span style="color:#FF8A5B">● ${A.high} hautes</span><span style="color:var(--amber)">● ${A.medium} moyennes</span></div></div></div></div>
+<div class="ov r"><div class="gl"><div class="gh"><h3>Flux d'événements</h3><div class="r"><span class="tag critical">${A.critical} crit.</span></div></div><div class="gbd" style="padding-bottom:6px;font:500 11px var(--mono);color:var(--dim)">Tri : sévérité ↓ puis récence</div></div>
+<div class="gl stream">${D.alerts.map(ev).join('')}</div></div>
+<div class="ov b"><div class="gl"><div class="gbd" style="padding:10px 14px">${ticker()}</div></div></div></div>
+<div class="grid" style="margin-top:16px">
+<div class="gl s4"><div class="gh"><h3>Débit réseau · msg/h</h3></div><div class="gbd">${line({series:[{values:A.uplinks24,color:'#3DD6F5',fill:true,end:true}],labels:D.labels.hours,h:160,min:400,max:1000,xEvery:6,ticks:3})}</div></div>
+<div class="gl s4"><div class="gh"><h3>Énergie de la flotte</h3></div><div class="gbd">${A.battery.map((b,k)=>`<div style="display:grid;grid-template-columns:72px 1fr 52px;gap:10px;align-items:center;padding:8px 0;font:500 12px var(--mono)"><span style="color:var(--muted)">${b.l}</span><span style="height:6px;border-radius:3px;background:var(--track);overflow:hidden"><i style="display:block;height:100%;width:${b.v/1287*100}%;background:${['#FF4D6D','#FFB547','#3DD6F5','#B7F34A'][k]};box-shadow:0 0 10px ${['#FF4D6D','#FFB547','#3DD6F5','#B7F34A'][k]}"></i></span><span style="text-align:right">${fmt(b.v)}</span></div>`).join('')}</div></div>
+<div class="gl s4"><div class="gh"><h3>Cycle de recouvrement</h3></div><div class="gbd gauge-row" style="justify-content:space-around">${[[88,'#B7F34A','Actifs'],[4,'#3DD6F5','Rappel'],[5,'#FFB547','J+5'],[3,'#FF4D6D','J+10']].map(r=>`<div style="text-align:center">${ring(r[0],{size:64,stroke:5,color:r[1]})}<div class="lbl" style="margin-top:4px">${r[2]}</div></div>`).join('')}</div></div>
+<div class="gl s8"><div class="gh"><h3>Activité système</h3></div><div class="gbd">${D.activity.map(a=>`<div style="display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(148,163,184,.07)"><span style="color:var(--cyan)">${i(a.icon)}</span><span style="flex:1;color:#C9D3E3">${a.text}</span><span class="mono" style="color:var(--dim);font-size:11.5px">${a.ago}</span></div>`).join('')}</div></div>
+<div class="gl s4"><div class="gh"><h3>Croissance · 12 mois</h3></div><div class="gbd">${bars({values:A.growth,labels:D.labels.months.map((m,k)=>k%3?'':m),h:200,color:'#8B7CF6',hi:11,gap:.35,radius:2})}</div></div></div>`)};
+
+V.eleveur=()=>{const F=D.farmer;return shell('farmer','eleveur',`
+<div class="grid">
+<div class="gl hl s7"><div class="gh"><h3>Radar du troupeau</h3><div class="r"><span class="seg"><a class="on">Radar</a><a>Carte</a><a>Trajets</a></span></div></div><div class="gbd"><div class="radar">${radar()}</div></div></div>
+<div class="s5" style="display:grid;gap:16px;align-content:start">
+<div class="gl" style="border-color:rgba(255,77,109,.4);background:rgba(255,77,109,.06)"><div class="gbd"><div style="display:flex;gap:12px;align-items:center"><span class="tag critical">Critique</span><span class="mono" style="color:var(--muted);font-size:12px">il y a 4 min</span></div><h2 style="font-size:22px;margin-top:10px">Sangle sectionnée — Bamba</h2><div style="color:var(--muted)">1,8 km hors zone, en mouvement à 5 km/h vers le nord-est.</div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn dg solid">${i('crosshair')}Suivre en direct</button><button class="btn dg">${i('shield-alert')}Déclarer volé</button></div></div></div>
+<div class="gl"><div class="gbd"><div style="display:flex;gap:12px;align-items:center"><span class="tag critical">Critique</span><span class="mono" style="color:var(--muted);font-size:12px">il y a 12 min</span></div><h2 style="font-size:22px;margin-top:10px">Teranga · 40,2 °C · immobile</h2><div style="margin-top:8px">${line({series:[{values:F.tempDay,color:'#FF4D6D',fill:true,sw:1.8}],labels:D.labels.hours,h:110,min:38.4,max:40.6,xEvery:6,ticks:2,left:30,thr:{v:39.5,label:'39,5',color:'#FFB547'},fmtY:v=>v.toFixed(1)})}</div><a class="btn" href="#fiche" style="margin-top:6px">${i('stethoscope')}3 vétérinaires disponibles</a></div></div>
+<div class="metrics" style="grid-template-columns:repeat(3,1fr)"><div class="mt"><div class="lbl">Animaux</div><div class="v">14</div><div class="d">10 nominaux</div></div><div class="mt"><div class="lbl">Colliers</div><div class="v">13<small>/14</small></div><div class="d dn">1 hors ligne</div></div><div class="mt"><div class="lbl">Crédit</div><div class="v">18<small> j</small></div><div class="d">→ ${F.nextDue}</div></div></div>
+<div class="gl"><div class="gbd" style="display:flex;align-items:center;gap:14px">${ring(60,{size:64,stroke:6,color:'#B7F34A',text:'18 j'})}<div style="flex:1"><b>Grande ferme · 25 200 FCFA/mois</b><div style="color:var(--muted);font-size:13px">14 animaux × 1 800 FCFA</div></div><button class="btn pri">${i('zap')}Recharger</button></div></div></div>
+<div class="s12"><div class="gh" style="padding:6px 2px 12px"><h3>Télémétrie par animal</h3><div class="r"><a class="btn sm" href="#animaux">Tout le cheptel ${i('arrow-right')}</a></div></div><div class="tiles">${D.animals.slice(0,5).concat(D.animals[10],D.animals[11]).map(tile).join('')}</div></div></div>`)};
+function tile(a){return `<a class="at ${a.status}" href="#fiche"><div class="top"><span class="hexav ${a.status}">${initials(a.name)}</span><div><b>${a.name}</b><small>${a.id} · ${a.breed}</small></div><span class="tag ${a.status}" style="margin-left:auto">${ST[a.status]}</span></div>
+<div class="row3"><div>T°<b style="${a.temp>39.5?'color:var(--red)':''}">${a.temp?a.temp.toFixed(1):'—'}</b></div><div>RUM.<b style="${a.rumDelta<=-30?'color:var(--red)':''}">${a.rumDelta==null?'—':(a.rumDelta>0?'+':'')+a.rumDelta+'%'}</b></div><div>BATT.<b style="${a.bat<15?'color:var(--red)':''}">${a.bat}%</b></div></div>
+${a.temp?spark(a.t7,{h:26,color:COL[a.status],sw:1.5}):`<div class="mono" style="font-size:11px;color:var(--dim);height:26px">dernier signal ${a.seen}</div>`}</a>`}
+
+V.animaux=()=>shell('farmer','animaux',`
+<div style="display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px"><div><div class="lbl">Ferme Keur Moussa</div><h1 style="font-size:34px">Cheptel <span style="color:var(--muted)">14</span></h1></div><div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><span class="seg"><a class="on">Tuiles</a><a>Liste</a><a>Radar</a></span><span class="seg"><a class="on">Tous</a><a>Alertes 2</a><a>Ovins</a><a>Bovins</a><a>Caprins</a></span><button class="btn pri">${i('plus')}Appairer un collier</button></div></div>
+<div class="tiles">${[...D.animals].sort((x,y)=>({alert:0,watch:1,off:2,ok:3}[x.status]-{alert:0,watch:1,off:2,ok:3}[y.status])).map(tile).join('')}</div>`);
+
+V.fiche=()=>{const a=D.animals[1],F=D.farmer;return shell('farmer','fiche',`
+<div class="grid"><div class="gl hl s12"><div class="gbd" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:20px"><span class="hexav alert" style="width:64px;height:64px;font-size:18px">TE</span><div><div style="display:flex;gap:10px;align-items:center"><h1 style="font-size:32px">Teranga</h1><span class="tag critical">Fièvre + immobilité</span></div><div class="mono" style="color:var(--muted);font-size:12.5px">${a.id} · LADOUM · BREBIS · 2 ANS · RFID ${a.rfid} · C-1043</div></div>
+<div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn">${i('lightbulb')}Balise LED</button><button class="btn">${i('volume-2')}Voix</button><button class="btn">${i('mic')}Écoute 30 s</button><button class="btn dg solid">${i('phone')}Dr Diallo · 6,2 km</button></div></div></div>
+${[['Température','40,2','°C','#FF4D6D',94],['Rumination','−38','%','#FF4D6D',62],['Activité','9','/100','#FFB547',9],['Batterie','64','%','#B7F34A',64]].map(m=>`<div class="gl s3"><div class="gbd" style="display:flex;align-items:center;gap:14px">${ring(m[4],{size:70,stroke:6,color:m[3],label:false})}<div><div class="lbl">${m[0]}</div><div class="big" style="color:${m[3]}">${m[1]}<small>${m[2]}</small></div></div></div></div>`).join('')}
+<div class="gl s8"><div class="gh"><h3>Signal thermique · 24 h</h3><div class="r"><span class="seg"><a class="on">24H</a><a>7J</a><a>30J</a></span></div></div><div class="gbd">${line({series:[{values:F.tempDay,color:'#FF4D6D',fill:true,end:true}],labels:D.labels.hours,h:220,min:38.4,max:40.6,xEvery:3,thr:{v:39.5,label:'SEUIL 39,5 °C',color:'#FFB547'},fmtY:v=>v.toFixed(1)})}<div style="margin-left:40px">${bars({values:F.act24,h:70,color:'#3DD6F5',gap:.2,radius:1,ticks:1,left:0})}</div></div></div>
+<div class="gl s4"><div class="gh"><h3>Passeport numérique</h3><div class="r"><span class="tag ok">Vérifié</span></div></div><div class="gbd"><table class="t"><tbody>${[['Propriétaire','M. Ndiaye'],['Naissance','02/09/2024'],['Filiation','Serigne × Sokhna'],['Poids','78 kg'],['Valeur',fcfa(a.value)],['Statut','ACTIF']].map(r=>`<tr><td style="color:var(--muted)">${r[0]}</td><td class="mono" style="text-align:right">${r[1]}</td></tr>`).join('')}</tbody></table><div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><button class="btn sm">${i('qr-code')}QR</button><button class="btn sm">${i('file-text')}PDF</button><button class="btn sm">${i('repeat')}Transfert</button><button class="btn sm dg">${i('shield-alert')}Volé</button></div></div></div>
+<div class="gl s5"><div class="gh"><h3>Rumination · 7 j</h3></div><div class="gbd">${bars({values:F.rum7,labels:D.labels.days7,h:180,color:'#B7F34A',hi:6,max:520,gap:.4,radius:3})}</div></div>
+<div class="gl s4"><div class="gh"><h3>Journal</h3></div><div class="gbd">${D.timeline.map(t=>`<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid rgba(148,163,184,.07)"><span class="tag ${t.sev}" style="height:fit-content">${SEV[t.sev].slice(0,4)}</span><div><div style="font-size:13px">${t.text}</div><div class="mono" style="font-size:11px;color:var(--dim)">${t.ago}</div></div></div>`).join('')}</div></div>
+<div class="gl s3"><div class="gh"><h3>Position</h3></div><div class="gbd"><div style="height:220px;border-radius:12px;overflow:hidden">${farmMap({animals:[a],zoneLabels:false,r:9})}</div></div></div></div>`)};
+
+V.colliers=()=>shell('admin','colliers',`
+<div style="display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px"><div><div class="lbl">Flotte IoT · LoRa 868 MHz</div><h1 style="font-size:34px">2 318 nœuds</h1></div><div style="margin-left:auto;display:flex;gap:8px"><button class="btn">${i('cpu')}OTA v1.4.2</button><button class="btn pri">${i('plus')}Provisionner</button></div></div>
+<div class="grid">${[['En ligne','2 204','95,1 %','#B7F34A',95],['Hors ligne','114','+8 / 24 h','#5B6880',5],['Batterie < 15 %','47','seuil CDC','#FFB547',2],['Incidents sécurité','3','sangle · fermoir','#FF4D6D',100]].map(m=>`<div class="gl s3"><div class="gbd" style="display:flex;gap:14px;align-items:center">${ring(m[4],{size:62,stroke:5,color:m[3],label:false})}<div><div class="lbl">${m[0]}</div><div class="big">${m[1]}</div><div class="mono" style="font-size:11.5px;color:var(--muted)">${m[2]}</div></div></div></div>`).join('')}
+<div class="gl s4"><div class="gh"><h3>Passerelles LoRa</h3></div><div class="gbd">${[['GW-THIES-04',312,-91,'ok'],['GW-LOUGA-02',198,-95,'ok'],['GW-KAOLACK-01',176,-99,'watch'],['GW-MATAM-01',0,null,'off']].map(g=>`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(148,163,184,.07)"><span style="color:${COL[g[3]]}">${i('radio-tower')}</span><span class="mono" style="flex:1">${g[0]}</span><span class="mono" style="color:var(--muted);font-size:12px">${g[1]} nœuds</span><span class="tag ${g[3]}">${g[2]??'OFF'}</span></div>`).join('')}<div class="mono" style="font-size:11px;color:var(--dim);margin-top:8px">Infrastructure gateways : hypothèse à valider (Livrable 3 · R‑02)</div></div></div>
+<div class="gl s8"><div class="gh"><h3>Registre des nœuds</h3><div class="r"><span class="seg"><a class="on">Tous</a><a>Alertes</a><a>Batterie</a><a>Off</a></span></div></div><div class="tw"><table class="t"><thead><tr><th>Nœud</th><th>Animal</th><th>État</th><th>Batt.</th><th>RSSI</th><th>Vu</th><th>Sangle</th><th>Fermoir</th><th>FW</th></tr></thead><tbody>
+${D.collars.map(c=>`<tr><td class="mono" style="color:var(--cyan)">${c.id}</td><td>${c.animal}<div class="mono" style="font-size:11px;color:var(--dim)">${c.breeder}</div></td><td><span class="tag ${c.state}">${CST[c.state]}</span></td><td>${bb(c.bat)}</td><td class="mono">${c.rssi??'—'}</td><td class="mono" style="color:var(--muted)">${c.last}</td><td class="mono" style="${c.strap==='Rompue'?'color:var(--red)':''}">${c.strap==='Rompue'?'BREAK':c.strap}</td><td class="mono" style="${c.lock==='Forcé'?'color:var(--red)':''}">${c.lock==='Forcé'?'FORCED':c.lock}</td><td class="mono" style="color:var(--dim)">${c.fw}</td></tr>`).join('')}</tbody></table></div></div></div>`);
+
+V.alertes=()=>{const a=D.alerts[0];return shell('admin','alertes',`
+<div class="grid"><div class="gl s4 stream" style="max-height:760px"><div class="gh" style="padding:12px 8px 4px"><h3>File · 37</h3><div class="r"><span class="seg"><a class="on">Tout</a><a>Crit.</a><a>Santé</a><a>Sécu.</a></span></div></div>${D.alerts.map(ev).join('')}</div>
+<div class="s8" style="display:grid;gap:16px;align-content:start"><div class="gl hl" style="border-color:rgba(255,77,109,.35)"><div class="gbd" style="padding:20px"><div style="display:flex;gap:10px;align-items:center"><span class="tag critical">Critique</span><span class="mono" style="color:var(--muted);font-size:12px">${a.id} · T+${a.ago}</span><span class="tag off" style="margin-left:auto">${a.status}</span></div><h1 style="font-size:30px;margin-top:10px">${a.type}</h1><div style="color:var(--muted)">${a.animal} · ${a.farm} · ${a.breeder} · ${a.detail}</div>
+<div style="height:320px;border-radius:14px;overflow:hidden;margin-top:14px;border:1px solid var(--edge)">${farmMap({animals:[D.animals[10]],trail:true,labels:true})}</div>
+<div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:12px"><div class="mt"><div class="lbl">Distance</div><div class="v">1,8<small> km</small></div></div><div class="mt"><div class="lbl">Vitesse</div><div class="v">5<small> km/h</small></div></div><div class="mt"><div class="lbl">Cap</div><div class="v">NE<small> 52°</small></div></div><div class="mt"><div class="lbl">Notifié</div><div class="v">3<small> canaux</small></div></div></div>
+<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn pri">${i('user-check')}Prendre en charge</button><button class="btn">${i('phone')}Éleveur</button><button class="btn dg">${i('shield-alert')}Statut VOLÉ + alerte Loumas</button><button class="btn" style="margin-left:auto">Clore</button></div></div></div>
+<div class="gl"><div class="gh"><h3>Chronologie</h3></div><div class="gbd mono" style="font-size:12.5px;line-height:2"><div><span style="color:var(--dim)">09:41:07.204</span> <span style="color:var(--red)">STRAP_LOOP_OPEN</span> GPIO interrupt · C-1052</div><div><span style="color:var(--dim)">09:41:07.981</span> GNSS fix 14.7442,-17.0518 (hdop 1.1)</div><div><span style="color:var(--dim)">09:41:09.330</span> Uplink LoRa reçu · GW-THIES-04 · RSSI −97</div><div><span style="color:var(--dim)">09:41:12.016</span> <span style="color:var(--lime)">NOTIFY</span> push + SMS → +221 77 ••• •• 30</div><div><span style="color:var(--dim)">09:43:30.552</span> Mode suivi rapproché · position / 60 s</div></div></div></div></div>`)};
+
+V.vets=()=>shell('admin','vets',`
+<div class="grid"><div class="gl s7"><div class="gh"><h3>Couverture vétérinaire · Thiès</h3><div class="r"><span class="tag info">38 partenaires</span><span class="tag ok">11 de garde</span></div></div><div class="gbd"><div style="height:520px;border-radius:14px;overflow:hidden">${vetMap({vets:D.vets,route:true})}</div></div></div>
+<div class="s5" style="display:grid;gap:12px;align-content:start"><div style="display:flex;gap:8px"><button class="btn pri">${i('plus')}Ajouter</button><button class="btn">${i('upload')}Importer</button></div>
+${D.vets.map((v,k)=>`<div class="gl ${k===0?'hl':''}"><div class="gbd" style="display:flex;gap:12px;align-items:flex-start"><span class="hexav" style="background:rgba(139,124,246,.18);color:var(--violet)">${k+1}</span><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${v.name}</b><span class="tag ${v.open==='Fermé'?'off':'ok'}">${v.open}</span>${v.night?'<span class="tag info">Nuit</span>':''}</div><div style="color:var(--muted);font-size:13px">${v.cabinet}</div><div class="mono" style="font-size:11.5px;color:var(--dim);margin-top:4px">${v.dist.toFixed(1)} KM · ★ ${v.rating} · RÉP. ${v.resp} · ${v.langs.join('/').toUpperCase()}</div></div><button class="gb" aria-label="Appeler">${i('phone')}</button></div></div>`).join('')}</div></div>`);
+
+V.abonnements=()=>{const S=D.admin.subs;return shell('admin','abonnements',`
+<div style="display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px"><div><div class="lbl">Revenus · prépaiement crédit-jours</div><h1 style="font-size:34px">4,38 M FCFA <span style="color:var(--lime);font-size:18px">▲ 6,8 %</span></h1></div><div style="margin-left:auto;display:flex;gap:8px"><button class="btn">${i('download')}Exporter</button><button class="btn pri">${i('send')}Relancer</button></div></div>
+<div class="grid">
+<div class="gl hl s12"><div class="gh"><h3>Pipeline de recouvrement (règles CDC)</h3></div><div class="gbd" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">${[['ACTIF',S.active,'#B7F34A','Services complets'],['J‑3 → J',S.reminder,'#3DD6F5','Rappels SMS · vocal · lien'],['J+5',S.degraded,'#FFB547','TinyML / santé désactivés'],['J+10',S.suspended,'#FF4D6D','SIM IoT suspendue']].map((s,k)=>`<div class="mt" style="border-color:${s[2]}44"><div class="lbl" style="color:${s[2]}">${s[0]}</div><div class="v" style="font-size:30px">${fmt(s[1])}</div><div style="color:var(--muted);font-size:12.5px">${s[3]}</div><div style="height:3px;border-radius:2px;background:${s[2]};box-shadow:0 0 12px ${s[2]};margin-top:10px;width:${[100,40,48,30][k]}%"></div></div>`).join('')}<div class="mono" style="grid-column:1/-1;font-size:11px;color:var(--dim)">↻ RÉGULARISATION → RÉACTIVATION &lt; 30 S · Calendrier de rappel à unifier (R‑12)</div></div></div>
+${D.plans.map((p,k)=>`<div class="gl s3 ${k===2?'hl':''}"><div class="gbd"><div class="lbl">${p.range}</div><div style="font-weight:600;font-size:17px;margin-top:4px">${p.name}</div><div class="big" style="margin-top:10px">${fmt(p.month)}<small>FCFA/mois</small></div><div class="mono" style="font-size:11.5px;color:var(--muted)">${fmt(p.year)} / an ${p.save?`· <span style="color:var(--lime)">${p.save}</span>`:''}</div></div></div>`).join('')}
+<div class="gl s5"><div class="gh"><h3>Encaissements · M FCFA</h3></div><div class="gbd">${line({series:[{values:D.admin.revenue,color:'#B7F34A',fill:true,end:true}],labels:D.labels.months,h:200,min:0,max:5,xEvery:2,fmtY:v=>v.toFixed(1)})}</div></div>
+<div class="gl s7"><div class="gh"><h3>Transactions temps réel</h3><div class="r"><span class="tag info">Wave 64 %</span><span class="tag high">OM 36 %</span></div></div><div class="tw"><table class="t"><thead><tr><th>Réf.</th><th>Client</th><th>Canal</th><th>Montant</th><th>État</th><th>Horodatage</th></tr></thead><tbody>${D.payments.map(p=>`<tr><td class="mono" style="color:var(--cyan)">${p.ref}</td><td>${p.who}</td><td>${p.method}</td><td class="mono">${fmt(p.amount)}</td><td><span class="tag ${p.status==='Confirmé'?'ok':p.status==='Échoué'?'critical':'medium'}">${p.status}</span></td><td class="mono" style="color:var(--dim)">${p.date}</td></tr>`).join('')}</tbody></table></div></div></div>`)};
+
+Kit.boot({home:'../index.html',name:'Concept 4 — Nexus',defaultIndex:1,iconAttrs:{'stroke-width':1.5},routes:{
+  identite:{label:'Identité visuelle',render:V.identite},admin:{label:'Admin · Mission control',render:V.admin},eleveur:{label:'Éleveur · Radar',render:V.eleveur},
+  animaux:{label:'Éleveur · Cheptel',render:V.animaux},fiche:{label:'Éleveur · Fiche animal',render:V.fiche},colliers:{label:'Admin · Flotte IoT',render:V.colliers},
+  alertes:{label:'Admin · Alertes',render:V.alertes},vets:{label:'Admin · Vétérinaires',render:V.vets},abonnements:{label:'Admin · Abonnements',render:V.abonnements}}});
+</script>
+</body>
+</html>
