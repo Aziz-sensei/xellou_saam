@@ -31,6 +31,8 @@ npm run build
 
 **Mode test** : avec `DEV_LOGIN_ANY=true` dans `apps/api/.env`, n'importe quel e-mail et mot de passe ouvrent l'administration en Super Admin (sans double authentification), et n'importe quel numéro et code ouvrent l'espace éleveur (un numéro inconnu ouvre la ferme de Moussa). L'API refuse de démarrer en production si ce réglage est activé, et les tests automatiques le coupent toujours.
 
+Les photos des bêtes déposées en développement sont rangées dans `apps/api/storage/` (jamais versionné).
+
 ## Organisation
 
 | Dossier | Rôle |

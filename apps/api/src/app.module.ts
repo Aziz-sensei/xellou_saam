@@ -9,6 +9,11 @@ import { AuthModule } from './auth/auth.module.js';
 import { AccessModule } from './access/access.module.js';
 import { FarmsController } from './farms/farms.controller.js';
 import { UsersController } from './users/users.controller.js';
+import { AnimalsController } from './animals/animals.controller.js';
+import { AnimalsService } from './animals/animals.service.js';
+import { BreedersController } from './breeders/breeders.controller.js';
+import { BreedersService } from './breeders/breeders.service.js';
+import { StorageService } from './storage/storage.service.js';
 
 @Module({
   imports: [
@@ -18,6 +23,14 @@ import { UsersController } from './users/users.controller.js';
     AccessModule,
     AuthModule,
   ],
-  controllers: [HealthController, MetaController, FarmsController, UsersController],
+  controllers: [
+    HealthController,
+    MetaController,
+    FarmsController,
+    UsersController,
+    AnimalsController,
+    BreedersController,
+  ],
+  providers: [AnimalsService, BreedersService, StorageService],
 })
 export class AppModule {}

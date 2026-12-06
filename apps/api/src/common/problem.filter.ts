@@ -30,6 +30,7 @@ const CODE_BY_STATUS: Record<number, string> = {
   403: 'forbidden',
   404: 'not_found',
   409: 'conflict',
+  413: 'payload_too_large',
   422: 'validation_failed',
   429: 'too_many_requests',
   503: 'service_unavailable',

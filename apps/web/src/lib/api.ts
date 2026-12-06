@@ -14,6 +14,8 @@ export class ApiError extends Error {
     message: string,
     readonly retryAfterSeconds?: number,
     readonly attemptsLeft?: number,
+    /** Erreurs par champ (validation). */
+    readonly errors?: { field: string; message: string }[],
   ) {
     super(message);
   }
@@ -63,6 +65,7 @@ async function toError(res: Response): Promise<ApiError> {
     typeof body.detail === 'string' ? body.detail : res.statusText,
     typeof body.retryAfterSeconds === 'number' ? body.retryAfterSeconds : undefined,
     typeof body.attemptsLeft === 'number' ? body.attemptsLeft : undefined,
+    Array.isArray(body.errors) ? (body.errors as { field: string; message: string }[]) : undefined,
   );
 }
 
@@ -93,7 +96,10 @@ export function refreshSession(): Promise<SessionResponse | null> {
 
 interface Options {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  /** Objet envoyé en JSON, ou FormData pour un fichier (photo). */
   body?: unknown;
+  /** « blob » pour lire une image. */
+  as?: 'json' | 'blob';
   /** false pour les routes publiques (connexion). */
   auth?: boolean;
   headers?: Record<string, string>;
@@ -101,18 +107,19 @@ interface Options {
 
 export async function api<T>(
   path: string,
-  { method = 'GET', body, auth = true, headers = {} }: Options = {},
+  { method = 'GET', body, auth = true, headers = {}, as = 'json' }: Options = {},
 ): Promise<T> {
+  const isForm = body instanceof FormData;
   const send = () =>
     fetch(`${BASE}${path}`, {
       method,
       credentials: 'same-origin',
       headers: {
-        ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+        ...(body !== undefined && !isForm ? { 'Content-Type': 'application/json' } : {}),
         ...(auth && accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
         ...headers,
       },
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
     });
 
   let res = await send();
@@ -126,6 +133,7 @@ export async function api<T>(
   }
   if (!res.ok) throw await toError(res);
   if (res.status === 204) return undefined as T;
+  if (as === 'blob') return (await res.blob()) as T;
   return (await res.json()) as T;
 }
 

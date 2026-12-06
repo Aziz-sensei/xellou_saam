@@ -48,6 +48,11 @@ const DevOtp = z.object({
   code: z.string().max(20).optional(),
 });
 const StaffLogin = z.object({ email: z.email().max(200), password: z.string().min(1).max(200) });
+/** Mode test : n'importe quel texte comme e-mail et mot de passe. */
+const DevStaffLogin = z.object({
+  email: z.string().max(200).default(''),
+  password: z.string().max(200).default(''),
+});
 const StaffMfa = z.object({
   challengeId: z.string().min(10).max(100),
   code: z.string().regex(/^\d{6}$/, '6 chiffres attendus'),
@@ -114,10 +119,13 @@ export class AuthController {
   @HttpCode(200)
   @ApiOperation({ summary: 'Équipe : e-mail + mot de passe (étape 1/2)' })
   async staffLogin(
-    @Body(new ZodPipe(StaffLogin)) body: z.infer<typeof StaffLogin>,
+    @Body() raw: unknown,
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ) {
+    const body = new ZodPipe(this.auth.devLoginAnyEnabled() ? DevStaffLogin : StaffLogin).transform(
+      raw,
+    );
     const r = await this.auth.staffLogin(body.email, body.password, this.meta(req));
     // Mode test : session ouverte directement (pas d'étape 2FA).
     if (r.mfa === 'none') return { mfa: 'none' as const, ...this.respond(res, r.login) };

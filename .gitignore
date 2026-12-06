@@ -10,3 +10,6 @@ coverage/
 
 # Client Prisma généré
 apps/api/src/generated/
+
+# Fichiers déposés en développement (photos des bêtes)
+apps/api/storage/

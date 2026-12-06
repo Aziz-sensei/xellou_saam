@@ -181,7 +181,7 @@ export function AdminLoginPage() {
                 {t('staff.email')}
                 <input
                   className={field}
-                  type="email"
+                  type={anyLogin ? 'text' : 'email'}
                   autoComplete="username"
                   required
                   value={email}

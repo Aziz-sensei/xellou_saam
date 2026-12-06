@@ -74,6 +74,15 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 - Codes SMS : 6 chiffres, 5 min, 5 essais, 1 envoi par minute, 5 par heure ; même réponse que le numéro soit inscrit ou non (on ne révèle pas qui possède des bêtes).
 - Le fournisseur SMS réel se branchera au lot 6 derrière la même interface (`SmsProvider`).
 
+### Ajouts du lot 3
+
+- Photos des bêtes stockées sur disque (`STORAGE_DIR`), servies uniquement aux comptes autorisés ; format vérifié par le contenu du fichier (JPEG, PNG, WebP, 5 Mo maximum). Un stockage objet pourra remplacer le disque au lot 10 sans changer l'API.
+- État d'une bête calculé par l'API à partir des alertes ouvertes et du collier : « urgent », « à surveiller », « va bien », « pas de signal », et « sans collier ».
+- **Valeur proposée, à valider** : un collier est « hors ligne » après **120 min** sans mesure (le CDC prévoit un délai paramétrable, sans le chiffrer ; réglable au lot 9).
+- Droits : le propriétaire et l'équipe (super admin, support) modifient ; un membre de la ferme consulte, complète le carnet sanitaire et peut déclarer un vol ; finance et technicien IoT consultent.
+- Déclaration de vol (RG-12) en 2 étapes, tracée dans le journal d'audit, visible par l'équipe dans le « registre des vols ». Le scan d'une bête volée par un tiers reste hors périmètre Web (application mobile / registre public).
+- Reporté, comme prévu au cahier des charges : transfert de propriété via Mobile Money (RG-13, P2, dépend du lot 8), export PDF du passeport (P2), position de la ferme sur la carte (lot 5), invitation de membres d'une ferme.
+
 ## 5. Suivi d'avancement
 
 | Lot | État | Date |
@@ -81,4 +90,5 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 | 0 · Fondations | **Terminé** — monorepo, 33 tests des règles métier, application Web (2 espaces, accueil éleveur, choix de langue) | 06/12/2026 |
 | 1 · Backend de base | **Terminé** — API NestJS documentée (OpenAPI), schéma de 22 tables couvrant les 12 modules, migration, données de démonstration (14 bêtes, 4 712 mesures, 5 alertes, 4 vétérinaires), 10 tests unitaires + 4 tests de bout en bout | 06/12/2026 |
 | 2 · Comptes & accès | **Terminé** — connexion éleveur par téléphone + code SMS (simulé en développement), connexion équipe par e-mail + mot de passe + double authentification obligatoire, sessions sécurisées (renouvellement, détection de vol de jeton, déconnexion immédiate), rôles et périmètres ; écrans Connexion, Mon compte, Administration ; 13 nouveaux tests de bout en bout | 06/12/2026 |
-| 3 · Éleveurs, exploitations, cheptel | En attente de votre accord | — |
+| 3 · Éleveurs, exploitations, cheptel | **Terminé** — Espace Éleveur sur données réelles (accueil, Mes bêtes, fiche et passeport, photo, carnet de santé, ajout et modification, déclaration de vol en 2 étapes) ; Espace Admin (éleveurs : liste, inscription, fiche, suspension, exploitations ; animaux : liste, filtres, registre des vols, fiche) ; 15 nouveaux tests de bout en bout | 06/12/2026 |
+| 4 · Colliers & télémétrie | En attente de votre accord | — |

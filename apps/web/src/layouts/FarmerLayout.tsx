@@ -17,8 +17,8 @@ import { LANGUAGES } from '@xellou/shared';
 import { Logo } from '../components/Logo';
 import { buttonClass } from '../components/Button';
 import { ListenButton } from '../components/ListenButton';
-import { demoHerd } from '../mocks/demo';
 import { useAuth } from '../auth/AuthProvider';
+import { HerdProvider, useHerd } from '../farmer/HerdContext';
 
 /** Règle KISS n°5 : 5 menus, pas plus, toujours au même endroit. */
 const NAV: { to: string; icon: LucideIcon; key: string }[] = [
@@ -29,16 +29,20 @@ const NAV: { to: string; icon: LucideIcon; key: string }[] = [
   { to: '/eleveur/payer', icon: Wallet, key: 'nav.pay' },
 ];
 
-function hasUrgent() {
-  return demoHerd.some((a) => a.status === 'alert');
+export function FarmerLayout() {
+  return (
+    <HerdProvider>
+      <FarmerShell />
+    </HerdProvider>
+  );
 }
 
-export function FarmerLayout() {
+function FarmerShell() {
   const { t, i18n } = useTranslation();
   const { user, signOut } = useAuth();
+  const { farms, hasUrgent: urgent } = useHerd();
   const navigate = useNavigate();
-  const urgent = hasUrgent();
-  const farmName = user?.farms[0]?.name ?? t('app.farm');
+  const farmName = farms[0]?.name ?? user?.farms[0]?.name ?? '';
   const langName = LANGUAGES.find((l) => l.code === i18n.language)?.name ?? 'Français';
 
   return (
@@ -143,6 +147,7 @@ export function FarmerPage({
 }) {
   const { t } = useTranslation();
   const { user } = useAuth();
+  const { hasUrgent } = useHerd();
   const initials = (user?.fullName ?? '')
     .split(' ')
     .map((w) => w[0])
@@ -154,11 +159,11 @@ export function FarmerPage({
         <span className="md:hidden">
           <Logo size={40} />
         </span>
-        <h1 className="font-display text-[21px] leading-tight font-semibold md:text-[26px]">
+        <h1 className="min-w-0 truncate font-display text-[21px] leading-tight font-semibold md:text-[26px]">
           {title}
         </h1>
         <div className="ml-auto flex items-center gap-2.5">
-          {say && <ListenButton text={say} />}
+          {say && <ListenButton text={say} compact />}
           <Link
             to="/langue"
             className="hidden size-[52px] place-items-center rounded-[14px] border-2 border-line bg-surface md:grid"
@@ -172,7 +177,7 @@ export function FarmerPage({
             aria-label={t('nav.alerts')}
           >
             <Bell className="size-6" aria-hidden />
-            {hasUrgent() && (
+            {hasUrgent && (
               <span className="absolute top-2.5 right-[11px] size-[11px] rounded-full border-2 border-white bg-alert" />
             )}
           </Link>

@@ -1,7 +1,9 @@
-import type { AnimalStatus } from '@xellou/shared';
+import type { AnimalStatus, Species } from '@xellou/shared';
+import { ShieldAlert } from 'lucide-react';
 import { STATUS_META } from './Status';
+import { useAuthedImage } from '../lib/useAuthedImage';
 
-export type Species = 'ovin' | 'bovin' | 'caprin';
+export type { Species };
 
 const BG: Record<Species, string> = {
   ovin: 'linear-gradient(150deg,#F3DFC2,#E7C597)',
@@ -56,39 +58,61 @@ function Silhouette({ species }: { species: Species }) {
   );
 }
 
-/** Règle KISS n°4 : la photo d'abord, entourée de la couleur d'état + pastille icône. */
+/**
+ * Règle KISS n°4 : la photo d'abord, entourée de la couleur d'état + pastille icône.
+ * `photoUrl` est l'adresse de la photo dans l'API (chargée avec la session) ; sans photo, une silhouette.
+ * Une bête volée est toujours entourée de rouge, avec un cadenas.
+ */
 export function AnimalPhoto({
   species,
   status,
   size = 96,
   photoUrl,
   name,
+  stolen = false,
 }: {
   species: Species;
   status: AnimalStatus;
   size?: number;
-  photoUrl?: string;
+  photoUrl?: string | null;
   name: string;
+  stolen?: boolean;
 }) {
-  const meta = STATUS_META[status];
-  const Icon = meta.icon;
+  const src = useAuthedImage(photoUrl);
+  const meta = STATUS_META[stolen ? 'alert' : status];
+  const Icon = stolen ? ShieldAlert : meta.icon;
+  const badge = Math.max(28, Math.min(40, Math.round(size * 0.36)));
   return (
     <span
       className={`relative grid flex-none place-items-center rounded-[18px] ring-4 ${meta.ring}`}
-      style={{ width: size, height: size, background: photoUrl ? undefined : BG[species] }}
+      style={{ width: size, height: size, background: src ? undefined : BG[species] }}
       role="img"
       aria-label={name}
     >
-      {photoUrl ? (
-        <img src={photoUrl} alt="" className="size-full rounded-[18px] object-cover" />
+      {src ? (
+        <img src={src} alt="" className="size-full rounded-[18px] object-cover" />
       ) : (
         <Silhouette species={species} />
       )}
       <span
-        className={`absolute -right-1.5 -bottom-1.5 grid size-[34px] place-items-center rounded-full border-[3px] border-white text-white ${meta.badge}`}
+        className={`absolute -right-1.5 -bottom-1.5 grid place-items-center rounded-full border-[3px] border-white text-white ${meta.badge}`}
+        style={{ width: badge, height: badge }}
       >
-        <Icon className="size-[18px]" aria-hidden />
+        <Icon style={{ width: badge * 0.53, height: badge * 0.53 }} aria-hidden />
       </span>
+    </span>
+  );
+}
+
+/** Tuile d'espèce (sans état) : utilisée pour choisir l'animal dans un formulaire. */
+export function SpeciesTile({ species, size = 72 }: { species: Species; size?: number }) {
+  return (
+    <span
+      className="grid flex-none place-items-center rounded-[16px]"
+      style={{ width: size, height: size, background: BG[species] }}
+      aria-hidden
+    >
+      <Silhouette species={species} />
     </span>
   );
 }

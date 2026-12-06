@@ -41,6 +41,8 @@ const EnvSchema = z
      * l'administration, sans double authentification. Interdit en production.
      */
     DEV_LOGIN_ANY: bool,
+    /** Dossier des fichiers déposés (photos des bêtes). Relatif au dossier de lancement de l'API. */
+    STORAGE_DIR: z.string().min(1).default('storage'),
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV !== 'production') return;

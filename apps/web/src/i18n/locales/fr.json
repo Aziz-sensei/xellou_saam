@@ -35,7 +35,8 @@
     "ok": "Va bien",
     "watch": "À surveiller",
     "alert": "Urgent",
-    "off": "Pas de signal"
+    "off": "Pas de signal",
+    "noCollar": "Sans collier"
   },
   "listen": "Écouter",
   "language": {
@@ -56,7 +57,14 @@
     "paidDays": "{{count}} jours",
     "paid": "payés",
     "myAnimals": "Mes bêtes",
-    "seeAll": "Tout voir"
+    "seeAll": "Tout voir",
+    "stolen": "{{name}} est déclaré volé",
+    "stolen_female": "{{name}} est déclarée volée",
+    "stolenDetail": "Son passeport est marqué VOLÉ.",
+    "empty": "Vous n'avez pas encore de bête.",
+    "addFirst": "Ajouter ma première bête",
+    "noSubscription": "pas d'abonnement",
+    "loadError": "Impossible de charger vos bêtes."
   },
   "soon": {
     "title": "Bientôt disponible",
@@ -142,5 +150,290 @@
     "iot_technician": "Technicien IoT",
     "breeder_owner": "Éleveur",
     "breeder_member": "Membre"
+  },
+  "species": {
+    "ovin": "Mouton",
+    "bovin": "Vache",
+    "caprin": "Chèvre"
+  },
+  "sex": {
+    "female": "Femelle",
+    "male": "Mâle"
+  },
+  "life": {
+    "active": "En règle",
+    "stolen": "Volé",
+    "stolen_female": "Volée",
+    "sold": "Vendu",
+    "sold_female": "Vendue",
+    "dead": "Mort",
+    "dead_female": "Morte"
+  },
+  "age": {
+    "months_one": "{{count}} mois",
+    "months_other": "{{count}} mois",
+    "years_one": "{{count}} an",
+    "years_other": "{{count}} ans"
+  },
+  "issue": {
+    "strap_cut": {
+      "title": "La sangle de {{name}} a été coupée",
+      "far": "La bête est à {{km}} km de la ferme. Allez voir tout de suite.",
+      "detail": "Allez voir tout de suite."
+    },
+    "clasp_forced": {
+      "title": "Le collier de {{name}} a été ouvert de force",
+      "detail": "Allez voir tout de suite."
+    },
+    "critical_health": {
+      "title": "{{name}} est très malade",
+      "detail": "Fièvre, et la bête ne bouge presque plus."
+    },
+    "vet_needed": {
+      "title": "{{name}} a besoin du vétérinaire",
+      "detail": "Fièvre, et la bête rumine moins."
+    },
+    "fever": {
+      "title": "{{name}} a de la fièvre",
+      "temp": "Température : {{temp}} °C.",
+      "detail": "Température trop haute."
+    },
+    "geofence_exit": {
+      "title": "{{name}} est hors du pâturage",
+      "detail": "Allez voir où se trouve la bête."
+    },
+    "rumination_drop": {
+      "title": "{{name}} rumine moins",
+      "pct": "{{pct}} % de moins que d'habitude.",
+      "detail": "Moins que d'habitude."
+    },
+    "low_battery": {
+      "title": "Le collier de {{name}} est presque vide",
+      "pct": "Batterie à {{pct}} %. Pensez à le recharger.",
+      "detail": "Pensez à le recharger."
+    },
+    "offline": {
+      "title": "Le collier de {{name}} ne répond plus",
+      "hours_one": "Pas de signal depuis {{count}} heure.",
+      "hours_other": "Pas de signal depuis {{count}} heures.",
+      "detail": "Pas de signal."
+    },
+    "health_reminder": {
+      "title": "Un soin est prévu pour {{name}}",
+      "detail": "Regardez le carnet de santé."
+    }
+  },
+  "actions": {
+    "locate": "Voir sur la carte",
+    "callVet": "Appeler le vétérinaire",
+    "check": "Voir la fiche"
+  },
+  "health": {
+    "title": "Carnet de santé",
+    "add": "Ajouter un soin",
+    "empty": "Aucun soin noté pour l'instant.",
+    "doneOn": "Fait le {{date}}",
+    "dueOn": "À faire le {{date}}",
+    "late": "En retard",
+    "soon": "Bientôt",
+    "what": "Quel soin ?",
+    "label": "Nom du soin",
+    "when": "C'est fait ou à prévoir ?",
+    "done": "C'est fait",
+    "planned": "À prévoir",
+    "date": "Date",
+    "notes": "Remarque (facultatif)",
+    "save": "Enregistrer le soin",
+    "cancel": "Annuler",
+    "types": {
+      "vaccine": "Vaccin",
+      "deworming": "Vermifuge",
+      "treatment": "Soin",
+      "weighing": "Pesée",
+      "exam": "Visite"
+    }
+  },
+  "animals": {
+    "title": "Mes bêtes",
+    "add": "Ajouter une bête",
+    "search": "Chercher une bête",
+    "filters": {
+      "all": "Toutes",
+      "alert": "Urgent",
+      "watch": "À surveiller",
+      "ok": "Va bien",
+      "off": "Pas de signal",
+      "stolen": "Volées"
+    },
+    "empty": "Aucune bête ici.",
+    "count_one": "{{count}} bête",
+    "count_other": "{{count}} bêtes",
+    "say": "Vous avez {{count}} bêtes. {{urgent}} urgentes, {{watch}} à surveiller."
+  },
+  "animal": {
+    "back": "Mes bêtes",
+    "passport": "Passeport",
+    "rfid": "Puce",
+    "noRfid": "Pas de puce",
+    "born": "Naissance",
+    "value": "Valeur",
+    "weight": "Poids",
+    "mother": "Mère",
+    "father": "Père",
+    "unknown": "Inconnu",
+    "collar": "Collier",
+    "noCollar": "Pas de collier",
+    "battery": "Batterie {{pct}} %",
+    "collarOn": "En marche",
+    "collarOff": "Pas de signal",
+    "farm": "Ferme",
+    "owner": "Propriétaire",
+    "edit": "Modifier",
+    "addPhoto": "Ajouter une photo",
+    "changePhoto": "Changer la photo",
+    "photoSaving": "Envoi de la photo…",
+    "stolenTitle": "{{name}} est déclaré volé",
+    "stolenTitle_female": "{{name}} est déclarée volée",
+    "stolenSince": "Déclaration faite le {{date}} à {{time}}.",
+    "found": "Je l'ai retrouvé",
+    "found_female": "Je l'ai retrouvée",
+    "declare": "Déclarer un vol",
+    "confirmTitle": "{{name}} a-t-il été volé ?",
+    "confirmTitle_female": "{{name}} a-t-elle été volée ?",
+    "confirmBody": "Son passeport sera marqué VOLÉ. L'équipe Xellou Sam le verra aussitôt.",
+    "confirmYes": "Oui, il a été volé",
+    "confirmYes_female": "Oui, elle a été volée",
+    "confirmNo": "Non, annuler",
+    "history": "Anciens propriétaires",
+    "transfer": "{{from}} → {{to}}, le {{date}}",
+    "alerts": "En ce moment",
+    "say": "{{name}}. {{status}}."
+  },
+  "form": {
+    "newTitle": "Nouvelle bête",
+    "editTitle": "Modifier {{name}}",
+    "species": "Quel animal ?",
+    "sex": "Mâle ou femelle ?",
+    "name": "Son nom",
+    "breed": "Sa race",
+    "otherBreed": "Autre race",
+    "birth": "Date de naissance (facultatif)",
+    "more": "Plus d'informations (facultatif)",
+    "rfid": "Numéro de puce (15 chiffres)",
+    "value": "Valeur (FCFA)",
+    "weight": "Poids (kg)",
+    "mother": "Mère",
+    "father": "Père",
+    "none": "—",
+    "farm": "Exploitation",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "nameRequired": "Donnez un nom à la bête.",
+    "breedRequired": "Choisissez la race.",
+    "rfidInvalid": "Le numéro de puce a 15 chiffres.",
+    "afterCreate": "Bête ajoutée. Prenez-la en photo pour la reconnaître facilement."
+  },
+  "errors": {
+    "generic": "Une erreur est survenue. Réessayez.",
+    "not_found": "Introuvable.",
+    "forbidden": "Vous n'avez pas le droit de faire cela.",
+    "validation_failed": "Certaines informations ne sont pas valides.",
+    "rfid_taken": "Ce numéro de puce est déjà utilisé par une autre bête.",
+    "invalid_parent": "La mère doit être une femelle et le père un mâle de la même ferme.",
+    "photo_invalid": "Ce fichier n'est pas une photo (JPEG, PNG ou WebP).",
+    "photo_too_large": "Photo trop lourde : 5 Mo maximum.",
+    "payload_too_large": "Photo trop lourde : 5 Mo maximum.",
+    "photo_missing": "Aucune photo reçue.",
+    "animal_not_active": "Cette bête est déjà déclarée volée.",
+    "animal_not_stolen": "Cette bête n'est pas déclarée volée.",
+    "phone_taken": "Ce numéro est déjà utilisé par un autre compte.",
+    "animal_not_found": "Bête introuvable.",
+    "breeder_not_found": "Éleveur introuvable.",
+    "farm_not_found": "Exploitation introuvable."
+  },
+  "common": {
+    "retry": "Réessayer",
+    "loading": "Chargement…",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "yes": "Oui",
+    "no": "Non"
+  },
+  "adm": {
+    "breeders": {
+      "add": "Inscrire un éleveur",
+      "search": "Nom, téléphone, ferme, région…",
+      "colName": "Éleveur",
+      "colFarms": "Exploitation",
+      "colAnimals": "Bêtes",
+      "colLanguage": "Langue",
+      "colStatus": "Compte",
+      "colSince": "Inscrit le",
+      "active": "Actif",
+      "suspended": "Suspendu",
+      "empty": "Aucun éleveur trouvé.",
+      "total_one": "{{count}} éleveur",
+      "total_other": "{{count}} éleveurs",
+      "formTitle": "Inscrire un éleveur",
+      "fullName": "Nom complet",
+      "phone": "Téléphone mobile",
+      "language": "Langue préférée",
+      "farmName": "Nom de l'exploitation",
+      "region": "Région",
+      "commune": "Commune (facultatif)",
+      "create": "Inscrire",
+      "back": "Éleveurs",
+      "info": "Informations",
+      "since": "Inscrit le",
+      "lastSeen": "Dernière connexion",
+      "never": "Jamais connecté",
+      "edit": "Modifier",
+      "suspend": "Suspendre le compte",
+      "reactivate": "Réactiver le compte",
+      "suspendConfirm": "Suspendre ce compte ? L'éleveur ne pourra plus se connecter et ses sessions seront coupées tout de suite.",
+      "farms": "Exploitations",
+      "addFarm": "Ajouter une exploitation",
+      "paidUntil": "Payé jusqu'au {{date}}",
+      "noSub": "Sans abonnement",
+      "animals": "Bêtes",
+      "noAnimals": "Aucune bête enregistrée.",
+      "addAnimal": "Ajouter une bête"
+    },
+    "animals": {
+      "search": "Nom, puce RFID, race, ferme…",
+      "allSpecies": "Toutes espèces",
+      "lifeCurrent": "En activité et volés",
+      "lifeStolen": "Registre des vols",
+      "lifeSold": "Vendus",
+      "lifeDead": "Morts",
+      "lifeAll": "Tous",
+      "colAnimal": "Animal",
+      "colFarm": "Exploitation",
+      "colHealth": "État",
+      "colPassport": "Passeport",
+      "colCollar": "Collier",
+      "empty": "Aucun animal trouvé.",
+      "total_one": "{{count}} animal",
+      "total_other": "{{count}} animaux",
+      "back": "Animaux",
+      "declareStolen": "Déclarer volé",
+      "recovered": "Marquer comme retrouvé",
+      "confirmStolen": "Confirmer la déclaration de vol de {{name}} ? Le passeport sera marqué VOLÉ.",
+      "openAlerts": "Alertes ouvertes",
+      "noAlerts": "Aucune alerte ouverte.",
+      "seeBreeder": "Voir l'éleveur",
+      "identity": "Identité",
+      "createdAt": "Enregistré le"
+    }
+  },
+  "severity": {
+    "critical": "Critique",
+    "high": "Élevée",
+    "medium": "Moyenne",
+    "info": "Info"
   }
 }

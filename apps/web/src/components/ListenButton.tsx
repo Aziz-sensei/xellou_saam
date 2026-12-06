@@ -7,22 +7,26 @@ export function ListenButton({
   text,
   label,
   onDark = false,
+  compact = false,
 }: {
   text: string;
   label?: string;
   onDark?: boolean;
+  /** Sur téléphone : icône seule (le titre de la page garde sa place). */
+  compact?: boolean;
 }) {
   const { t } = useTranslation();
   return (
     <button
       type="button"
       onClick={() => speak(text)}
+      aria-label={label ?? t('listen')}
       className={`inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full px-4 text-base font-bold ${
         onDark ? 'bg-white/15 text-white' : 'bg-info-soft text-info'
       }`}
     >
       <Volume2 className="size-[22px]" aria-hidden />
-      {label ?? t('listen')}
+      <span className={compact ? 'hidden md:inline' : undefined}>{label ?? t('listen')}</span>
     </button>
   );
 }
