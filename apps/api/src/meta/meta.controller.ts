@@ -1,5 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Public } from '../auth/decorators.js';
 import {
   ALERT_SEVERITY_BY_TYPE,
   BILLING_RULES,
@@ -8,6 +9,7 @@ import {
   PRICING_TIERS,
 } from '@xellou/shared';
 
+@Public()
 @ApiTags('Système')
 @Controller('meta')
 export class MetaController {

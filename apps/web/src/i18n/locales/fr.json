@@ -14,7 +14,9 @@
     "language": "Langue",
     "help": "Appeler l'aide",
     "alerts": "Alertes",
-    "menu": "Menu"
+    "menu": "Menu",
+    "account": "Mon compte",
+    "logout": "Me déconnecter"
   },
   "admin": {
     "dashboard": "Tableau de bord",
@@ -29,7 +31,12 @@
     "search": "Animal, collier, éleveur…",
     "role": "Super Admin"
   },
-  "status": { "ok": "Va bien", "watch": "À surveiller", "alert": "Urgent", "off": "Pas de signal" },
+  "status": {
+    "ok": "Va bien",
+    "watch": "À surveiller",
+    "alert": "Urgent",
+    "off": "Pas de signal"
+  },
   "listen": "Écouter",
   "language": {
     "title": "Choisissez votre langue",
@@ -60,5 +67,74 @@
     "inside": "Dans le pâturage",
     "outside": "Hors de la zone · {{km}} km",
     "noSignal": "Pas de signal depuis {{h}} h"
+  },
+  "auth": {
+    "title": "Connexion",
+    "phoneLabel": "Votre numéro de téléphone",
+    "phoneHint": "Tapez votre numéro, puis touchez « Recevoir mon code ».",
+    "sendCode": "Recevoir mon code",
+    "sending": "Envoi…",
+    "invalidPhone": "Ce numéro n'est pas valide. Il doit avoir 9 chiffres, par exemple 77 000 00 01.",
+    "codeTitle": "Tapez le code reçu par SMS",
+    "codeSentTo": "Code envoyé au {{phone}}",
+    "codeLabel": "Code à 6 chiffres",
+    "changePhone": "Changer de numéro",
+    "validate": "Valider",
+    "checking": "Vérification…",
+    "resend": "Renvoyer le code",
+    "resendIn": "Renvoyer le code dans {{s}} s",
+    "codeWrong_one": "Code incorrect. Il vous reste {{count}} essai.",
+    "codeWrong_other": "Code incorrect. Il vous reste {{count}} essais.",
+    "codeExpired": "Ce code a expiré. Demandez un nouveau code.",
+    "codeLocked": "Trop d'essais. Demandez un nouveau code.",
+    "tooMany": "Trop de demandes. Réessayez dans {{min}} min.",
+    "nothingReceived": "Vous n'avez rien reçu ? Appelez l'aide, nous vous aidons à vous connecter.",
+    "network": "Pas de connexion. Vérifiez votre réseau et réessayez.",
+    "demoTitle": "Mode démo",
+    "demoBody": "Aucun SMS n'est envoyé pour l'instant. Votre code :",
+    "demoUse": "Utiliser ce code",
+    "demoNone": "Aucun code : ce numéro n'est pas inscrit.",
+    "sayPhone": "Bonjour. Tapez votre numéro de téléphone, puis touchez le bouton vert : Recevoir mon code.",
+    "sayCode": "Vous allez recevoir un SMS avec un code de six chiffres. Tapez ce code, puis touchez Valider."
+  },
+  "account": {
+    "title": "Mon compte",
+    "phone": "Téléphone",
+    "farm": "Ma ferme",
+    "logoutConfirm": "Me déconnecter de ce téléphone"
+  },
+  "staff": {
+    "title": "Administration",
+    "subtitle": "Accès réservé à l'équipe Xellou Sam",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "show": "Afficher le mot de passe",
+    "hide": "Masquer le mot de passe",
+    "signIn": "Se connecter",
+    "invalid": "E-mail ou mot de passe incorrect.",
+    "locked": "Compte bloqué après plusieurs échecs. Réessayez dans {{min}} min.",
+    "mfaTitle": "Double authentification",
+    "mfaHint": "Saisissez le code à 6 chiffres affiché par votre application d'authentification.",
+    "mfaInvalid": "Code incorrect.",
+    "mfaExpired": "Étape expirée. Reconnectez-vous.",
+    "enrollTitle": "Activez la double authentification",
+    "enrollIntro": "Obligatoire pour l'équipe : elle protège les données des éleveurs.",
+    "enrollStep1": "Installez une application d'authentification (Google Authenticator, Microsoft Authenticator…).",
+    "enrollStep2": "Scannez ce QR code avec l'application.",
+    "enrollManual": "Ou saisissez cette clé :",
+    "copy": "Copier",
+    "copied": "Copié",
+    "enrollStep3": "Saisissez le code à 6 chiffres affiché.",
+    "verify": "Vérifier",
+    "back": "Retour",
+    "breederLink": "Vous êtes éleveur ? Connexion par téléphone"
+  },
+  "roles": {
+    "super_admin": "Super Admin",
+    "support": "Support",
+    "finance": "Finance",
+    "iot_technician": "Technicien IoT",
+    "breeder_owner": "Éleveur",
+    "breeder_member": "Membre"
   }
 }

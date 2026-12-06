@@ -22,6 +22,13 @@ npm run typecheck
 npm run build
 ```
 
+## Comptes de démonstration (développement)
+
+| Espace | Connexion |
+|---|---|
+| Éleveur — http://127.0.0.1:5173/connexion | **77 000 00 01** (Moussa Ndiaye, 14 bêtes) ou **78 000 00 02** (Awa Sow, 2 bêtes). Aucun SMS n'est envoyé : le code s'affiche dans le bandeau « Mode démo ». |
+| Équipe — http://127.0.0.1:5173/admin/connexion | **admin@xellou.test** / **XellouSam-dev-2026!**, puis activation de la double authentification avec une application (Google Authenticator, Microsoft Authenticator…). |
+
 ## Organisation
 
 | Dossier | Rôle |

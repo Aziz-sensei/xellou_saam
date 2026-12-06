@@ -67,10 +67,18 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 - Vitest 4.1 (la version 5 exige Node 22 ; la machine a Node 20.19).
 - Erreurs d'API au format `application/problem+json` (RFC 9457).
 
+### Ajouts du lot 2
+
+- Sécurité sans dépendance lourde : mots de passe `scrypt`, double authentification TOTP (RFC 6238) et chiffrement AES-256-GCM via `node:crypto` ; `jose` pour les jetons, `cookie-parser`, `qrcode`.
+- Jeton d'accès 15 min gardé en mémoire côté Web ; jeton de renouvellement dans un cookie `httpOnly`, `SameSite=Strict`, rotatif (30 jours éleveur, 12 h équipe) ; en-tête anti-CSRF.
+- Codes SMS : 6 chiffres, 5 min, 5 essais, 1 envoi par minute, 5 par heure ; même réponse que le numéro soit inscrit ou non (on ne révèle pas qui possède des bêtes).
+- Le fournisseur SMS réel se branchera au lot 6 derrière la même interface (`SmsProvider`).
+
 ## 5. Suivi d'avancement
 
 | Lot | État | Date |
 |---|---|---|
 | 0 · Fondations | **Terminé** — monorepo, 33 tests des règles métier, application Web (2 espaces, accueil éleveur, choix de langue) | 06/12/2026 |
 | 1 · Backend de base | **Terminé** — API NestJS documentée (OpenAPI), schéma de 22 tables couvrant les 12 modules, migration, données de démonstration (14 bêtes, 4 712 mesures, 5 alertes, 4 vétérinaires), 10 tests unitaires + 4 tests de bout en bout | 06/12/2026 |
-| 2 · Comptes & accès | En attente de votre accord | — |
+| 2 · Comptes & accès | **Terminé** — connexion éleveur par téléphone + code SMS (simulé en développement), connexion équipe par e-mail + mot de passe + double authentification obligatoire, sessions sécurisées (renouvellement, détection de vol de jeton, déconnexion immédiate), rôles et périmètres ; écrans Connexion, Mon compte, Administration ; 13 nouveaux tests de bout en bout | 06/12/2026 |
+| 3 · Éleveurs, exploitations, cheptel | En attente de votre accord | — |

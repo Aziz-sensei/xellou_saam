@@ -18,4 +18,13 @@ describe('configuration', () => {
       /DATABASE_URL/,
     );
   });
+  it('refuse les secrets de développement et la simulation SMS en production', () => {
+    expect(() => validateEnv({ ...ok, NODE_ENV: 'production' })).toThrow(
+      /JWT_ACCESS_SECRET[\s\S]*SMS_PROVIDER[\s\S]*COOKIE_SECURE/,
+    );
+  });
+  it('lit COOKIE_SECURE comme un booléen', () => {
+    expect(validateEnv({ ...ok, COOKIE_SECURE: 'false' }).COOKIE_SECURE).toBe(false);
+    expect(validateEnv({ ...ok, COOKIE_SECURE: 'true' }).COOKIE_SECURE).toBe(true);
+  });
 });

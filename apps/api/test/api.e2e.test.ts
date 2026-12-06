@@ -44,7 +44,7 @@ describe('API (base et Redis réels)', () => {
 
   it('le seed a créé la ferme de démonstration et ses mesures (hypertable)', async () => {
     const prisma = app.get(PrismaService);
-    expect(await prisma.animal.count()).toBe(14);
+    expect(await prisma.animal.count({ where: { farm: { name: 'Ferme Keur Moussa' } } })).toBe(14);
     const ht = await prisma.$queryRaw<{ hypertable: boolean }[]>`
       SELECT EXISTS (SELECT 1 FROM timescaledb_information.hypertables WHERE hypertable_name = 'telemetry') AS hypertable`;
     expect(ht[0]?.hypertable).toBe(true);

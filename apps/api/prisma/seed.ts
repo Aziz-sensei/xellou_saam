@@ -7,6 +7,10 @@ import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { ALERT_SEVERITY_BY_TYPE, monthlyTotalFcfa, type AlertType } from '@xellou/shared';
 import { PrismaClient, type Species } from '../src/generated/prisma/client.js';
+import { hashPassword } from '../src/auth/crypto.js';
+
+/** Mot de passe du compte admin de démonstration (développement uniquement). */
+const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD ?? 'XellouSam-dev-2026!';
 
 if (process.env.NODE_ENV === 'production') {
   console.error('Seed refusé en production.');
@@ -163,6 +167,7 @@ const BASE_TEMP: Record<Species, number> = { ovin: 39.0, caprin: 39.1, bovin: 38
 const BASE_RUMINATION_PER_STEP: Record<Species, number> = { ovin: 14, caprin: 13, bovin: 16 }; // min / 30 min
 
 const TABLES = [
+  'sessions',
   'audit_log',
   'notifications',
   'credit_ledger',
@@ -204,6 +209,7 @@ async function main() {
     data: {
       fullName: 'Awa Diagne',
       email: 'admin@xellou.test',
+      passwordHash: await hashPassword(ADMIN_PASSWORD),
       role: 'super_admin',
       language: 'fr',
     },
@@ -495,12 +501,27 @@ async function main() {
     });
   }
 
+  // ── Deuxième éleveur (vérifie l'isolement : chacun ne voit que ses bêtes)
+  const awa = await prisma.user.create({
+    data: { fullName: 'Awa Sow', phone: '+221780000002', role: 'breeder_owner', language: 'ff' },
+  });
+  const farm2 = await prisma.farm.create({
+    data: { name: 'Ferme Awa Sow', region: 'Louga', commune: 'Dahra', ownerId: awa.id },
+  });
+  await prisma.animal.createMany({
+    data: [
+      { farmId: farm2.id, name: 'Gaïndé', species: 'bovin', breed: 'Zébu Gobra', sex: 'male' },
+      { farmId: farm2.id, name: 'Néné', species: 'ovin', breed: 'Peul-peul', sex: 'female' },
+    ],
+  });
+
   await prisma.auditLog.create({
     data: { actorId: admin.id, action: 'seed', entity: 'system', data: { animals: HERD.length } },
   });
 
   console.log(
-    `Seed terminé : 1 ferme, ${HERD.length} bêtes, ${telemetry.length} mesures, ${alertDefs.length} alertes, ${vets.length} vétérinaires.`,
+    `Seed terminé : 2 fermes (Keur Moussa : ${HERD.length} bêtes, ${telemetry.length} mesures ; Awa Sow : 2 bêtes), ${alertDefs.length} alertes, ${vets.length} vétérinaires.\n` +
+      `Connexion éleveur : 77 000 00 01 (Moussa) ou 78 000 00 02 (Awa) — admin : admin@xellou.test / ${ADMIN_PASSWORD}`,
   );
 }
 

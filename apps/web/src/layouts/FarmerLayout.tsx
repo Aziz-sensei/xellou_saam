@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
-import { Link, NavLink, Outlet } from 'react-router';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
   Bell,
   Headset,
   House,
   Languages,
+  LogOut,
   Map,
   PawPrint,
   Stethoscope,
@@ -17,6 +18,7 @@ import { Logo } from '../components/Logo';
 import { buttonClass } from '../components/Button';
 import { ListenButton } from '../components/ListenButton';
 import { demoHerd } from '../mocks/demo';
+import { useAuth } from '../auth/AuthProvider';
 
 /** Règle KISS n°5 : 5 menus, pas plus, toujours au même endroit. */
 const NAV: { to: string; icon: LucideIcon; key: string }[] = [
@@ -33,7 +35,10 @@ function hasUrgent() {
 
 export function FarmerLayout() {
   const { t, i18n } = useTranslation();
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
   const urgent = hasUrgent();
+  const farmName = user?.farms[0]?.name ?? t('app.farm');
   const langName = LANGUAGES.find((l) => l.code === i18n.language)?.name ?? 'Français';
 
   return (
@@ -45,7 +50,7 @@ export function FarmerLayout() {
             <b className="block font-display text-[21px] leading-none font-semibold">
               {t('app.name')}
             </b>
-            <small className="mt-1 block text-sm text-muted">{t('app.farm')}</small>
+            <small className="mt-1 block text-sm text-muted">{farmName}</small>
           </div>
         </div>
         <nav className="grid gap-1.5" aria-label={t('nav.menu')}>
@@ -80,6 +85,18 @@ export function FarmerLayout() {
             <Headset aria-hidden />
             {t('nav.help')}
           </a>
+          <button
+            type="button"
+            className={buttonClass({
+              size: 'sm',
+              full: true,
+              className: 'border-transparent text-muted',
+            })}
+            onClick={() => void signOut().then(() => navigate('/connexion', { replace: true }))}
+          >
+            <LogOut aria-hidden />
+            {t('nav.logout')}
+          </button>
         </div>
       </aside>
 
@@ -125,6 +142,12 @@ export function FarmerPage({
   children: ReactNode;
 }) {
   const { t } = useTranslation();
+  const { user } = useAuth();
+  const initials = (user?.fullName ?? '')
+    .split(' ')
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join('');
   return (
     <>
       <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-line bg-canvas/90 px-3.5 py-2.5 backdrop-blur md:px-7 md:py-3.5">
@@ -152,6 +175,13 @@ export function FarmerPage({
             {hasUrgent() && (
               <span className="absolute top-2.5 right-[11px] size-[11px] rounded-full border-2 border-white bg-alert" />
             )}
+          </Link>
+          <Link
+            to="/eleveur/compte"
+            className="grid size-[52px] place-items-center rounded-[14px] bg-sage font-display text-lg font-semibold text-forest"
+            aria-label={t('nav.account')}
+          >
+            {initials || '?'}
           </Link>
         </div>
       </header>

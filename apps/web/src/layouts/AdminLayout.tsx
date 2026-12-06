@@ -1,9 +1,10 @@
-import { NavLink, Outlet } from 'react-router';
+import { NavLink, Outlet, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
   Bell,
   FileChartColumn,
   LayoutDashboard,
+  LogOut,
   PawPrint,
   Radio,
   Search,
@@ -15,6 +16,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { Logo } from '../components/Logo';
+import { useAuth } from '../auth/AuthProvider';
 
 const NAV: { to: string; icon: LucideIcon; key: string }[] = [
   { to: '/admin', icon: LayoutDashboard, key: 'admin.dashboard' },
@@ -30,6 +32,14 @@ const NAV: { to: string; icon: LucideIcon; key: string }[] = [
 
 export function AdminLayout() {
   const { t } = useTranslation();
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
+  const initials = (user?.fullName ?? '')
+    .split(' ')
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join('');
+  const logout = () => void signOut().then(() => navigate('/admin/connexion', { replace: true }));
   return (
     <div className="min-h-dvh text-[15px] lg:grid lg:grid-cols-[248px_1fr]">
       <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-surface px-3.5 py-[22px] lg:flex">
@@ -60,13 +70,22 @@ export function AdminLayout() {
           ))}
         </nav>
         <div className="mt-auto flex items-center gap-2.5 border-t border-line px-1.5 pt-3">
-          <span className="grid size-[38px] place-items-center rounded-full bg-forest text-sm font-bold text-white">
-            AD
+          <span className="grid size-[38px] flex-none place-items-center rounded-full bg-forest text-sm font-bold text-white">
+            {initials}
           </span>
-          <div>
-            <b className="text-[15px]">Awa Diagne</b>
-            <div className="text-[13.5px] text-muted">{t('admin.role')}</div>
+          <div className="min-w-0">
+            <b className="block truncate text-[15px]">{user?.fullName}</b>
+            <div className="text-[13.5px] text-muted">{user ? t(`roles.${user.role}`) : ''}</div>
           </div>
+          <button
+            type="button"
+            onClick={logout}
+            className="ml-auto grid size-9 flex-none place-items-center rounded-lg text-muted hover:bg-line-2 hover:text-ink"
+            aria-label={t('nav.logout')}
+            title={t('nav.logout')}
+          >
+            <LogOut className="size-5" aria-hidden />
+          </button>
         </div>
       </aside>
       <div className="min-w-0">
@@ -88,6 +107,14 @@ export function AdminLayout() {
             aria-label={t('nav.alerts')}
           >
             <Bell className="size-5" aria-hidden />
+          </button>
+          <button
+            type="button"
+            onClick={logout}
+            className="grid size-11 place-items-center rounded-xl border-2 border-line bg-surface lg:hidden"
+            aria-label={t('nav.logout')}
+          >
+            <LogOut className="size-5" aria-hidden />
           </button>
         </header>
         <nav className="flex gap-1 overflow-x-auto border-b border-line bg-surface px-3 py-2 lg:hidden">

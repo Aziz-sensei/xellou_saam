@@ -1,5 +1,6 @@
 import { Controller, Get, HttpStatus, Res } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Public } from '../auth/decorators.js';
 import type { Response } from 'express';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { RedisService } from '../redis/redis.service.js';
@@ -15,6 +16,7 @@ async function timed(fn: () => Promise<boolean>): Promise<Check> {
   return { status: ok ? 'up' : 'down', latencyMs: Math.round(performance.now() - start) };
 }
 
+@Public()
 @ApiTags('Système')
 @Controller('health')
 export class HealthController {

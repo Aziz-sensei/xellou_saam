@@ -36,33 +36,57 @@ enum AccountStatus {
 }
 
 model User {
-  id           String        @id @default(uuid()) @db.Uuid
-  fullName     String        @map("full_name")
+  id            String        @id @default(uuid()) @db.Uuid
+  fullName      String        @map("full_name")
   /// Éleveurs : connexion par téléphone + code SMS (format E.164, ex. +221771234567)
-  phone        String?       @unique
+  phone         String?       @unique
   /// Équipe Xellou Sam : connexion par e-mail + mot de passe + 2FA
-  email        String?       @unique
-  passwordHash String?       @map("password_hash")
-  totpSecret   String?       @map("totp_secret")
-  role         Role
-  language     Language      @default(fr)
-  status       AccountStatus @default(active)
-  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt    DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+  email         String?       @unique
+  passwordHash  String?       @map("password_hash")
+  /// Secret TOTP chiffré (AES-256-GCM) ; la 2FA est active quand totpEnabledAt est renseigné
+  totpSecret    String?       @map("totp_secret")
+  totpEnabledAt DateTime?     @map("totp_enabled_at") @db.Timestamptz(3)
+  role          Role
+  language      Language      @default(fr)
+  status        AccountStatus @default(active)
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   organizationId String?       @map("organization_id") @db.Uuid
   organization   Organization? @relation(fields: [organizationId], references: [id])
 
-  farmsOwned     Farm[]          @relation("FarmOwner")
+  farmsOwned     Farm[]              @relation("FarmOwner")
   farmMembers    FarmMember[]
-  assignedAlerts Alert[]         @relation("AlertAssignee")
+  assignedAlerts Alert[]             @relation("AlertAssignee")
   alertEvents    AlertEvent[]
   notifications  Notification[]
   auditLogs      AuditLog[]
   transfersFrom  OwnershipTransfer[] @relation("TransferFrom")
   transfersTo    OwnershipTransfer[] @relation("TransferTo")
+  sessions       Session[]
 
   @@map("users")
+}
+
+/// Session de connexion : jeton de renouvellement rotatif (seule son empreinte SHA-256 est stockée).
+/// Toutes les sessions d'une même famille sont révoquées si un ancien jeton est réutilisé (vol de jeton).
+model Session {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  familyId   String    @map("family_id") @db.Uuid
+  tokenHash  String    @unique @map("token_hash")
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(3)
+  replacedBy String?   @map("replaced_by") @db.Uuid
+  userAgent  String?   @map("user_agent")
+  ip         String?
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastUsedAt DateTime  @default(now()) @map("last_used_at") @db.Timestamptz(3)
+
+  @@index([userId])
+  @@index([familyId])
+  @@map("sessions")
 }
 
 /// Coopérative ou grand compte (optionnel)
@@ -79,17 +103,17 @@ model Organization {
 // ───────────────────────── Exploitations & pâturages (M2, M6) ─────────────────────────
 
 model Farm {
-  id             String        @id @default(uuid()) @db.Uuid
+  id             String                                 @id @default(uuid()) @db.Uuid
   name           String
   region         String
   commune        String?
   location       Unsupported("geography(Point, 4326)")?
-  ownerId        String        @map("owner_id") @db.Uuid
-  owner          User          @relation("FarmOwner", fields: [ownerId], references: [id])
-  organizationId String?       @map("organization_id") @db.Uuid
-  organization   Organization? @relation(fields: [organizationId], references: [id])
-  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt      DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+  ownerId        String                                 @map("owner_id") @db.Uuid
+  owner          User                                   @relation("FarmOwner", fields: [ownerId], references: [id])
+  organizationId String?                                @map("organization_id") @db.Uuid
+  organization   Organization?                          @relation(fields: [organizationId], references: [id])
+  createdAt      DateTime                               @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime                               @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   members      FarmMember[]
   animals      Animal[]
@@ -124,16 +148,16 @@ enum ZoneShape {
 
 /// Pâturage virtuel (RG-09). Cercle : centre + rayon. Polygone : géométrie complète.
 model Zone {
-  id        String    @id @default(uuid()) @db.Uuid
-  farmId    String    @map("farm_id") @db.Uuid
-  farm      Farm      @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  id        String                                   @id @default(uuid()) @db.Uuid
+  farmId    String                                   @map("farm_id") @db.Uuid
+  farm      Farm                                     @relation(fields: [farmId], references: [id], onDelete: Cascade)
   name      String
   kind      ZoneKind
   shape     ZoneShape
-  radiusM   Int?      @map("radius_m")
+  radiusM   Int?                                     @map("radius_m")
   geom      Unsupported("geography(Geometry, 4326)")
-  active    Boolean   @default(true)
-  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  active    Boolean                                  @default(true)
+  createdAt DateTime                                 @default(now()) @map("created_at") @db.Timestamptz(3)
 
   @@index([farmId])
   @@index([geom], type: Gist)
@@ -162,30 +186,30 @@ enum AnimalLifeStatus {
 }
 
 model Animal {
-  id         String           @id @default(uuid()) @db.Uuid
-  farmId     String           @map("farm_id") @db.Uuid
-  farm       Farm             @relation(fields: [farmId], references: [id])
-  name       String
-  species    Species
-  breed      String
-  sex        Sex
-  birthDate  DateTime?        @map("birth_date") @db.Date
+  id                    String           @id @default(uuid()) @db.Uuid
+  farmId                String           @map("farm_id") @db.Uuid
+  farm                  Farm             @relation(fields: [farmId], references: [id])
+  name                  String
+  species               Species
+  breed                 String
+  sex                   Sex
+  birthDate             DateTime?        @map("birth_date") @db.Date
   /// Puce RFID : identité qui survit à l'arrachage du collier (CDC §5)
-  rfid       String?          @unique
-  photoUrl   String?          @map("photo_url")
-  valueFcfa  Int?             @map("value_fcfa")
-  weightKg   Decimal?         @map("weight_kg") @db.Decimal(6, 1)
-  lifeStatus AnimalLifeStatus @default(active) @map("life_status")
+  rfid                  String?          @unique
+  photoUrl              String?          @map("photo_url")
+  valueFcfa             Int?             @map("value_fcfa")
+  weightKg              Decimal?         @map("weight_kg") @db.Decimal(6, 1)
+  lifeStatus            AnimalLifeStatus @default(active) @map("life_status")
   /// Référence de rumination habituelle (min/jour), base de la règle RG-02
-  ruminationBaselineMin Int?  @map("rumination_baseline_min")
-  sireId     String?          @map("sire_id") @db.Uuid
-  damId      String?          @map("dam_id") @db.Uuid
-  sire       Animal?          @relation("Sire", fields: [sireId], references: [id])
-  dam        Animal?          @relation("Dam", fields: [damId], references: [id])
-  sireOf     Animal[]         @relation("Sire")
-  damOf      Animal[]         @relation("Dam")
-  createdAt  DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt  DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+  ruminationBaselineMin Int?             @map("rumination_baseline_min")
+  sireId                String?          @map("sire_id") @db.Uuid
+  damId                 String?          @map("dam_id") @db.Uuid
+  sire                  Animal?          @relation("Sire", fields: [sireId], references: [id])
+  dam                   Animal?          @relation("Dam", fields: [damId], references: [id])
+  sireOf                Animal[]         @relation("Sire")
+  damOf                 Animal[]         @relation("Dam")
+  createdAt             DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt             DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   healthRecords HealthRecord[]
   assignments   DeviceAssignment[]
@@ -256,20 +280,20 @@ enum ClaspState {
 }
 
 model Device {
-  id          String      @id @default(uuid()) @db.Uuid
+  id         String      @id @default(uuid()) @db.Uuid
   /// Identifiant affiché (ex. XS-0143) — identifiant radio (DevEUI / IMEI) séparé
-  serial      String      @unique
-  radioId     String?     @unique @map("radio_id")
-  firmware    String
-  simIccid    String?     @unique @map("sim_iccid")
-  simActive   Boolean     @default(true) @map("sim_active")
-  state       DeviceState @default(stock)
-  batteryPct  Int?        @map("battery_pct")
-  lastSeenAt  DateTime?   @map("last_seen_at") @db.Timestamptz(3)
-  strapOk     Boolean     @default(true) @map("strap_ok")
-  claspState  ClaspState  @default(locked) @map("clasp_state")
-  createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt   DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+  serial     String      @unique
+  radioId    String?     @unique @map("radio_id")
+  firmware   String
+  simIccid   String?     @unique @map("sim_iccid")
+  simActive  Boolean     @default(true) @map("sim_active")
+  state      DeviceState @default(stock)
+  batteryPct Int?        @map("battery_pct")
+  lastSeenAt DateTime?   @map("last_seen_at") @db.Timestamptz(3)
+  strapOk    Boolean     @default(true) @map("strap_ok")
+  claspState ClaspState  @default(locked) @map("clasp_state")
+  createdAt  DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   assignments DeviceAssignment[]
   alerts      Alert[]
@@ -280,13 +304,13 @@ model Device {
 
 /// Association collier ↔ bête datée (un collier peut être réaffecté, docs/01 §3)
 model DeviceAssignment {
-  id         String    @id @default(uuid()) @db.Uuid
-  deviceId   String    @map("device_id") @db.Uuid
-  animalId   String    @map("animal_id") @db.Uuid
-  device     Device    @relation(fields: [deviceId], references: [id])
-  animal     Animal    @relation(fields: [animalId], references: [id])
-  startedAt  DateTime  @default(now()) @map("started_at") @db.Timestamptz(3)
-  endedAt    DateTime? @map("ended_at") @db.Timestamptz(3)
+  id        String    @id @default(uuid()) @db.Uuid
+  deviceId  String    @map("device_id") @db.Uuid
+  animalId  String    @map("animal_id") @db.Uuid
+  device    Device    @relation(fields: [deviceId], references: [id])
+  animal    Animal    @relation(fields: [animalId], references: [id])
+  startedAt DateTime  @default(now()) @map("started_at") @db.Timestamptz(3)
+  endedAt   DateTime? @map("ended_at") @db.Timestamptz(3)
 
   @@index([deviceId, endedAt])
   @@index([animalId, endedAt])
@@ -328,16 +352,16 @@ model DeviceCommand {
 /// Mesures des colliers — hypertable TimescaleDB (créée dans la migration SQL).
 /// ts = heure de mesure côté collier ; received_at = heure de réception (fraîcheur honnête, docs/02 §6.3).
 model Telemetry {
-  deviceId      String    @map("device_id") @db.Uuid
-  ts            DateTime  @db.Timestamptz(3)
-  receivedAt    DateTime  @default(now()) @map("received_at") @db.Timestamptz(3)
-  animalId      String?   @map("animal_id") @db.Uuid
+  deviceId      String   @map("device_id") @db.Uuid
+  ts            DateTime @db.Timestamptz(3)
+  receivedAt    DateTime @default(now()) @map("received_at") @db.Timestamptz(3)
+  animalId      String?  @map("animal_id") @db.Uuid
   lat           Float?
   lng           Float?
-  tempC         Float?    @map("temp_c")
-  ruminationMin Float?    @map("rumination_min")
+  tempC         Float?   @map("temp_c")
+  ruminationMin Float?   @map("rumination_min")
   activity      Int?
-  batteryPct    Int?      @map("battery_pct")
+  batteryPct    Int?     @map("battery_pct")
 
   @@id([deviceId, ts])
   @@index([animalId, ts(sort: Desc)])
@@ -417,20 +441,20 @@ model AlertEvent {
 // ───────────────────────── Vétérinaires (M8) ─────────────────────────
 
 model Vet {
-  id           String     @id @default(uuid()) @db.Uuid
-  fullName     String     @map("full_name")
-  clinic       String
-  specialty    String?
-  phone        String
-  whatsapp     String?
-  location     Unsupported("geography(Point, 4326)")
-  coverageKm   Int        @default(30) @map("coverage_km")
-  languages    Language[]
-  rating       Decimal?   @db.Decimal(2, 1)
-  responseMin  Int?       @map("response_min")
-  nightDuty    Boolean    @default(false) @map("night_duty")
-  isPartner    Boolean    @default(true) @map("is_partner")
-  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  id          String                                @id @default(uuid()) @db.Uuid
+  fullName    String                                @map("full_name")
+  clinic      String
+  specialty   String?
+  phone       String
+  whatsapp    String?
+  location    Unsupported("geography(Point, 4326)")
+  coverageKm  Int                                   @default(30) @map("coverage_km")
+  languages   Language[]
+  rating      Decimal?                              @db.Decimal(2, 1)
+  responseMin Int?                                  @map("response_min")
+  nightDuty   Boolean                               @default(false) @map("night_duty")
+  isPartner   Boolean                               @default(true) @map("is_partner")
+  createdAt   DateTime                              @default(now()) @map("created_at") @db.Timestamptz(3)
 
   schedules     VetSchedule[]
   healthRecords HealthRecord[]

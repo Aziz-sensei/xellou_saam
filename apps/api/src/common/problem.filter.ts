@@ -18,6 +18,10 @@ export interface Problem {
   code: string;
   instance?: string;
   errors?: unknown;
+  /** Délai avant de réessayer (limites anti-abus). */
+  retryAfterSeconds?: number;
+  /** Essais restants (code SMS). */
+  attemptsLeft?: number;
 }
 
 const CODE_BY_STATUS: Record<number, string> = {
@@ -49,6 +53,10 @@ export function toProblem(exception: unknown, path?: string): Problem {
       code: typeof obj.code === 'string' ? obj.code : (CODE_BY_STATUS[status] ?? 'http_error'),
       instance: path,
       ...(obj.errors !== undefined ? { errors: obj.errors } : {}),
+      ...(typeof obj.retryAfterSeconds === 'number'
+        ? { retryAfterSeconds: obj.retryAfterSeconds }
+        : {}),
+      ...(typeof obj.attemptsLeft === 'number' ? { attemptsLeft: obj.attemptsLeft } : {}),
     };
   }
   return {

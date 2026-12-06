@@ -5,6 +5,11 @@ import { HomePage } from '../pages/farmer/HomePage';
 import { LanguagePage } from '../pages/LanguagePage';
 import { AdminComingSoon, FarmerComingSoon } from '../pages/ComingSoon';
 import { hasChosenLanguage } from '../i18n';
+import { LoginPage } from '../pages/LoginPage';
+import { AdminLoginPage } from '../pages/admin/AdminLoginPage';
+import { AccountPage } from '../pages/farmer/AccountPage';
+import { AuthProvider } from '../auth/AuthProvider';
+import { RedirectIfSignedIn, RequireBreeder, RequireStaff } from '../auth/guards';
 
 /** Chaque écran pas encore construit indique le lot qui le livrera (docs/06-plan-implementation.md). */
 const FARMER_SOON = [
@@ -59,29 +64,62 @@ const ADMIN_SOON = [
 export function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route
-          index
-          element={<Navigate to={hasChosenLanguage() ? '/eleveur' : '/langue'} replace />}
-        />
-        <Route path="langue" element={<LanguagePage />} />
-        <Route path="eleveur" element={<FarmerLayout />}>
-          <Route index element={<HomePage />} />
-          {FARMER_SOON.map((p) => (
-            <Route key={p.path} path={p.path} element={<FarmerComingSoon {...p} />} />
-          ))}
-        </Route>
-        <Route path="admin" element={<AdminLayout />}>
-          {ADMIN_SOON.map((p) =>
-            p.path ? (
-              <Route key={p.path} path={p.path} element={<AdminComingSoon {...p} />} />
-            ) : (
-              <Route key="index" index element={<AdminComingSoon {...p} />} />
-            ),
-          )}
-        </Route>
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <AuthProvider>
+        <Routes>
+          <Route
+            index
+            element={<Navigate to={hasChosenLanguage() ? '/eleveur' : '/langue'} replace />}
+          />
+          <Route path="langue" element={<LanguagePage />} />
+          <Route
+            path="connexion"
+            element={
+              <RedirectIfSignedIn>
+                <LoginPage />
+              </RedirectIfSignedIn>
+            }
+          />
+          <Route
+            path="admin/connexion"
+            element={
+              <RedirectIfSignedIn>
+                <AdminLoginPage />
+              </RedirectIfSignedIn>
+            }
+          />
+          <Route
+            path="eleveur"
+            element={
+              <RequireBreeder>
+                <FarmerLayout />
+              </RequireBreeder>
+            }
+          >
+            <Route index element={<HomePage />} />
+            <Route path="compte" element={<AccountPage />} />
+            {FARMER_SOON.map((p) => (
+              <Route key={p.path} path={p.path} element={<FarmerComingSoon {...p} />} />
+            ))}
+          </Route>
+          <Route
+            path="admin"
+            element={
+              <RequireStaff>
+                <AdminLayout />
+              </RequireStaff>
+            }
+          >
+            {ADMIN_SOON.map((p) =>
+              p.path ? (
+                <Route key={p.path} path={p.path} element={<AdminComingSoon {...p} />} />
+              ) : (
+                <Route key="index" index element={<AdminComingSoon {...p} />} />
+              ),
+            )}
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AuthProvider>
     </BrowserRouter>
   );
 }
