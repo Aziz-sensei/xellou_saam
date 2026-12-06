@@ -29,6 +29,8 @@ npm run build
 | Éleveur — http://127.0.0.1:5173/connexion | **77 000 00 01** (Moussa Ndiaye, 14 bêtes) ou **78 000 00 02** (Awa Sow, 2 bêtes). Aucun SMS n'est envoyé : le code s'affiche dans le bandeau « Mode démo ». |
 | Équipe — http://127.0.0.1:5173/admin/connexion | **admin@xellou.test** / **XellouSam-dev-2026!**, puis activation de la double authentification avec une application (Google Authenticator, Microsoft Authenticator…). |
 
+**Mode test** : avec `DEV_LOGIN_ANY=true` dans `apps/api/.env`, n'importe quel e-mail et mot de passe ouvrent l'administration en Super Admin (sans double authentification), et n'importe quel numéro et code ouvrent l'espace éleveur (un numéro inconnu ouvre la ferme de Moussa). L'API refuse de démarrer en production si ce réglage est activé, et les tests automatiques le coupent toujours.
+
 ## Organisation
 
 | Dossier | Rôle |

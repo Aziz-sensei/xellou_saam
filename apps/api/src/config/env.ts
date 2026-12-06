@@ -36,6 +36,11 @@ const EnvSchema = z
     SMS_PROVIDER: z.enum(['dev']).default('dev'),
     /** Cookie de session « Secure » (HTTPS obligatoire) — true en production. */
     COOKIE_SECURE: bool,
+    /**
+     * Mode test (développement uniquement) : n'importe quel e-mail + mot de passe ouvre
+     * l'administration, sans double authentification. Interdit en production.
+     */
+    DEV_LOGIN_ANY: bool,
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV !== 'production') return;
@@ -53,6 +58,13 @@ const EnvSchema = z
         code: 'custom',
         path: ['SMS_PROVIDER'],
         message: 'la simulation SMS est interdite en production',
+      });
+    }
+    if (env.DEV_LOGIN_ANY) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['DEV_LOGIN_ANY'],
+        message: 'le mode test de connexion est interdit en production',
       });
     }
     if (!env.COOKIE_SECURE) {

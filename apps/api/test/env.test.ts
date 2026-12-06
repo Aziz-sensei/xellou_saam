@@ -23,6 +23,12 @@ describe('configuration', () => {
       /JWT_ACCESS_SECRET[\s\S]*SMS_PROVIDER[\s\S]*COOKIE_SECURE/,
     );
   });
+  it('refuse le mode test de connexion en production', () => {
+    expect(() => validateEnv({ ...ok, NODE_ENV: 'production', DEV_LOGIN_ANY: 'true' })).toThrow(
+      /DEV_LOGIN_ANY/,
+    );
+    expect(validateEnv(ok).DEV_LOGIN_ANY).toBe(false);
+  });
   it('lit COOKIE_SECURE comme un booléen', () => {
     expect(validateEnv({ ...ok, COOKIE_SECURE: 'false' }).COOKIE_SECURE).toBe(false);
     expect(validateEnv({ ...ok, COOKIE_SECURE: 'true' }).COOKIE_SECURE).toBe(true);

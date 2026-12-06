@@ -6,7 +6,13 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { AUTH_RULES, BREEDER_ROLES, isSenegalMobile, isStaffRole } from '@xellou/shared';
+import {
+  AUTH_RULES,
+  BREEDER_ROLES,
+  isSenegalMobile,
+  isStaffRole,
+  normalizeSenegalPhone,
+} from '@xellou/shared';
 import QRCode from 'qrcode';
 import type { Env } from '../config/env.js';
 import type { Role } from '../generated/prisma/enums.js';
@@ -38,6 +44,7 @@ export interface LoginResult {
 }
 
 export type StaffLoginResult =
+  | { mfa: 'none'; login: LoginResult }
   | { mfa: 'totp'; challengeId: string }
   | { mfa: 'enroll'; challengeId: string; secret: string; otpauthUrl: string; qrDataUrl: string };
 
@@ -108,8 +115,22 @@ export class AuthService {
 
   // ───────────── Équipe : e-mail + mot de passe + 2FA obligatoire ─────────────
 
-  async staffLogin(email: string, password: string): Promise<StaffLoginResult> {
+  /** Mode test : actif seulement hors production ET si DEV_LOGIN_ANY=true. */
+  devLoginAnyEnabled(): boolean {
+    return (
+      this.config.get('NODE_ENV', { infer: true }) !== 'production' &&
+      this.config.get('DEV_LOGIN_ANY', { infer: true })
+    );
+  }
+
+  async staffLogin(
+    email: string,
+    password: string,
+    meta: SessionMeta = {},
+  ): Promise<StaffLoginResult> {
     const normalized = email.trim().toLowerCase();
+    if (this.devLoginAnyEnabled())
+      return { mfa: 'none', login: await this.devLogin(normalized, meta) };
     const lockKey = `staff-login:${normalized}`;
     const lock = await this.limits.peek(lockKey);
     if (lock.count >= AUTH_RULES.staffMaxFailedLogins) {
@@ -194,6 +215,58 @@ export class AuthService {
       await this.audit(user.id, 'auth.totp_enrolled');
     }
     await this.audit(user.id, 'auth.login_staff');
+    return this.issue(user.id, user.role, meta);
+  }
+
+  /**
+   * Mode test : ouvre une session équipe sans vérifier le mot de passe ni la 2FA.
+   * E-mail d'un membre de l'équipe → ce compte ; sinon → le premier Super Admin.
+   */
+  private async devLogin(email: string, meta: SessionMeta): Promise<LoginResult> {
+    const user =
+      (await this.prisma.user.findFirst({
+        where: { email, status: 'active', role: { notIn: [...BREEDER_ROLES] } },
+        select: { id: true, role: true },
+      })) ??
+      (await this.prisma.user.findFirst({
+        where: { role: 'super_admin', status: 'active' },
+        orderBy: { createdAt: 'asc' },
+        select: { id: true, role: true },
+      }));
+    if (!user)
+      throw new UnauthorizedException({
+        message: 'Aucun compte équipe en base : lancez « npm run db:seed ».',
+        code: 'invalid_credentials',
+      });
+    await this.audit(user.id, 'auth.login_dev_any');
+    return this.issue(user.id, user.role, meta);
+  }
+
+  /**
+   * Mode test : ouvre une session éleveur sans code.
+   * Numéro d'un éleveur inscrit → ce compte ; sinon → le premier éleveur (Moussa en démo).
+   */
+  async devBreederLogin(phone: string, meta: SessionMeta): Promise<LoginResult> {
+    if (!this.devLoginAnyEnabled()) throw new UnauthorizedException();
+    const normalized = normalizeSenegalPhone(phone);
+    const user =
+      (normalized &&
+        (await this.prisma.user.findFirst({
+          where: { phone: normalized, status: 'active', role: { in: [...BREEDER_ROLES] } },
+          select: { id: true, role: true },
+        }))) ||
+      (await this.prisma.user.findFirst({
+        where: { role: 'breeder_owner', status: 'active' },
+        orderBy: [{ createdAt: 'asc' }, { phone: 'asc' }],
+        select: { id: true, role: true },
+      }));
+    if (!user)
+      throw new UnauthorizedException({
+        message: 'Aucun éleveur en base : lancez « npm run db:seed ».',
+        code: 'otp_invalid',
+        attemptsLeft: 0,
+      });
+    await this.audit(user.id, 'auth.login_dev_any');
     return this.issue(user.id, user.role, meta);
   }
 

@@ -94,6 +94,10 @@
     "demoBody": "Aucun SMS n'est envoyé pour l'instant. Votre code :",
     "demoUse": "Utiliser ce code",
     "demoNone": "Aucun code : ce numéro n'est pas inscrit.",
+    "testTitle": "Mode test",
+    "testPhone": "N'importe quel numéro fonctionne. Un numéro inconnu ouvre la ferme de démonstration de Moussa.",
+    "testCode": "Tapez n'importe quel code à 6 chiffres.",
+    "testEnter": "Entrer sans code",
     "sayPhone": "Bonjour. Tapez votre numéro de téléphone, puis touchez le bouton vert : Recevoir mon code.",
     "sayCode": "Vous allez recevoir un SMS avec un code de six chiffres. Tapez ce code, puis touchez Valider."
   },
@@ -127,7 +131,9 @@
     "enrollStep3": "Saisissez le code à 6 chiffres affiché.",
     "verify": "Vérifier",
     "back": "Retour",
-    "breederLink": "Vous êtes éleveur ? Connexion par téléphone"
+    "breederLink": "Vous êtes éleveur ? Connexion par téléphone",
+    "testTitle": "Mode test",
+    "testBody": "N'importe quel e-mail et mot de passe ouvrent l'administration, sans double authentification. Ce mode n'existe pas en production."
   },
   "roles": {
     "super_admin": "Super Admin",

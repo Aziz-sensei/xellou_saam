@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Check, Copy, Eye, EyeOff, LockKeyhole, ShieldCheck } from 'lucide-react';
@@ -15,6 +15,7 @@ type LoginStep =
   | { kind: 'enroll'; challengeId: string; secret: string; qrDataUrl: string };
 
 type StaffLoginResponse =
+  | ({ mfa: 'none' } & SessionResponse)
   | { mfa: 'totp'; challengeId: string }
   | { mfa: 'enroll'; challengeId: string; secret: string; otpauthUrl: string; qrDataUrl: string };
 
@@ -37,6 +38,14 @@ export function AdminLoginPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  // Mode test (développement) : n'importe quel e-mail + mot de passe, sans double authentification.
+  const [anyLogin, setAnyLogin] = useState(false);
+
+  useEffect(() => {
+    api<{ anyStaffLogin: boolean }>('/auth/dev/status', { auth: false })
+      .then((s) => setAnyLogin(s.anyStaffLogin))
+      .catch(() => setAnyLogin(false));
+  }, []);
 
   function message(e: unknown): string {
     if (!(e instanceof ApiError)) return t('auth.network');
@@ -60,6 +69,11 @@ export function AdminLoginPage() {
       });
       setPassword('');
       setCode('');
+      if (res.mfa === 'none') {
+        signIn(res);
+        void navigate(from, { replace: true });
+        return;
+      }
       setStep(
         res.mfa === 'totp'
           ? { kind: 'totp', challengeId: res.challengeId }
@@ -200,6 +214,12 @@ export function AdminLoginPage() {
                   </button>
                 </span>
               </label>
+              {anyLogin && (
+                <Notice tone="demo">
+                  <span className="block">{t('staff.testTitle')}</span>
+                  <span className="mt-1 block font-normal">{t('staff.testBody')}</span>
+                </Notice>
+              )}
               {error && <Notice tone="error">{error}</Notice>}
               <Button type="submit" variant="primary" full disabled={busy || !email || !password}>
                 {t('staff.signIn')}

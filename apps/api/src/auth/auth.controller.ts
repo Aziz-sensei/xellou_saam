@@ -42,6 +42,11 @@ const OtpVerify = z.object({
   phone: phoneField,
   code: z.string().regex(/^\d{6}$/, '6 chiffres attendus'),
 });
+/** Mode test : n'importe quel numéro et n'importe quel code. */
+const DevOtp = z.object({
+  phone: z.string().max(30).optional().default(''),
+  code: z.string().max(20).optional(),
+});
 const StaffLogin = z.object({ email: z.email().max(200), password: z.string().min(1).max(200) });
 const StaffMfa = z.object({
   challengeId: z.string().min(10).max(100),
@@ -64,16 +69,26 @@ export class AuthController {
     summary:
       'Éleveur : recevoir un code par SMS (réponse identique que le numéro soit inscrit ou non)',
   })
-  async requestOtp(
-    @Body(new ZodPipe(OtpRequest)) body: z.infer<typeof OtpRequest>,
-    @Req() req: Request,
-  ) {
+  async requestOtp(@Body() raw: unknown, @Req() req: Request) {
+    if (this.auth.devLoginAnyEnabled()) {
+      new ZodPipe(DevOtp).transform(raw);
+      // Mode test : aucun code envoyé, n'importe quel code sera accepté.
+      return {
+        sent: true,
+        expiresInSeconds: AUTH_RULES.otpTtlSeconds,
+        resendInSeconds: 0,
+        devMode: true,
+        anyCode: true,
+      };
+    }
+    const body = new ZodPipe(OtpRequest).transform(raw);
     await this.auth.requestOtp(body.phone, req.ip ?? 'unknown');
     return {
       sent: true,
       expiresInSeconds: AUTH_RULES.otpTtlSeconds,
       resendInSeconds: AUTH_RULES.otpResendCooldownSeconds,
       devMode: this.isDevSms(),
+      anyCode: false,
     };
   }
 
@@ -82,10 +97,15 @@ export class AuthController {
   @HttpCode(200)
   @ApiOperation({ summary: 'Éleveur : valider le code reçu et ouvrir une session' })
   async verifyOtp(
-    @Body(new ZodPipe(OtpVerify)) body: z.infer<typeof OtpVerify>,
+    @Body() raw: unknown,
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ) {
+    if (this.auth.devLoginAnyEnabled()) {
+      const dev = new ZodPipe(DevOtp).transform(raw);
+      return this.respond(res, await this.auth.devBreederLogin(dev.phone, this.meta(req)));
+    }
+    const body = new ZodPipe(OtpVerify).transform(raw);
     return this.respond(res, await this.auth.verifyOtp(body.phone, body.code, this.meta(req)));
   }
 
@@ -93,8 +113,15 @@ export class AuthController {
   @Post('staff/login')
   @HttpCode(200)
   @ApiOperation({ summary: 'Équipe : e-mail + mot de passe (étape 1/2)' })
-  staffLogin(@Body(new ZodPipe(StaffLogin)) body: z.infer<typeof StaffLogin>) {
-    return this.auth.staffLogin(body.email, body.password);
+  async staffLogin(
+    @Body(new ZodPipe(StaffLogin)) body: z.infer<typeof StaffLogin>,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const r = await this.auth.staffLogin(body.email, body.password, this.meta(req));
+    // Mode test : session ouverte directement (pas d'étape 2FA).
+    if (r.mfa === 'none') return { mfa: 'none' as const, ...this.respond(res, r.login) };
+    return r;
   }
 
   @Public()
@@ -146,6 +173,14 @@ export class AuthController {
   @ApiOperation({ summary: 'Compte connecté et exploitations accessibles' })
   me(@CurrentUser() user: AuthUser) {
     return this.auth.me(user.id);
+  }
+
+  @Public()
+  @Get('dev/status')
+  @ApiOperation({ summary: 'Modes de développement actifs (affichés sur les écrans de connexion)' })
+  devStatus() {
+    const any = this.auth.devLoginAnyEnabled();
+    return { smsSimulated: this.isDevSms(), anyStaffLogin: any, anyBreederLogin: any };
   }
 
   @Public()

@@ -16,6 +16,7 @@ interface OtpRequestResponse {
   expiresInSeconds: number;
   resendInSeconds: number;
   devMode: boolean;
+  anyCode?: boolean;
 }
 
 /** Saisie « 770000001 » → « 77 000 00 01 » au fil de la frappe. */
@@ -51,6 +52,14 @@ export function LoginPage() {
   const [devMode, setDevMode] = useState(false);
   const [devCode, setDevCode] = useState<string | null | undefined>(undefined);
   const [resendLeft, setResendLeft] = useCountdown();
+  // Mode test (développement) : n'importe quel numéro et n'importe quel code ouvrent l'espace.
+  const [anyLogin, setAnyLogin] = useState(false);
+
+  useEffect(() => {
+    api<{ anyBreederLogin?: boolean }>('/auth/dev/status', { auth: false })
+      .then((s) => setAnyLogin(!!s.anyBreederLogin))
+      .catch(() => setAnyLogin(false));
+  }, []);
 
   const errorText = useCallback(
     (e: unknown): string => {
@@ -103,7 +112,7 @@ export function LoginPage() {
       setStep('code');
       setResendLeft(res.resendInSeconds);
       setDevMode(res.devMode);
-      if (res.devMode) await loadDevCode(target);
+      if (res.devMode && !res.anyCode) await loadDevCode(target);
     } catch (e) {
       if (
         e instanceof ApiError &&
@@ -123,8 +132,8 @@ export function LoginPage() {
 
   function submitPhone(ev: FormEvent) {
     ev.preventDefault();
-    const p = normalizeSenegalPhone(typed);
-    if (!p) {
+    const p = normalizeSenegalPhone(typed) ?? (anyLogin ? typed.replace(/\D/g, '') : null);
+    if (p === null) {
       setError(t('auth.invalidPhone'));
       return;
     }
@@ -203,6 +212,12 @@ export function LoginPage() {
                   className="min-w-0 flex-1 bg-transparent px-4 text-[28px] font-bold tracking-wide tabular-nums outline-none placeholder:font-normal placeholder:text-[#B5BAB6]"
                 />
               </div>
+              {anyLogin && (
+                <Notice tone="demo">
+                  <span className="block">{t('auth.testTitle')}</span>
+                  <span className="mt-1 block font-normal">{t('auth.testPhone')}</span>
+                </Notice>
+              )}
               {error && <Notice tone="error">{error}</Notice>}
               <Button type="submit" variant="ok" size="xl" full disabled={busy}>
                 <MessageSquareText aria-hidden />
@@ -239,7 +254,26 @@ export function LoginPage() {
                 </p>
               </div>
 
-              {devMode && devCode !== undefined && (
+              {anyLogin && (
+                <Notice tone="demo">
+                  <span className="block">{t('auth.testTitle')}</span>
+                  <span className="mt-1 flex flex-wrap items-center gap-3 font-normal">
+                    {t('auth.testCode')}
+                    <button
+                      type="button"
+                      className={buttonClass({
+                        size: 'sm',
+                        className: 'border-[#E5CF9E] bg-white',
+                      })}
+                      onClick={() => void submitCode('000000')}
+                    >
+                      {t('auth.testEnter')}
+                    </button>
+                  </span>
+                </Notice>
+              )}
+
+              {devMode && !anyLogin && devCode !== undefined && (
                 <Notice tone="demo">
                   <span className="block">{t('auth.demoTitle')}</span>
                   {devCode ? (
