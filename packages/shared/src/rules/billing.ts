@@ -34,9 +34,15 @@ export function daysRemaining(paidUntil: Date, now: Date): number {
   return Math.round((utcDay(paidUntil) - utcDay(now)) / DAY_MS);
 }
 
-export function subscriptionState(daysPastDue: number): SubscriptionState {
-  if (daysPastDue >= BILLING_RULES.suspendedAfterDaysPastDue) return 'suspended';
-  if (daysPastDue >= BILLING_RULES.degradedAfterDaysPastDue) return 'degraded';
+/** Délais d'impayés réglables (A10) ; par défaut ceux du cahier des charges. */
+export interface BillingDelays {
+  degradedAfterDaysPastDue: number;
+  suspendedAfterDaysPastDue: number;
+}
+
+export function subscriptionState(daysPastDue: number, delays: BillingDelays = BILLING_RULES): SubscriptionState {
+  if (daysPastDue >= delays.suspendedAfterDaysPastDue) return 'suspended';
+  if (daysPastDue >= delays.degradedAfterDaysPastDue) return 'degraded';
   if (daysPastDue > 0) return 'overdue';
   return 'active';
 }
@@ -81,20 +87,29 @@ const startOfDay = (d: Date) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMo
  * Tant que la ligne n'est pas suspendue, les jours de grâce ont été servis : on repart de l'ancienne échéance.
  * Ligne suspendue (ou premier paiement) : on repart d'aujourd'hui (rien n'a été servi).
  */
-export function paidUntilAfterPayment(paidUntil: Date | null, days: number, now: Date): Date {
+export function paidUntilAfterPayment(
+  paidUntil: Date | null,
+  days: number,
+  now: Date,
+  suspendedAfterDaysPastDue: number = BILLING_RULES.suspendedAfterDaysPastDue,
+): Date {
   const today = startOfDay(now);
   let base = today;
   if (paidUntil) {
     const late = -daysRemaining(paidUntil, now);
-    base = late >= BILLING_RULES.suspendedAfterDaysPastDue ? today : startOfDay(paidUntil);
+    base = late >= suspendedAfterDaysPastDue ? today : startOfDay(paidUntil);
   }
   return new Date(base.getTime() + days * DAY_MS);
 }
 
 /** Étape de rappel du jour (5, 2, 0 ou −3 jours restants), sinon null. */
-export function paymentReminderStage(paidUntil: Date, now: Date): number | null {
+export function paymentReminderStage(
+  paidUntil: Date,
+  now: Date,
+  reminderDaysLeft: readonly number[] = BILLING_RULES.reminderDaysLeft,
+): number | null {
   const left = daysRemaining(paidUntil, now);
-  return (BILLING_RULES.reminderDaysLeft as readonly number[]).includes(left) ? left : null;
+  return reminderDaysLeft.includes(left) ? left : null;
 }
 
 /** Prix d'une recharge d'un mois pour le cheptel équipé (null : aucune bête équipée). */
@@ -106,13 +121,19 @@ export function rechargeQuote(equippedAnimals: number) {
 
 // ───────────── SMS (français en attendant les textes des locuteurs natifs) ─────────────
 
-export function paymentReminderSmsText(daysLeft: number, amountFcfa: number, paidUntil: Date, link: string): string {
+export function paymentReminderSmsText(
+  daysLeft: number,
+  amountFcfa: number,
+  paidUntil: Date,
+  link: string,
+  degradedAfterDaysPastDue: number = BILLING_RULES.degradedAfterDaysPastDue,
+): string {
   const head =
     daysLeft > 0
       ? `Xellou Sam : votre abonnement se termine dans ${daysLeft} jours (${formatDate(paidUntil)}).`
       : daysLeft === 0
         ? 'Xellou Sam : votre abonnement se termine aujourd’hui.'
-        : `Xellou Sam : votre abonnement est terminé depuis ${-daysLeft} jours. Le suivi santé s’arrêtera dans ${BILLING_RULES.degradedAfterDaysPastDue + daysLeft} jours.`;
+        : `Xellou Sam : votre abonnement est terminé depuis ${-daysLeft} jours. Le suivi santé s’arrêtera dans ${Math.max(0, degradedAfterDaysPastDue + daysLeft)} jours.`;
   return `${head} Rechargez ${formatFcfa(amountFcfa)} avec Wave ou Orange Money : ${link}`;
 }
 
@@ -120,8 +141,12 @@ export function paymentReceivedSmsText(amountFcfa: number, days: number, paidUnt
   return `Xellou Sam : paiement reçu, ${formatFcfa(amountFcfa)}. +${days} jours. Payé jusqu’au ${formatDate(paidUntil)}. Merci !`;
 }
 
-export function subscriptionStateSmsText(state: 'degraded' | 'suspended', link: string): string {
+export function subscriptionStateSmsText(
+  state: 'degraded' | 'suspended',
+  link: string,
+  suspendedAfterDaysPastDue: number = BILLING_RULES.suspendedAfterDaysPastDue,
+): string {
   return state === 'degraded'
     ? `Xellou Sam : abonnement non payé. Le suivi santé est en pause ; les alertes graves et la position restent actives. Rechargez : ${link}`
-    : `Xellou Sam : abonnement non payé depuis ${BILLING_RULES.suspendedAfterDaysPastDue} jours. La ligne des colliers est coupée. Rechargez pour tout relancer : ${link}`;
+    : `Xellou Sam : abonnement non payé depuis ${suspendedAfterDaysPastDue} jours. La ligne des colliers est coupée. Rechargez pour tout relancer : ${link}`;
 }

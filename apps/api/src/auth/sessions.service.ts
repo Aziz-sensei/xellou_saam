@@ -98,6 +98,15 @@ export class SessionsService {
     });
   }
 
+  /** Déconnecte un compte partout (compte suspendu ou rôle changé). */
+  async revokeUser(userId: string): Promise<number> {
+    const r = await this.prisma.session.updateMany({
+      where: { userId, revokedAt: null },
+      data: { revokedAt: new Date() },
+    });
+    return r.count;
+  }
+
   async revokeFamily(familyId: string): Promise<void> {
     await this.prisma.session.updateMany({
       where: { familyId, revokedAt: null },

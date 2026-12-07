@@ -118,6 +118,7 @@ export function deviceIssues(
     simActive: boolean;
   },
   now: Date,
+  lowBatteryPct: number = HEALTH_THRESHOLDS.lowBatteryPct,
 ): DeviceIssue[] {
   if (d.state !== 'active') return [];
   const out: DeviceIssue[] = [];
@@ -125,7 +126,7 @@ export function deviceIssues(
   if (d.claspState === 'forced') out.push('clasp_forced');
   if (!d.lastSeenAt) out.push('never_seen');
   else if (!isCollarOnline(d.lastSeenAt, now)) out.push('offline');
-  if (d.batteryPct !== null && d.batteryPct < HEALTH_THRESHOLDS.lowBatteryPct) {
+  if (d.batteryPct !== null && d.batteryPct < lowBatteryPct) {
     out.push('low_battery');
   }
   if (!d.simActive) out.push('sim_suspended');

@@ -4,7 +4,6 @@ import {
   evaluateHealth,
   FLEET_RULES,
   GEOFENCE_RULES,
-  HEALTH_THRESHOLDS,
   placeOf,
   isLowBattery,
   ruminationDropPct,
@@ -14,6 +13,7 @@ import {
 import { AlertRaiser } from '../alerts/alert-raiser.service.js';
 import { GeoService } from '../geo/geo.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { SettingsService } from '../settings/settings.service.js';
 import { RealtimeService } from '../realtime/realtime.service.js';
 
 export type DeviceEventType = 'strap_cut' | 'strap_restored' | 'clasp_forced' | 'clasp_locked';
@@ -44,6 +44,7 @@ export class IngestService {
     private readonly alerts: AlertRaiser,
     private readonly geo: GeoService,
     private readonly realtime: RealtimeService,
+    private readonly settings: SettingsService,
   ) {}
 
   async ingest(up: Uplink, now = new Date()) {
@@ -175,7 +176,7 @@ export class IngestService {
         if (id) raised.push(e.type);
       }
       if (newer && latest.batteryPct != null) {
-        if (isLowBattery(latest.batteryPct)) {
+        if (isLowBattery(latest.batteryPct, (await this.settings.get()).lowBatteryPct)) {
           const id = await this.alerts.raise({
             ...base,
             type: 'low_battery',
@@ -261,6 +262,7 @@ export class IngestService {
     now: Date,
   ) {
     const R = FLEET_RULES;
+    const S = await this.settings.get();
     const since = new Date(now.getTime() - R.ruminationWindowMin * MIN);
     const rows = await this.prisma.telemetry.findMany({
       where: { animalId: animal.id, ts: { gte: since, lte: now } },
@@ -273,8 +275,8 @@ export class IngestService {
     const temps = rows
       .filter((r) => r.tempC !== null && r.ts.getTime() >= feverFrom)
       .map((r) => ({ ts: r.ts.getTime(), tempC: r.tempC! }));
-    const feverMin = currentFeverDurationMin(temps, R.feverMaxGapMin);
-    const fever = feverMin > HEALTH_THRESHOLDS.feverMinDurationMin;
+    const feverMin = currentFeverDurationMin(temps, R.feverMaxGapMin, S.feverTempC);
+    const fever = feverMin > S.feverMinDurationMin;
 
     // Rumination ramenée à 24 h, seulement si les mesures couvrent au moins la moitié de la fenêtre.
     const rum = rows.filter((r) => r.ruminationMin !== null);
@@ -292,9 +294,9 @@ export class IngestService {
     const immobileFrom = now.getTime() - R.immobileWindowMin * MIN;
     const act = rows.filter((r) => r.activity !== null && r.ts.getTime() >= immobileFrom);
     const immobile =
-      act.length >= 3 && act.reduce((n, r) => n + r.activity!, 0) / act.length < R.immobileActivityMax;
+      act.length >= 3 && act.reduce((n, r) => n + r.activity!, 0) / act.length < S.immobileActivityMax;
 
-    const type = evaluateHealth({ fever, ruminationDropPct: drop, immobile });
+    const type = evaluateHealth({ fever, ruminationDropPct: drop, immobile }, S.ruminationDropPct);
     if (!type) return null;
     const lastTemp = temps.at(-1)?.tempC;
     return {

@@ -39,6 +39,8 @@ npm run build
 
 **Payer (bac à sable)** : dans l'espace éleveur, menu « Payer », « Payer avec Wave » puis « Simuler la validation » : +30 jours, message et SMS simulé « paiement reçu ». Aucun argent ne circule. Pour voir le **mode réduit**, dans l'espace équipe, menu « Abonnements », « Ajuster » avec un nombre de jours négatif (par exemple −52) : l'accueil de l'éleveur affiche « Suivi santé en pause », les courbes sont en pause, les alertes graves continuent. Un nouveau paiement relance tout aussitôt. `npm run db:seed` remet les données de démonstration.
 
+**Rapports et paramètres** : dans l'espace équipe, menu « Rapports » (finance, santé du cheptel, équipements ; 30 jours, 3 mois ou 12 mois ; « Exporter (CSV) » et « Imprimer / PDF »). Menu « Paramètres » : seuils de santé, batterie faible, délais d'impayés et rappels (Super Admin seulement, appliqués aussitôt), équipe et rôles, langues, intégrations et journal d'audit. Par exemple, passer « Batterie faible sous » à 50 % fait apparaître plus de colliers en « Batterie faible » ; « Revenir à cette valeur » remet le cahier des charges.
+
 **Carte** : fond OpenStreetMap (connexion Internet nécessaire pour les tuiles en développement). Les pâturages se dessinent dans l'administration : Éleveurs → fiche → « Pâturages et carte ».
 
 Les photos des bêtes déposées en développement sont rangées dans `apps/api/storage/` (jamais versionné).

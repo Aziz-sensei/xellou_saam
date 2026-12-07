@@ -66,6 +66,7 @@ model User {
   sessions       Session[]
   vetContacts    VetContact[]
   payments       Payment[]
+  settings       Setting[]
 
   @@map("users")
 }
@@ -655,4 +656,15 @@ model AuditLog {
   @@index([entity, entityId])
   @@index([at])
   @@map("audit_log")
+}
+
+/// Paramètres réglables (A10) : seuils, délais d'impayés. Absent = valeur par défaut (rules/settings.ts)
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  updatedBy String?  @map("updated_by") @db.Uuid
+  user      User?    @relation(fields: [updatedBy], references: [id], onDelete: SetNull)
+
+  @@map("settings")
 }

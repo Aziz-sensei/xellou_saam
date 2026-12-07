@@ -73,7 +73,7 @@ export interface TelemetrySeries {
   bucketMin: number;
   from: string;
   to: string;
-  thresholds: { feverTempC: number; ruminationDropPct: number };
+  thresholds: { feverTempC: number; ruminationDropPct: number; immobileActivityMax: number };
   ruminationBaselineMin: number | null;
   points: {
     t: string;

@@ -37,8 +37,13 @@ import { VetsService } from './vets/vets.service.js';
 import { ConfigService } from '@nestjs/config';
 import type { Env } from './config/env.js';
 import { BillingController } from './billing/billing.controller.js';
+import { SettingsController } from './settings/settings.controller.js';
+import { SettingsService } from './settings/settings.service.js';
 import { BillingService } from './billing/billing.service.js';
 import { BillingWatcher } from './billing/billing.watcher.js';
+import { ReportsController } from './reports/reports.controller.js';
+import { ReportsService } from './reports/reports.service.js';
+import { AuditController } from './audit/audit.controller.js';
 import { PAYMENT_GATEWAY, SandboxGateway } from './billing/payment-gateway.js';
 
 @Module({
@@ -65,6 +70,9 @@ import { PAYMENT_GATEWAY, SandboxGateway } from './billing/payment-gateway.js';
     DashboardController,
     VetsController,
     BillingController,
+    SettingsController,
+    ReportsController,
+    AuditController,
   ],
   providers: [
     AnimalsService,
@@ -83,6 +91,8 @@ import { PAYMENT_GATEWAY, SandboxGateway } from './billing/payment-gateway.js';
     RealtimeGateway,
     VetsService,
     BillingService,
+    SettingsService,
+    ReportsService,
     BillingWatcher,
     {
       provide: PAYMENT_GATEWAY,

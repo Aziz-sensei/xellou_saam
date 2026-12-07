@@ -21,6 +21,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { AccessService } from '../access/access.service.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
 import { RealtimeService, rooms } from '../realtime/realtime.service.js';
+import { SettingsService } from '../settings/settings.service.js';
 import { PAYMENT_GATEWAY, type MobileMoney, type PaymentEvent, type PaymentGateway } from './payment-gateway.js';
 
 const DAY = 86_400_000;
@@ -67,6 +68,7 @@ export class BillingService {
     private readonly notifications: NotificationsService,
     private readonly realtime: RealtimeService,
     @Inject(PAYMENT_GATEWAY) private readonly gateway: PaymentGateway,
+    private readonly settings: SettingsService,
     config: ConfigService<Env, true>,
   ) {
     this.payLink = `${config.get('PUBLIC_WEB_URL', { infer: true }).replace(/\/$/, '')}/eleveur/payer`;
@@ -211,6 +213,7 @@ export class BillingService {
     }
 
     const days = p.days ?? 30;
+    const { suspendedAfterDaysPastDue } = await this.settings.get();
     const paidUntil = await this.prisma.$transaction(async (tx) => {
       const claimed = await tx.payment.updateMany({
         where: { id: p.id, status: 'pending' },
@@ -218,7 +221,7 @@ export class BillingService {
       });
       if (claimed.count !== 1) return null;
       const sub = await tx.subscription.findUnique({ where: { farmId }, select: { id: true, paidUntil: true } });
-      const until = paidUntilAfterPayment(sub?.paidUntil ?? null, days, now);
+      const until = paidUntilAfterPayment(sub?.paidUntil ?? null, days, now, suspendedAfterDaysPastDue);
       const s = sub
         ? await tx.subscription.update({ where: { id: sub.id }, data: { paidUntil: until }, select: { id: true } })
         : await tx.subscription.create({ data: { farmId, paidUntil: until, state: 'active' }, select: { id: true } });
@@ -256,7 +259,8 @@ export class BillingService {
       select: { id: true, state: true, paidUntil: true },
     });
     if (!sub) return null;
-    const next = subscriptionState(-daysRemaining(sub.paidUntil, now));
+    const S = await this.settings.get();
+    const next = subscriptionState(-daysRemaining(sub.paidUntil, now), S);
     if (next === sub.state) return next;
     await this.prisma.subscription.update({ where: { id: sub.id }, data: { state: next } });
     let sims = 0;
@@ -292,7 +296,7 @@ export class BillingService {
           farmId,
           `billing.${next}`,
           { kind: 'billing', event: next, paidUntil: sub.paidUntil.toISOString() },
-          subscriptionStateSmsText(next, this.payLink),
+          subscriptionStateSmsText(next, this.payLink, S.suspendedAfterDaysPastDue),
           `state:${sub.id}:${dayKey(sub.paidUntil)}:${next}`,
         )
         .catch((e: unknown) => this.log.error(e));
@@ -304,13 +308,14 @@ export class BillingService {
   /** Passe sur tous les abonnements : états (J+5, J+10) et rappels J‑5, J‑2, J0, J+3 (jamais deux fois). */
   async sweep(now = new Date()) {
     const subs = await this.prisma.subscription.findMany({ select: { id: true, farmId: true, paidUntil: true } });
+    const S = await this.settings.get();
     let changed = 0;
     let reminders = 0;
     for (const s of subs) {
       const before = await this.prisma.subscription.findUnique({ where: { id: s.id }, select: { state: true } });
       const after = await this.applyState(s.farmId, now, null);
       if (after !== before?.state) changed++;
-      const stage = paymentReminderStage(s.paidUntil, now);
+      const stage = paymentReminderStage(s.paidUntil, now, S.reminderDaysLeft);
       if (stage === null) continue;
       const quote = rechargeQuote(await this.equipped(s.farmId));
       if (!quote) continue;
@@ -324,7 +329,7 @@ export class BillingService {
           amountFcfa: quote.amountFcfa,
           paidUntil: s.paidUntil.toISOString(),
         },
-        paymentReminderSmsText(stage, quote.amountFcfa, s.paidUntil, this.payLink),
+        paymentReminderSmsText(stage, quote.amountFcfa, s.paidUntil, this.payLink, S.degradedAfterDaysPastDue),
         `pay:${s.id}:${dayKey(s.paidUntil)}:${stage}`,
       );
       if (sent) reminders++;
@@ -414,11 +419,12 @@ export class BillingService {
     if (!quote) throw NO_ANIMALS();
     const paidUntil = sub?.paidUntil ?? startOfDay(now);
     const daysLeft = daysRemaining(paidUntil, now);
+    const { degradedAfterDaysPastDue } = await this.settings.get();
     const sent = await this.notifications.toFarmOwner(
       farmId,
       'billing.reminder',
       { kind: 'billing', event: 'reminder', daysLeft, amountFcfa: quote.amountFcfa, paidUntil: paidUntil.toISOString() },
-      paymentReminderSmsText(daysLeft, quote.amountFcfa, paidUntil, this.payLink),
+      paymentReminderSmsText(daysLeft, quote.amountFcfa, paidUntil, this.payLink, degradedAfterDaysPastDue),
     );
     if (!sent) throw new ConflictException({ message: 'L’éleveur n’a pas de compte actif.', code: 'owner_inactive' });
     await this.audit(actor, 'subscription.reminded', sub?.id ?? null, { farmId });

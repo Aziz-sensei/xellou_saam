@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { Activity, Gauge, Thermometer, Utensils, Wallet, type LucideIcon } from 'lucide-react';
-import { formatDate, formatTime, FLEET_RULES, TELEMETRY_RANGES, type TelemetryRange } from '@xellou/shared';
+import { formatDate, formatTime, TELEMETRY_RANGES, type TelemetryRange } from '@xellou/shared';
 import { BarChart, LineChart } from './Chart';
 import { Skeleton } from './LoadState';
 import { useApi } from '../lib/useApi';
@@ -101,7 +101,7 @@ export function HealthCharts({ animalId, admin = false }: { animalId: string; ad
   const hot = lastTemp !== null && lastTemp > fever;
   const recentAct = recent.flatMap((p) => (p.activity === null ? [] : [p.activity]));
   const actNow = recentAct.length ? recentAct.reduce((a, b) => a + b, 0) / recentAct.length : null;
-  const still = actNow !== null && actNow < FLEET_RULES.immobileActivityMax;
+  const still = actNow !== null && actNow < data.thresholds.immobileActivityMax;
 
   const days = data.ruminationByDay.slice(-7);
   const today = days.at(-1);

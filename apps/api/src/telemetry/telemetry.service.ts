@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { HEALTH_THRESHOLDS, TELEMETRY_RANGES, type TelemetryRange } from '@xellou/shared';
+import { TELEMETRY_RANGES, type TelemetryRange } from '@xellou/shared';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { SettingsService } from '../settings/settings.service.js';
 
 interface BucketRow {
   t: Date;
@@ -21,7 +22,10 @@ interface DayRow {
 /** Historique des mesures d'une bête, regroupé par intervalles (M5 : courbes). */
 @Injectable()
 export class TelemetryService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly settings: SettingsService,
+  ) {}
 
   async series(animal: { id: string; ruminationBaselineMin: number | null }, range: TelemetryRange) {
     const { hours, bucketMin } = TELEMETRY_RANGES[range];
@@ -52,6 +56,7 @@ export class TelemetryService {
       GROUP BY 1
       ORDER BY 1`;
 
+    const s = await this.settings.get();
     const round = (v: number | null, d = 1) => (v === null ? null : Math.round(v * 10 ** d) / 10 ** d);
     return {
       range,
@@ -59,8 +64,9 @@ export class TelemetryService {
       from,
       to: now,
       thresholds: {
-        feverTempC: HEALTH_THRESHOLDS.feverTempC,
-        ruminationDropPct: HEALTH_THRESHOLDS.ruminationDropPct,
+        feverTempC: s.feverTempC,
+        ruminationDropPct: s.ruminationDropPct,
+        immobileActivityMax: s.immobileActivityMax,
       },
       ruminationBaselineMin: animal.ruminationBaselineMin,
       points: buckets.map((b) => ({

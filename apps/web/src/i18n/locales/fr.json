@@ -66,11 +66,6 @@
     "noSubscription": "pas d'abonnement",
     "loadError": "Impossible de charger vos bêtes."
   },
-  "soon": {
-    "title": "Bientôt disponible",
-    "body": "Cet écran sera construit au lot {{lot}} : {{what}}.",
-    "back": "Retour à l'accueil"
-  },
   "where": {
     "inside": "Dans le pâturage",
     "outside": "Hors de la zone · {{km}} km",
@@ -674,8 +669,8 @@
       "sub": {
         "active": "Payé",
         "overdue": "Rappel envoyé",
-        "degraded": "Mode réduit (J+5)",
-        "suspended": "Ligne suspendue (J+10)"
+        "degraded": "Mode réduit (J+{{degraded}})",
+        "suspended": "Ligne suspendue (J+{{suspended}})"
       },
       "regions": "Animaux par région",
       "collars": "État des colliers",
@@ -741,12 +736,12 @@
       "kpi": {
         "active": "Payé",
         "overdue": "En retard (rappels)",
-        "degraded": "Mode réduit (J+5)",
-        "suspended": "Ligne suspendue (J+10)"
+        "degraded": "Mode réduit (J+{{degraded}})",
+        "suspended": "Ligne suspendue (J+{{suspended}})"
       },
       "ifUnpaid": "Si l’éleveur ne paie pas",
       "step": {
-        "before": "J‑5, J‑2, J0, J+3",
+        "before": "{{days}}",
         "beforeText": "Rappels par SMS et message, avec le lien de paiement.",
         "degradedText": "Courbes, rumination, fièvre et rappels de soins en pause. Alertes graves et position conservées.",
         "suspendedText": "Ligne des colliers suspendue.",
@@ -814,6 +809,301 @@
       "refundExplain": "Les {{days}} jours achetés seront retirés de l’abonnement. Bac à sable : aucun argent ne circule.",
       "refunded": "Paiement remboursé, jours retirés.",
       "adjustShort": "Ajuster"
+    },
+    "reports": {
+      "period": "Période",
+      "periods": {
+        "30d": "30 jours",
+        "3m": "3 mois",
+        "12m": "12 mois"
+      },
+      "csv": "Exporter (CSV)",
+      "print": "Imprimer / PDF",
+      "printedOn": "édité le {{date}} à {{time}}",
+      "tab": {
+        "finance": "Finance",
+        "health": "Santé du cheptel",
+        "equipment": "Équipements"
+      },
+      "bucket": {
+        "30d": "{{label}}",
+        "3m": "Semaine du {{label}}",
+        "12m": "{{label}}"
+      },
+      "nothing": "Rien sur cette période.",
+      "shown": "{{shown}} lignes affichées sur {{total}} : l’export CSV contient tout.",
+      "col": {
+        "date": "Date",
+        "farm": "Ferme",
+        "provider": "Moyen",
+        "amount": "Montant",
+        "status": "Statut",
+        "alert": "Alerte",
+        "animal": "Bête",
+        "delay": "Traitée en",
+        "collar": "Collier",
+        "battery": "Batterie",
+        "lastSeen": "Dernier signal",
+        "issues": "Problèmes"
+      },
+      "payStatus": {
+        "pending": "En attente",
+        "confirmed": "Confirmé",
+        "failed": "Échoué",
+        "refunded": "Remboursé"
+      },
+      "fin": {
+        "collected": "Encaissé",
+        "refunded": "Remboursé",
+        "mrr": "Revenu mensuel",
+        "success": "Paiements réussis",
+        "payments_one": "{{count}} paiement",
+        "payments_other": "{{count}} paiements",
+        "net": "Net : {{amount}}",
+        "mrrHint": "Fermes à jour ou en simple retard, aujourd’hui",
+        "failed_one": "{{count}} échec",
+        "failed_other": "{{count}} échecs",
+        "chart": {
+          "30d": "Encaissé par jour",
+          "3m": "Encaissé par semaine",
+          "12m": "Encaissé par mois"
+        },
+        "byProvider": "Par moyen de paiement",
+        "subs": "Abonnements aujourd’hui",
+        "table": "Paiements de la période"
+      },
+      "health": {
+        "alerts": "Alertes levées",
+        "critical_one": "dont {{count}} critique",
+        "critical_other": "dont {{count}} critiques",
+        "median": "Délai médian de traitement",
+        "falseAlarms": "Fausses alertes : {{pct}}",
+        "stolen": "Vols déclarés",
+        "herd": "{{count}} bêtes suivies",
+        "overdueCare": "Soins en retard",
+        "overdueCareHint": "Vaccins, déparasitages… dépassés, aujourd’hui",
+        "chart": {
+          "30d": "Alertes par jour",
+          "3m": "Alertes par semaine",
+          "12m": "Alertes par mois"
+        },
+        "ofWhichCritical_one": "dont {{count}} critique",
+        "ofWhichCritical_other": "dont {{count}} critiques",
+        "bySeverity": "Par gravité",
+        "severityHint": "Sous chaque gravité : délai médian entre l’alerte et sa clôture.",
+        "byType": "Par type d’alerte",
+        "table": "Alertes de la période",
+        "closedIn": "close en {{delay}}"
+      },
+      "eq": {
+        "active": "Colliers en service",
+        "total": "{{count}} au total · {{assigned}} portés",
+        "online": "En ligne",
+        "onlineHint": "{{count}} colliers en service ont donné signe de vie",
+        "battery": "Batterie moyenne",
+        "lowThreshold": "Batterie faible sous {{pct}} %",
+        "ack": "Commandes confirmées",
+        "ackHint": "Lumière, appel sonore, zones… reçues par le collier",
+        "byState": "Par état",
+        "issues": "Problèmes en cours",
+        "commands": "Commandes confirmées par type",
+        "table": "Colliers (problèmes d’abord)",
+        "ok": "Tout va bien",
+        "note": "État des colliers : aujourd’hui. Commandes : sur {{period}}.",
+        "ackCount": "{{ack}} sur {{total}}"
+      }
+    },
+    "settings": {
+      "tab": {
+        "seuils": "Seuils et délais",
+        "equipe": "Équipe et rôles",
+        "langues": "Langues",
+        "integrations": "Intégrations",
+        "journal": "Journal d’audit"
+      },
+      "intro": "Ces réglages s’appliquent tout de suite à toutes les fermes. Chaque valeur a des limites de sécurité, et chaque changement est inscrit au journal d’audit.",
+      "readOnly": "Lecture seule : seul le Super Admin peut changer ces réglages.",
+      "group": {
+        "health": "Santé",
+        "collar": "Colliers",
+        "billing": "Impayés et rappels"
+      },
+      "groupHint": {
+        "health": "Quand lever une alerte de fièvre, de rumination ou d’immobilité.",
+        "collar": "Quand signaler une batterie faible.",
+        "billing": "Quand passer en mode réduit, couper la ligne, et quand rappeler l’éleveur."
+      },
+      "key": {
+        "feverTempC": "Fièvre à partir de",
+        "feverMinDurationMin": "Durée de la fièvre avant l’alerte",
+        "ruminationDropPct": "Baisse de rumination",
+        "immobileActivityMax": "Immobilité : activité sous",
+        "lowBatteryPct": "Batterie faible sous",
+        "degradedAfterDaysPastDue": "Mode réduit après",
+        "suspendedAfterDaysPastDue": "Ligne coupée après",
+        "reminderDaysLeft": "Rappels de paiement"
+      },
+      "help": {
+        "feverTempC": "Température du collier au‑dessus de laquelle la bête a de la fièvre.",
+        "feverMinDurationMin": "La fièvre doit durer au moins ce temps pour lever une alerte (évite les fausses alertes au soleil).",
+        "ruminationDropPct": "Baisse par rapport à la rumination habituelle de la bête, sur une journée complète.",
+        "immobileActivityMax": "Activité (sur 100) sous laquelle la bête est considérée immobile. Fièvre + immobilité = alerte critique.",
+        "lowBatteryPct": "Niveau sous lequel le collier est signalé « batterie faible » (flotte, alertes, tableau de bord).",
+        "degradedAfterDaysPastDue": "Jours de retard après l’échéance. Alertes graves et position gardées ; courbes et rappels de soins en pause.",
+        "suspendedAfterDaysPastDue": "Jours de retard avant de suspendre la ligne des colliers. Doit venir après le mode réduit.",
+        "reminderDaysLeft": "SMS et message envoyés ces jours‑là : J‑5 = 5 jours avant l’échéance, J+3 = 3 jours après."
+      },
+      "bounds": "entre {{min}} et {{max}}",
+      "spec": "Cahier des charges : {{value}} ({{ref}})",
+      "reset": "Revenir à cette valeur",
+      "changedBy": "Modifié le {{date}} par {{name}}",
+      "addDay": "Ajouter",
+      "removeDay": "Retirer le rappel {{day}}",
+      "daysHint": "Jours avant l’échéance (5 = J‑5, 0 = J0, ‑3 = J+3).",
+      "pending_one": "{{count}} réglage modifié, pas encore enregistré.",
+      "pending_other": "{{count}} réglages modifiés, pas encore enregistrés.",
+      "noChange": "Aucun changement.",
+      "save": "Enregistrer",
+      "saved_one": "Réglage enregistré : il s’applique tout de suite.",
+      "saved_other": "{{count}} réglages enregistrés : ils s’appliquent tout de suite.",
+      "auditNote": "Valeurs du cahier des charges et choix déjà documentés (docs/03) : rien n’est figé en base tant qu’un réglage n’est pas changé."
+    },
+    "team": {
+      "intro": "Changez le rôle d’un membre de l’équipe ou suspendez son compte. La personne est déconnectée aussitôt, et le changement est inscrit au journal.",
+      "introReadOnly": "Membres de l’équipe Xellou Sam. Seul le Super Admin peut changer les rôles.",
+      "col": {
+        "person": "Personne",
+        "role": "Rôle",
+        "security": "Compte",
+        "lastActive": "Dernière activité",
+        "permission": "Ce que le rôle permet"
+      },
+      "you": "(vous)",
+      "roleOf": "Rôle de {{name}}",
+      "active": "Actif",
+      "suspended": "Suspendu",
+      "mfaOn": "Double authentification",
+      "mfaOff": "Sans double authentification",
+      "never": "Jamais connecté",
+      "suspend": "Suspendre",
+      "reactivate": "Réactiver",
+      "confirmRole": "Donner le rôle « {{role}} » à {{name}} ? La personne sera déconnectée.",
+      "confirmSuspend": "Suspendre le compte de {{name}} ? La personne sera déconnectée et ne pourra plus se connecter.",
+      "confirmReactivate": "Réactiver le compte de {{name}} ?",
+      "done": "Compte de {{name}} mis à jour.",
+      "addLater": "Ajouter un membre de l’équipe : prévu dans un lot suivant (pour l’instant, les comptes de l’équipe sont créés par l’administrateur technique).",
+      "matrix": "Permissions par rôle",
+      "matrixNote": "Lecture seule : ce tableau décrit les protections de l’API.",
+      "perm": {
+        "breeders.read": "Voir les éleveurs, les bêtes et les fermes",
+        "breeders.write": "Créer et modifier les éleveurs",
+        "alerts.handle": "Traiter les alertes",
+        "fleet.read": "Voir les colliers",
+        "fleet.manage": "Gérer les colliers (stock, affectation, SIM)",
+        "fleet.command": "Faire clignoter ou sonner un collier",
+        "vets.write": "Gérer l’annuaire des vétérinaires",
+        "billing.read": "Voir les abonnements et paiements",
+        "billing.write": "Ajuster les jours, rembourser",
+        "reports.finance": "Rapport financier",
+        "reports.operations": "Rapports santé et équipements",
+        "audit.read": "Lire le journal d’audit",
+        "settings.write": "Changer les seuils et délais",
+        "team.manage": "Changer les rôles de l’équipe"
+      }
+    },
+    "langs": {
+      "intro": "L’application parle français pour l’instant. Le wolof, le pulaar et le seereer seront traduits et relus par des locuteurs natifs : jamais de traduction automatique.",
+      "ready": "Prête",
+      "waiting": "En attente de traducteurs",
+      "progress": "{{done}} / {{total}} textes ({{pct}} %)",
+      "fallback": "En attendant, les éleveurs qui choisissent cette langue voient le français.",
+      "sms": "Les SMS restent en français tant que les textes traduits n’ont pas été validés."
+    },
+    "integ": {
+      "intro": "Services externes branchés à la plateforme. En démonstration, certains sont simulés : aucun SMS ni paiement réel ne part.",
+      "live": "Branché",
+      "simulated": "Simulé",
+      "sms": {
+        "title": "SMS",
+        "now": "Les SMS sont écrits dans le journal du serveur (aucun envoi réel).",
+        "next": "À brancher : un opérateur SMS sénégalais, avec la clé dans la configuration du serveur."
+      },
+      "payment": {
+        "title": "Paiement Wave et Orange Money",
+        "now": "Bac à sable : l’éleveur valide ou refuse sur un faux écran de téléphone.",
+        "next": "À brancher : les comptes marchands Wave et Orange Money (contrats et clés)."
+      },
+      "maps": {
+        "title": "Cartes",
+        "now": "OpenStreetMap, avec la bibliothèque MapLibre.",
+        "next": "Fonds de carte hors ligne envisagés pour les zones sans réseau."
+      },
+      "collars": {
+        "title": "Réception des colliers",
+        "now": "Les colliers (ou le simulateur) envoient leurs mesures à l’API, protégées par une clé.",
+        "next": "À brancher : la passerelle de l’opérateur réseau des colliers."
+      },
+      "secrets": "Les clés et mots de passe des services ne s’affichent jamais ici : ils restent dans la configuration du serveur."
+    },
+    "audit": {
+      "intro": "Qui a fait quoi, et quand : déclarations de vol, réglages, abonnements, rôles, colliers… Le journal ne peut pas être modifié.",
+      "entity": "Objet",
+      "action": "Action",
+      "actor": "Auteur",
+      "from": "Du",
+      "to": "Au",
+      "all": "Tous",
+      "details": "Détails",
+      "system": "Système (automatique)",
+      "empty": "Aucune ligne pour ces filtres.",
+      "entities": {
+        "settings": "Réglages",
+        "user": "Compte",
+        "animal": "Bête",
+        "farm": "Ferme",
+        "device": "Collier",
+        "subscription": "Abonnement",
+        "payment": "Paiement",
+        "vet": "Vétérinaire",
+        "session": "Session",
+        "breeder": "Éleveur",
+        "alert": "Alerte",
+        "zone": "Zone",
+        "system": "Système"
+      },
+      "actions": {
+        "settings_updated": "Réglages modifiés",
+        "user_role_changed": "Rôle changé",
+        "user_suspended": "Compte suspendu",
+        "user_reactivated": "Compte réactivé",
+        "animal_declared_stolen": "Vol déclaré",
+        "subscription_state_changed": "Abonnement : changement d’état",
+        "breeder_created": "Éleveur créé",
+        "farm_created": "Ferme créée",
+        "farm_updated": "Ferme modifiée",
+        "farm_located": "Ferme placée sur la carte",
+        "auth_refresh_token_reused": "Session volée détectée",
+        "animal_created": "Bête ajoutée",
+        "animal_updated": "Bête modifiée",
+        "animal_recovered": "Bête retrouvée",
+        "animal_photo_updated": "Photo changée",
+        "animal_health_record_added": "Soin noté au carnet",
+        "auth_login_dev_any": "Connexion (démo)",
+        "auth_login_otp": "Connexion par code SMS",
+        "auth_login_staff": "Connexion de l’équipe",
+        "auth_totp_enrolled": "Double authentification activée",
+        "device_assigned": "Collier posé sur une bête",
+        "device_created": "Collier ajouté",
+        "device_updated": "Collier modifié",
+        "device_unassigned": "Collier retiré",
+        "device_sim_suspended": "SIM suspendue",
+        "device_sim_resumed": "SIM rétablie",
+        "payment_refunded": "Paiement remboursé",
+        "subscription_adjusted": "Jours ajustés",
+        "subscription_reminded": "Rappel de paiement envoyé",
+        "vet_created": "Vétérinaire ajouté",
+        "seed": "Données de démonstration"
+      }
     }
   },
   "severity": {

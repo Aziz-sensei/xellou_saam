@@ -118,3 +118,17 @@
   outline-offset: 2px;
   border-radius: 999px;
 }
+
+/* Rapports (lot 9) : « Imprimer / PDF » garde le contenu seul, sur fond blanc, sans couper les cartes. */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  body {
+    background: #fff;
+  }
+  .card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

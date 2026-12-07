@@ -3,6 +3,7 @@ import { CalendarX, Gauge, PhoneOff, Wallet } from 'lucide-react';
 import { daysRemaining, type SubscriptionState } from '@xellou/shared';
 import { ButtonLink } from './Button';
 import { planHeadline } from '../lib/billing';
+import { useSettings } from '../lib/settings';
 
 /**
  * Bandeau de l'accueil quand le paiement approche (J‑5) ou est en retard : une phrase, une icône,
@@ -10,9 +11,11 @@ import { planHeadline } from '../lib/billing';
  */
 export function PlanBanner({ state, paidUntil }: { state: string | null; paidUntil: string | null }) {
   const { t } = useTranslation();
+  // Le bandeau apparaît avec le premier rappel (J‑5 par défaut, réglable par l'équipe).
+  const firstReminder = Math.max(0, ...useSettings().reminderDaysLeft);
   if (!state || !paidUntil) return null;
   const daysLeft = daysRemaining(new Date(paidUntil), new Date());
-  if (state === 'active' && daysLeft > 5) return null;
+  if (state === 'active' && daysLeft > firstReminder) return null;
   const s = state as SubscriptionState;
   const Icon = s === 'suspended' ? PhoneOff : s === 'degraded' ? Gauge : CalendarX;
   const red = s === 'suspended';

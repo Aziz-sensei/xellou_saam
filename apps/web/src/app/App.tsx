@@ -3,7 +3,6 @@ import { FarmerLayout } from '../layouts/FarmerLayout';
 import { AdminLayout } from '../layouts/AdminLayout';
 import { HomePage } from '../pages/farmer/HomePage';
 import { LanguagePage } from '../pages/LanguagePage';
-import { AdminComingSoon } from '../pages/ComingSoon';
 import { hasChosenLanguage } from '../i18n';
 import { LoginPage } from '../pages/LoginPage';
 import { AdminLoginPage } from '../pages/admin/AdminLoginPage';
@@ -31,18 +30,9 @@ import { VetsPage } from '../pages/admin/VetsPage';
 import { VetFormPage } from '../pages/admin/VetFormPage';
 import { PayPage } from '../pages/farmer/PayPage';
 import { SubscriptionsPage } from '../pages/admin/SubscriptionsPage';
+import { ReportsPage } from '../pages/admin/ReportsPage';
+import { SettingsPage } from '../pages/admin/SettingsPage';
 import { RedirectIfSignedIn, RequireBreeder, RequireStaff } from '../auth/guards';
-
-/** Chaque écran pas encore construit indique le lot qui le livrera (docs/06-plan-implementation.md). */
-const ADMIN_SOON = [
-  { path: 'rapports', titleKey: 'admin.reports', lot: 9, what: 'statistiques et exports' },
-  {
-    path: 'parametres',
-    titleKey: 'admin.settings',
-    lot: 9,
-    what: 'seuils, délais, langues et journal d’audit',
-  },
-];
 
 export function App() {
   return (
@@ -114,9 +104,8 @@ export function App() {
             <Route path="veterinaires/nouveau" element={<VetFormPage />} />
             <Route path="veterinaires/:id" element={<VetFormPage />} />
             <Route path="abonnements" element={<SubscriptionsPage />} />
-            {ADMIN_SOON.map((p) => (
-              <Route key={p.path} path={p.path} element={<AdminComingSoon {...p} />} />
-            ))}
+            <Route path="rapports" element={<ReportsPage />} />
+            <Route path="parametres" element={<SettingsPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

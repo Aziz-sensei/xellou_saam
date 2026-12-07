@@ -24,13 +24,17 @@ export interface TempSample {
  * Durée (min) de l'épisode de fièvre en cours à la fin de la série, 0 si aucun.
  * Un trou de données plus long que `maxGapMin` interrompt l'épisode (on ne suppose pas la fièvre).
  */
-export function currentFeverDurationMin(samples: readonly TempSample[], maxGapMin = 15): number {
+export function currentFeverDurationMin(
+  samples: readonly TempSample[],
+  maxGapMin = 15,
+  feverTempC: number = HEALTH_THRESHOLDS.feverTempC,
+): number {
   const sorted = [...samples].sort((a, b) => a.ts - b.ts);
   let start: number | null = null;
   let last: number | null = null;
   for (const s of sorted) {
     const gapTooLong = last !== null && (s.ts - last) / 60_000 > maxGapMin;
-    if (s.tempC > HEALTH_THRESHOLDS.feverTempC) {
+    if (s.tempC > feverTempC) {
       if (start === null || gapTooLong) start = s.ts;
       last = s.ts;
     } else {
@@ -60,12 +64,11 @@ export interface HealthInput {
 }
 
 /** Alerte de santé la plus grave à lever, ou null (RG-01, RG-02, RG-03). */
-export function evaluateHealth({
-  fever,
-  ruminationDropPct: drop,
-  immobile,
-}: HealthInput): AlertType | null {
-  const ruminationDrop = drop > HEALTH_THRESHOLDS.ruminationDropPct;
+export function evaluateHealth(
+  { fever, ruminationDropPct: drop, immobile }: HealthInput,
+  ruminationDropThresholdPct: number = HEALTH_THRESHOLDS.ruminationDropPct,
+): AlertType | null {
+  const ruminationDrop = drop > ruminationDropThresholdPct;
   if (fever && immobile) return 'critical_health';
   if (fever && ruminationDrop) return 'vet_needed';
   if (fever) return 'fever';
@@ -74,6 +77,6 @@ export function evaluateHealth({
 }
 
 /** RG-11 */
-export function isLowBattery(batteryPct: number): boolean {
-  return batteryPct < HEALTH_THRESHOLDS.lowBatteryPct;
+export function isLowBattery(batteryPct: number, thresholdPct: number = HEALTH_THRESHOLDS.lowBatteryPct): boolean {
+  return batteryPct < thresholdPct;
 }

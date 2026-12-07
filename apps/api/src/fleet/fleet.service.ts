@@ -8,7 +8,6 @@ import {
   deviceIssues,
   type DeviceIssue,
   FLEET_RULES,
-  HEALTH_THRESHOLDS,
   HERD_RULES,
   isCollarOnline,
   type WebCommand,
@@ -17,6 +16,7 @@ import { Prisma } from '../generated/prisma/client.js';
 import type { CommandType, DeviceState } from '../generated/prisma/enums.js';
 import type { AuthUser } from '../auth/types.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { SettingsService } from '../settings/settings.service.js';
 
 export interface DeviceInput {
   serial: string;
@@ -46,7 +46,7 @@ const NOT_FOUND = () =>
 
 const MIN = 60_000;
 
-const LIST_SELECT = {
+export const LIST_SELECT = {
   id: true,
   serial: true,
   radioId: true,
@@ -79,12 +79,12 @@ const LIST_SELECT = {
 
 type DeviceRow = Prisma.DeviceGetPayload<{ select: typeof LIST_SELECT }>;
 
-function deviceOut({ assignments, ...d }: DeviceRow, now: Date) {
+export function deviceOut({ assignments, ...d }: DeviceRow, now: Date, lowBatteryPct: number) {
   const a = assignments[0];
   return {
     ...d,
     online: isCollarOnline(d.lastSeenAt, now),
-    issues: deviceIssues(d, now),
+    issues: deviceIssues(d, now, lowBatteryPct),
     animal: a
       ? {
           id: a.animal.id,
@@ -102,11 +102,15 @@ function deviceOut({ assignments, ...d }: DeviceRow, now: Date) {
 /** Flotte de colliers (M4, écran A5). */
 @Injectable()
 export class FleetService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly settings: SettingsService,
+  ) {}
 
   async list(query: DeviceListQuery) {
     const q = query.q?.trim();
     const now = new Date();
+    const { lowBatteryPct } = await this.settings.get();
     const where: Prisma.DeviceWhereInput = {
       ...(query.state ? { state: query.state } : {}),
       ...(q
@@ -123,7 +127,7 @@ export class FleetService {
             ],
           }
         : {}),
-      ...(query.issue ? this.issueWhere(query.issue, now) : {}),
+      ...(query.issue ? this.issueWhere(query.issue, now, lowBatteryPct) : {}),
     };
     const [rows, total, counts] = await Promise.all([
       this.prisma.device.findMany({
@@ -137,14 +141,14 @@ export class FleetService {
       this.prisma.device.groupBy({ by: ['state'], _count: { _all: true } }),
     ]);
     return {
-      items: rows.map((r) => deviceOut(r, now)),
+      items: rows.map((r) => deviceOut(r, now, lowBatteryPct)),
       total,
       byState: Object.fromEntries(counts.map((c) => [c.state, c._count._all])),
     };
   }
 
   /** Filtre « problème » traduit en requête (mêmes règles que deviceIssues). */
-  private issueWhere(issue: DeviceIssue, now: Date): Prisma.DeviceWhereInput {
+  private issueWhere(issue: DeviceIssue, now: Date, lowBatteryPct: number): Prisma.DeviceWhereInput {
     const active = { state: 'active' as const };
     const cutoff = new Date(now.getTime() - HERD_RULES.collarOfflineAfterMin * MIN);
     switch (issue) {
@@ -157,7 +161,7 @@ export class FleetService {
       case 'offline':
         return { ...active, lastSeenAt: { lt: cutoff } };
       case 'low_battery':
-        return { ...active, batteryPct: { lt: HEALTH_THRESHOLDS.lowBatteryPct } };
+        return { ...active, batteryPct: { lt: lowBatteryPct } };
       case 'sim_suspended':
         return { ...active, simActive: false };
       default:
@@ -198,7 +202,7 @@ export class FleetService {
       }),
     ]);
     return {
-      ...deviceOut(d, new Date()),
+      ...deviceOut(d, new Date(), (await this.settings.get()).lowBatteryPct),
       history: history.map((h) => ({
         id: h.id,
         startedAt: h.startedAt,

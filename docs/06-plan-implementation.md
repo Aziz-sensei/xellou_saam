@@ -78,7 +78,7 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 
 - Photos des bêtes stockées sur disque (`STORAGE_DIR`), servies uniquement aux comptes autorisés ; format vérifié par le contenu du fichier (JPEG, PNG, WebP, 5 Mo maximum). Un stockage objet pourra remplacer le disque au lot 10 sans changer l'API.
 - État d'une bête calculé par l'API à partir des alertes ouvertes et du collier : « urgent », « à surveiller », « va bien », « pas de signal », et « sans collier ».
-- **Valeur proposée, à valider** : un collier est « hors ligne » après **120 min** sans mesure (le CDC prévoit un délai paramétrable, sans le chiffrer ; réglable au lot 9).
+- **Valeur proposée, à valider** : un collier est « hors ligne » après **120 min** sans mesure (le CDC prévoit un délai paramétrable, sans le chiffrer ; resté fixe au lot 9, voir « Ajouts du lot 9 »).
 - Droits : le propriétaire et l'équipe (super admin, support) modifient ; un membre de la ferme consulte, complète le carnet sanitaire et peut déclarer un vol ; finance et technicien IoT consultent.
 - Déclaration de vol (RG-12) en 2 étapes, tracée dans le journal d'audit, visible par l'équipe dans le « registre des vols ». Le scan d'une bête volée par un tiers reste hors périmètre Web (application mobile / registre public).
 - Reporté, comme prévu au cahier des charges : transfert de propriété via Mobile Money (RG-13, P2, dépend du lot 8), export PDF du passeport (P2), position de la ferme sur la carte (lot 5), invitation de membres d'une ferme.
@@ -165,6 +165,34 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 - Espace Éleveur : écran **Payer** (B8, maquette retenue) — jours payés et barre des 30 jours, « Ajouter 1 mois » avec **Payer avec Wave / Orange Money**, attente « Validez le paiement sur votre téléphone » (mise à jour automatique ; en démonstration, boutons « Simuler la validation / un refus »), « Mes paiements », « Comment le prix est-il calculé ? ». **Bandeau sur l'accueil** à partir de J‑5 et en cas de retard (un seul bouton « Payer »), courbes de santé remplacées par « en pause » en mode réduit, messages de paiement dans « Mes messages ». Les SMS restent en français en attendant les textes des locuteurs natifs.
 - Espace Admin : écran **Abonnements** (A8, maquette retenue) — compteurs (payé, en retard, mode réduit, ligne suspendue), revenu mensuel et encaissé du mois, « Si l'éleveur ne paie pas », tarifs, liste par ferme (recherche, filtre par état, Relancer, Ajuster), derniers paiements (Rembourser).
 
+### Ajouts du lot 9
+
+- **Paramètres réglables (A10)** — seul le Super Admin les modifie, chaque changement est borné, appliqué aussitôt (API et écrans) et inscrit au journal d'audit (« avant → après »). Tant qu'un réglage n'a pas été changé, la valeur du cahier des charges (ou la valeur déjà documentée) s'applique ; revenir à cette valeur efface le réglage enregistré. Réglages et **limites de sécurité proposées, à valider** :
+
+  | Réglage | Valeur actuelle | Limites |
+  |---|---|---|
+  | Fièvre à partir de (RG‑01) | 39,5 °C | 38,5 à 41,5 °C |
+  | Durée de fièvre avant l'alerte (RG‑01) | 30 min | 10 à 240 min |
+  | Baisse de rumination (RG‑02) | 30 % | 10 à 80 % |
+  | Immobilité : activité sous (RG‑03) | 15 / 100 | 5 à 40 |
+  | Batterie faible sous (RG‑11) | 15 % | 5 à 50 % |
+  | Mode réduit après (RG‑17, R‑11) | J+5 | 1 à 30 jours |
+  | Ligne coupée après (RG‑17, R‑11) | J+10 | 2 à 60 jours, toujours après le mode réduit |
+  | Rappels de paiement (R‑12) | J‑5, J‑2, J0, J+3 | de J‑15 à J+10, 6 rappels au plus |
+
+  **Non fait, documenté** : le délai « collier hors ligne » (120 min, lot 3) reste fixe : il sert à de nombreux calculs et sera rendu réglable plus tard si vous le souhaitez.
+- **Rapports (A9)** sur 30 jours (par jour), 3 mois (par semaine) ou 12 mois (par mois) :
+  - **finance** (super admin, finance, support) : encaissé, remboursé, net, revenu mensuel, part des paiements réussis, encaissé par tranche, par moyen de paiement, abonnements par état, liste des paiements ;
+  - **santé du cheptel** (toute l'équipe) : alertes par tranche, par gravité et par type, délai médian de traitement, part de fausses alertes, vols déclarés, soins en retard ;
+  - **équipements** (toute l'équipe) : colliers par état, en ligne, batterie moyenne, problèmes en cours, commandes confirmées par type, liste des colliers (problèmes d'abord).
+  - **Exports CSV** lisibles par Excel en français (UTF‑8 avec BOM, séparateur « ; », virgule décimale ; cellules commençant par = + - @ neutralisées). **« Imprimer / PDF »** passe par l'impression du navigateur (mise en page dédiée, sans menus).
+  - **Non fait, [PROPOSÉ] dans docs/01** : les rapports **planifiés** (envoi automatique). À trancher : destinataires, fréquence, canal (e‑mail) — un service d'e‑mail sera nécessaire.
+- **Journal d'audit** (super admin, support) : filtres par objet, action, auteur et dates, pages de 25 lignes, export CSV (10 000 lignes au plus). Le journal ne peut pas être modifié depuis l'application.
+- **Équipe et rôles** : le Super Admin change le rôle d'un membre de l'équipe ou suspend / réactive un compte (pas le sien) ; la personne est **déconnectée aussitôt** et le changement est audité. Le rôle d'un éleveur ne se change pas ici. Matrice des permissions affichée en lecture seule (décrit les protections de l'API). **Reporté** : la création de comptes de l'équipe depuis l'écran (aujourd'hui créés par l'administrateur technique) et les rapports par coopérative.
+- **Langues** : état des traductions (français complet ; wolof, pulaar, seereer en attente de locuteurs natifs, jamais de traduction automatique). **Intégrations** : état des services (SMS simulé, paiement en bac à sable, cartes OpenStreetMap, réception des colliers), sans jamais afficher de clé.
+- Migration : table `settings` (clé, valeur, date et auteur du changement). Nouvelles routes : `GET/PATCH /settings`, `GET /settings/integrations`, `GET /reports/{finance|health|equipment}` (+ `.csv`), `GET /audit`, `/audit/facets`, `/audit/export.csv`, `PATCH /users/:id`.
+- L'écran provisoire « Bientôt disponible » est retiré : tous les écrans prévus jusqu'au lot 9 existent.
+
 ## 5. Suivi d'avancement
 
 | Lot | État | Date |
@@ -178,4 +206,5 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 | 6 · Alertes & temps réel | **Terminé** — temps réel Socket.IO + Redis, workflow des alertes (prise en charge, assignation, commentaires, escalade, clôture, historique), notifications dans l'application, SMS simulés regroupés avec lien de carte, rappels de soins J‑7 / J‑1 / J0 ; Espace Éleveur : écran rouge d'alerte en direct, « Mes messages » ; Espace Admin : tableau de bord et centre d'alertes ; 15 nouveaux tests de bout en bout, 11 nouveaux tests de règles | 07/12/2026 |
 | 7 · Vétérinaires | **Terminé** — choix du vétérinaire (RG‑19), fiche de la bête envoyée par SMS, journal des contacts, vétérinaire proposé dans les alertes santé (RG‑03) ; Espace Éleveur : écran Vétérinaire (appeler, WhatsApp, route) ; Espace Admin : annuaire, carte des zones couvertes, fiche avec horaires ; 8 nouveaux tests de bout en bout, 9 nouveaux tests de règles | 07/12/2026 |
 | 8 · Abonnements & paiements | **Terminé** — décisions R‑11, R‑12, R‑14, R‑24 appliquées ; crédit‑jours (grand livre), paiements Wave / Orange Money en bac à sable (signés, idempotents), rappels J‑5 / J‑2 / J0 / J+3, mode réduit J+5 (alertes critiques conservées), ligne suspendue J+10, réactivation immédiate ; Espace Éleveur : Payer, bandeau de l'accueil ; Espace Admin : Abonnements (relancer, ajuster, rembourser) ; 13 nouveaux tests de bout en bout, 6 nouveaux tests de règles | 07/12/2026 |
-| 9 · Rapports, paramètres, audit | En attente de votre accord | — |
+| 9 · Rapports, paramètres, audit | **Terminé** — paramètres réglables (seuils de santé, batterie, délais d'impayés, rappels) bornés et audités ; rapports finance, santé du cheptel et équipements (30 j / 3 mois / 12 mois) avec export CSV et impression PDF ; journal d'audit filtrable et exportable ; équipe et rôles (changer un rôle, suspendre), matrice des permissions, état des langues et des intégrations ; 13 nouveaux tests de bout en bout, 10 nouveaux tests de règles | 07/12/2026 |
+| 10 · Mise en production | En attente de votre accord | — |

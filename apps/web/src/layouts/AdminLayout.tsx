@@ -64,8 +64,8 @@ export function AdminLayout() {
     return () => clearTimeout(timer);
   }, [toast]);
   return (
-    <div className="min-h-dvh text-[15px] lg:grid lg:grid-cols-[248px_1fr]">
-      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-surface px-3.5 py-[22px] lg:flex">
+    <div className="min-h-dvh text-[15px] lg:grid lg:grid-cols-[248px_1fr] print:block">
+      <aside className="print:hidden sticky top-0 hidden h-dvh flex-col border-r border-line bg-surface px-3.5 py-[22px] lg:flex">
         <div className="flex items-center gap-3 px-1.5 pb-6">
           <Logo />
           <div>
@@ -117,7 +117,7 @@ export function AdminLayout() {
         </div>
       </aside>
       <div className="min-w-0">
-        <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-line bg-canvas/90 px-4 py-3 backdrop-blur lg:px-[30px]">
+        <header className="print:hidden sticky top-0 z-10 flex items-center gap-3 border-b border-line bg-canvas/90 px-4 py-3 backdrop-blur lg:px-[30px]">
           <span className="lg:hidden">
             <Logo size={38} />
           </span>
@@ -149,7 +149,7 @@ export function AdminLayout() {
             <LogOut className="size-5" aria-hidden />
           </button>
         </header>
-        <nav className="flex gap-1 overflow-x-auto border-b border-line bg-surface px-3 py-2 lg:hidden">
+        <nav className="flex gap-1 overflow-x-auto border-b border-line bg-surface px-3 py-2 lg:hidden print:hidden">
           {NAV.map(({ to, key }) => (
             <NavLink
               key={to}

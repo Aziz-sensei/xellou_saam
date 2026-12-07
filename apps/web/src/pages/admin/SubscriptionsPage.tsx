@@ -2,7 +2,7 @@ import { type FormEvent, useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { BellRing, CalendarPlus, CircleCheck, Gauge, PhoneOff, RotateCcw, Search, Wallet } from 'lucide-react';
-import { formatDate, formatFcfa, formatSenegalPhone, PRICING_TIERS, BILLING_RULES, type SubscriptionState } from '@xellou/shared';
+import { formatDate, formatFcfa, formatSenegalPhone, PRICING_TIERS, type SubscriptionState } from '@xellou/shared';
 import { AdminField, AdminHeader, adminInput, adminSelect, Modal, Pill } from '../../components/AdminUi';
 import { Button } from '../../components/Button';
 import { LoadError, Skeleton } from '../../components/LoadState';
@@ -12,6 +12,7 @@ import { api, ApiError } from '../../lib/api';
 import { useApi } from '../../lib/useApi';
 import { useDebounced } from '../../lib/admin';
 import { useLiveReload } from '../../lib/realtime';
+import { reminderLabel, useSettings } from '../../lib/settings';
 import { errorMessage } from '../../lib/herd';
 import {
   providerName,
@@ -31,6 +32,7 @@ export function SubscriptionsPage() {
   const { t } = useTranslation();
   const { user } = useAuth();
   const writer = canWrite(user?.role);
+  const settings = useSettings();
   const [state, setState] = useState<Filter>('');
   const [q, setQ] = useState('');
   const query = useDebounced(q.trim());
@@ -71,13 +73,13 @@ export function SubscriptionsPage() {
   const kpis = [
     { icon: CircleCheck, label: t('adm.subs.kpi.active'), value: counts.active, tone: 'bg-ok-soft text-ok' },
     { icon: BellRing, label: t('adm.subs.kpi.overdue'), value: counts.overdue, tone: 'bg-info-soft text-info' },
-    { icon: Gauge, label: t('adm.subs.kpi.degraded'), value: counts.degraded, tone: 'bg-watch-soft text-watch' },
-    { icon: PhoneOff, label: t('adm.subs.kpi.suspended'), value: counts.suspended, tone: 'bg-alert-soft text-alert' },
+    { icon: Gauge, label: t('adm.subs.kpi.degraded', { degraded: settings.degradedAfterDaysPastDue }), value: counts.degraded, tone: 'bg-watch-soft text-watch' },
+    { icon: PhoneOff, label: t('adm.subs.kpi.suspended', { suspended: settings.suspendedAfterDaysPastDue }), value: counts.suspended, tone: 'bg-alert-soft text-alert' },
   ];
   const steps = [
-    { color: 'var(--color-info)', title: t('adm.subs.step.before'), text: t('adm.subs.step.beforeText') },
-    { color: 'var(--color-gold)', title: `J+${BILLING_RULES.degradedAfterDaysPastDue}`, text: t('adm.subs.step.degradedText') },
-    { color: 'var(--color-alert)', title: `J+${BILLING_RULES.suspendedAfterDaysPastDue}`, text: t('adm.subs.step.suspendedText') },
+    { color: 'var(--color-info)', title: t('adm.subs.step.before', { days: settings.reminderDaysLeft.map(reminderLabel).join(', ') }), text: t('adm.subs.step.beforeText') },
+    { color: 'var(--color-gold)', title: `J+${settings.degradedAfterDaysPastDue}`, text: t('adm.subs.step.degradedText') },
+    { color: 'var(--color-alert)', title: `J+${settings.suspendedAfterDaysPastDue}`, text: t('adm.subs.step.suspendedText') },
     { color: 'var(--color-emerald)', title: t('adm.subs.step.paid'), text: t('adm.subs.step.paidText') },
   ];
 

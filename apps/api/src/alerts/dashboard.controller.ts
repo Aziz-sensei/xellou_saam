@@ -1,6 +1,7 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { HEALTH_THRESHOLDS, HERD_RULES } from '@xellou/shared';
+import { HERD_RULES } from '@xellou/shared';
+import { SettingsService } from '../settings/settings.service.js';
 import { CurrentUser, Roles } from '../auth/decorators.js';
 import type { AuthUser } from '../auth/types.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -16,6 +17,7 @@ export class DashboardController {
   constructor(
     private readonly prisma: PrismaService,
     private readonly alerts: AlertsService,
+    private readonly settings: SettingsService,
   ) {}
 
   @Get()
@@ -26,6 +28,7 @@ export class DashboardController {
     const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
     const prevMonthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
     const offlineCutoff = new Date(now.getTime() - HERD_RULES.collarOfflineAfterMin * 60_000);
+    const { lowBatteryPct } = await this.settings.get();
 
     const [
       urgent,
@@ -62,7 +65,7 @@ export class DashboardController {
         where: {
           state: 'active',
           assignments: { some: { endedAt: null } },
-          batteryPct: { lt: HEALTH_THRESHOLDS.lowBatteryPct },
+          batteryPct: { lt: lowBatteryPct },
         },
       }),
       this.prisma.alert.count({

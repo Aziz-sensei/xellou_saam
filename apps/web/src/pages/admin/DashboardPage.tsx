@@ -21,6 +21,7 @@ import { LineChart } from '../../components/Chart';
 import { LoadError, Skeleton } from '../../components/LoadState';
 import { useApi } from '../../lib/useApi';
 import { useLiveReload } from '../../lib/realtime';
+import { useSettings } from '../../lib/settings';
 import { timeAgo } from '../../lib/fleet';
 import type { AlertCounts, AlertItem } from '../../lib/alerts';
 import { AlertIcon, SeverityPill } from './AlertsPage';
@@ -77,6 +78,7 @@ function Bars({ rows, color = 'bg-emerald' }: { rows: { key: string; label: Reac
 /** Tableau de bord de l'équipe (A1, maquette retenue) : urgences d'abord, puis indicateurs et tendances. */
 export function DashboardPage() {
   const { t } = useTranslation();
+  const settings = useSettings();
   const { data: d, error, loading, reload } = useApi<Dashboard>('/admin/dashboard');
   useLiveReload(['alert', 'reconnect'], reload, 1500);
 
@@ -195,7 +197,7 @@ export function DashboardPage() {
               ] as const
             ).map(([k, tone]) => (
               <li key={k} className="flex items-center gap-3">
-                <Pill tone={tone}>{t(`adm.dash.sub.${k}`)}</Pill>
+                <Pill tone={tone}>{t(`adm.dash.sub.${k}`, { degraded: settings.degradedAfterDaysPastDue, suspended: settings.suspendedAfterDaysPastDue })}</Pill>
                 <b className="ml-auto tabular-nums">{nf.format(d.subscriptions[k])}</b>
               </li>
             ))}

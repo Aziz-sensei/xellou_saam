@@ -12,7 +12,8 @@ import {
   Wrench,
   type LucideIcon,
 } from 'lucide-react';
-import { HEALTH_THRESHOLDS, signalLevel, type DeviceIssue } from '@xellou/shared';
+import { signalLevel, type DeviceIssue } from '@xellou/shared';
+import { useSettings } from '../lib/settings';
 import { Pill } from './AdminUi';
 import type { Device } from '../lib/fleet';
 
@@ -51,8 +52,9 @@ export function IssuePills({ issues }: { issues: DeviceIssue[] }) {
 }
 
 export function BatteryText({ pct }: { pct: number | null }) {
+  const { lowBatteryPct } = useSettings();
   if (pct === null) return <span className="text-muted">—</span>;
-  const low = pct < HEALTH_THRESHOLDS.lowBatteryPct;
+  const low = pct < lowBatteryPct;
   const Icon = low ? BatteryLow : Battery;
   return (
     <span className={`inline-flex items-center gap-1.5 font-bold tabular-nums ${low ? 'text-alert' : ''}`}>
