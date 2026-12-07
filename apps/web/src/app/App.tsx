@@ -26,16 +26,13 @@ import { MessagesPage } from '../pages/farmer/MessagesPage';
 import { AlertPage } from '../pages/farmer/AlertPage';
 import { AlertsPage } from '../pages/admin/AlertsPage';
 import { DashboardPage } from '../pages/admin/DashboardPage';
+import { VetPage } from '../pages/farmer/VetPage';
+import { VetsPage } from '../pages/admin/VetsPage';
+import { VetFormPage } from '../pages/admin/VetFormPage';
 import { RedirectIfSignedIn, RequireBreeder, RequireStaff } from '../auth/guards';
 
 /** Chaque écran pas encore construit indique le lot qui le livrera (docs/06-plan-implementation.md). */
 const FARMER_SOON = [
-  {
-    path: 'veterinaire',
-    titleKey: 'nav.vet',
-    lot: 7,
-    what: 'vétérinaires disponibles près de chez vous',
-  },
   {
     path: 'payer',
     titleKey: 'nav.pay',
@@ -45,12 +42,6 @@ const FARMER_SOON = [
 ];
 
 const ADMIN_SOON = [
-  {
-    path: 'veterinaires',
-    titleKey: 'admin.vets',
-    lot: 7,
-    what: 'annuaire des vétérinaires partenaires',
-  },
   {
     path: 'abonnements',
     titleKey: 'admin.subscriptions',
@@ -109,6 +100,7 @@ export function App() {
             <Route path="betes/:id/modifier" element={<AnimalFormPage />} />
             <Route path="carte" element={<MapPage />} />
             <Route path="messages" element={<MessagesPage />} />
+            <Route path="veterinaire" element={<VetPage />} />
             <Route path="alertes/:id" element={<AlertPage />} />
             {FARMER_SOON.map((p) => (
               <Route key={p.path} path={p.path} element={<FarmerComingSoon {...p} />} />
@@ -133,6 +125,9 @@ export function App() {
             <Route path="fermes/:id/carte" element={<FarmMapPage />} />
             <Route index element={<DashboardPage />} />
             <Route path="alertes" element={<AlertsPage />} />
+            <Route path="veterinaires" element={<VetsPage />} />
+            <Route path="veterinaires/nouveau" element={<VetFormPage />} />
+            <Route path="veterinaires/:id" element={<VetFormPage />} />
             {ADMIN_SOON.map((p) => (
               <Route key={p.path} path={p.path} element={<AdminComingSoon {...p} />} />
             ))}

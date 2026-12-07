@@ -12,6 +12,8 @@ import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { SMS_PROVIDER, type SmsProvider } from '../auth/sms.provider.js';
 import { RealtimeService, rooms } from '../realtime/realtime.service.js';
+import { VetsService } from '../vets/vets.service.js';
+import { formatSenegalPhone } from '@xellou/shared';
 
 /** Ce que reçoit le navigateur pour une alerte (salons de la ferme et de l'équipe). */
 export interface AlertBriefOut {
@@ -43,6 +45,7 @@ export class NotificationsService {
     private readonly prisma: PrismaService,
     private readonly realtime: RealtimeService,
     @Inject(SMS_PROVIDER) private readonly sms: SmsProvider,
+    private readonly vets: VetsService,
   ) {}
 
   // ───────────── alertes ─────────────
@@ -95,13 +98,29 @@ export class NotificationsService {
     await this.publishAlert(a.id, 'raised');
     const channels = NOTIFICATION_RULES.channels[a.severity];
     const details = (a.details ?? {}) as Record<string, unknown>;
-    const text = alertSmsText({
+    let text = alertSmsText({
       type: a.type,
       animalName: a.animal?.name ?? null,
       details,
       lat: a.lat,
       lng: a.lng,
     });
+    // RG‑03 / B7 : maladie grave → le vétérinaire disponible le plus indiqué est proposé tout de suite.
+    let vet: { id: string; fullName: string; phone: string } | null = null;
+    if (a.type === 'critical_health' || a.type === 'vet_needed') {
+      const best = await this.vets.best(a.farmId).catch(() => null);
+      if (best) {
+        vet = { id: best.id, fullName: best.fullName, phone: best.phone };
+        text += ` Vétérinaire disponible : ${best.fullName}, ${formatSenegalPhone(best.phone)}.`;
+        await this.prisma.alertEvent.create({
+          data: {
+            alertId: a.id,
+            kind: 'vet_suggested',
+            note: `${best.fullName}${best.distanceKm !== null ? ` — ${String(best.distanceKm).replace('.', ',')} km` : ''}`,
+          },
+        });
+      }
+    }
     for (const u of await this.farmPeople(a.farmId)) {
       const payload = {
         kind: 'alert',
@@ -111,6 +130,7 @@ export class NotificationsService {
         animalId: a.animalId,
         animalName: a.animal?.name ?? null,
         details: details as Prisma.InputJsonValue,
+        ...(vet ? { vet } : {}),
       };
       if (channels.includes('in_app')) {
         await this.inApp(u.id, u.language, `alert.${a.type}`, payload, a.id);

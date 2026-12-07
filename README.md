@@ -35,6 +35,8 @@ npm run build
 
 **Alertes en direct** : laissez l'espace éleveur (Moussa) ouvert dans un onglet et le centre d'alertes de l'équipe dans un autre, puis lancez `npm run sim -- --once --event XS-0137=strap_cut`. L'écran rouge « La sangle de Sokhna a été coupée » s'ouvre chez l'éleveur et un bandeau apparaît chez l'équipe, sans recharger la page. Les SMS sont simulés : ils s'affichent dans le journal de l'API (`SMS (simulation)`), regroupés toutes les 10 s, et envoyés tout de suite pour une alerte critique.
 
+**Vétérinaire** : dans l'espace éleveur (Moussa), menu « Vétérinaire » : Coumba (fièvre) est en tête, les vétérinaires disponibles et couvrant la ferme d'abord. « Appeler » note le contact et envoie la fiche de Coumba au vétérinaire par SMS simulé (visible dans le journal de l'API). L'annuaire et les horaires se gèrent dans l'espace équipe, menu « Vétérinaires ».
+
 **Carte** : fond OpenStreetMap (connexion Internet nécessaire pour les tuiles en développement). Les pâturages se dessinent dans l'administration : Éleveurs → fiche → « Pâturages et carte ».
 
 Les photos des bêtes déposées en développement sont rangées dans `apps/api/storage/` (jamais versionné).

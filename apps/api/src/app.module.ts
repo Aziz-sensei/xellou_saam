@@ -32,6 +32,8 @@ import { NotificationsService } from './notifications/notifications.service.js';
 import { NotificationsWatcher } from './notifications/notifications.watcher.js';
 import { RealtimeService } from './realtime/realtime.service.js';
 import { RealtimeGateway } from './realtime/realtime.gateway.js';
+import { VetsController } from './vets/vets.controller.js';
+import { VetsService } from './vets/vets.service.js';
 
 @Module({
   imports: [
@@ -55,6 +57,7 @@ import { RealtimeGateway } from './realtime/realtime.gateway.js';
     AlertsController,
     NotificationsController,
     DashboardController,
+    VetsController,
   ],
   providers: [
     AnimalsService,
@@ -71,6 +74,7 @@ import { RealtimeGateway } from './realtime/realtime.gateway.js';
     NotificationsWatcher,
     RealtimeService,
     RealtimeGateway,
+    VetsService,
   ],
 })
 export class AppModule {}

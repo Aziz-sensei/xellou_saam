@@ -64,6 +64,7 @@ model User {
   transfersFrom  OwnershipTransfer[] @relation("TransferFrom")
   transfersTo    OwnershipTransfer[] @relation("TransferTo")
   sessions       Session[]
+  vetContacts    VetContact[]
 
   @@map("users")
 }
@@ -214,6 +215,7 @@ model Animal {
   healthRecords HealthRecord[]
   assignments   DeviceAssignment[]
   alerts        Alert[]
+  vetContacts   VetContact[]
   transfers     OwnershipTransfer[]
 
   @@index([farmId])
@@ -457,16 +459,46 @@ model Vet {
   responseMin Int?                                  @map("response_min")
   nightDuty   Boolean                               @default(false) @map("night_duty")
   isPartner   Boolean                               @default(true) @map("is_partner")
+  /// Tarif indicatif d'une visite (FCFA)
+  feeFcfa     Int?                                  @map("fee_fcfa")
   createdAt   DateTime                              @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime                              @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   schedules     VetSchedule[]
   healthRecords HealthRecord[]
+  contacts      VetContact[]
 
   @@index([location], type: Gist)
   @@map("vets")
 }
 
 /// Horaires d'ouverture (weekday : 0 = dimanche … 6 = samedi), heures locales de Dakar
+enum VetContactChannel {
+  call
+  whatsapp
+  directions
+}
+
+/// Un éleveur a contacté un vétérinaire (appel, WhatsApp, itinéraire), avec ou sans envoi de la fiche.
+model VetContact {
+  id       String            @id @default(uuid()) @db.Uuid
+  vetId    String            @map("vet_id") @db.Uuid
+  vet      Vet               @relation(fields: [vetId], references: [id], onDelete: Cascade)
+  userId   String            @map("user_id") @db.Uuid
+  user     User              @relation(fields: [userId], references: [id])
+  farmId   String?           @map("farm_id") @db.Uuid
+  animalId String?           @map("animal_id") @db.Uuid
+  animal   Animal?           @relation(fields: [animalId], references: [id], onDelete: SetNull)
+  alertId  String?           @map("alert_id") @db.Uuid
+  channel  VetContactChannel
+  shared   Boolean           @default(false)
+  at       DateTime          @default(now()) @db.Timestamptz(3)
+
+  @@index([vetId, at])
+  @@index([animalId])
+  @@map("vet_contacts")
+}
+
 model VetSchedule {
   id      String @id @default(uuid()) @db.Uuid
   vetId   String @map("vet_id") @db.Uuid

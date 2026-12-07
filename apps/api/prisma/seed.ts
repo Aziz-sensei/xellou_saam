@@ -181,6 +181,7 @@ const TABLES = [
   'device_assignments',
   'devices',
   'health_records',
+  'vet_contacts',
   'vet_schedules',
   'vets',
   'animals',
@@ -503,13 +504,26 @@ async function main() {
       resp: 15,
       langs: '{wo,fr}',
     },
+    {
+      // Hors de la zone couverte depuis la ferme (35 km pour 30 km couverts).
+      name: 'Dr Ousmane Sarr',
+      clinic: 'Poste vétérinaire de Tivaouane',
+      dx: 12000,
+      dy: 33000,
+      night: false,
+      rating: 4.4,
+      resp: 41,
+      langs: '{wo,fr}',
+    },
   ];
+  const FEES = [10000, 15000, 7500, 12000, 8000];
+  const COVERAGE = [40, 40, 40, 40, 30];
   for (const [k, v] of vets.entries()) {
     const p = offset(v.dx, v.dy);
     const rows = await prisma.$queryRaw<{ id: string }[]>`
-      INSERT INTO vets (id, full_name, clinic, specialty, phone, whatsapp, location, coverage_km, languages, rating, response_min, night_duty)
+      INSERT INTO vets (id, full_name, clinic, specialty, phone, whatsapp, location, coverage_km, languages, rating, response_min, night_duty, fee_fcfa)
       VALUES (gen_random_uuid(), ${v.name}, ${v.clinic}, 'Ruminants', ${`+22177000010${k}`}, ${`+22177000010${k}`},
-              ST_SetSRID(ST_MakePoint(${p.lng}, ${p.lat}), 4326)::geography, 40, ${v.langs}::"Language"[], ${v.rating}, ${v.resp}, ${v.night})
+              ST_SetSRID(ST_MakePoint(${p.lng}, ${p.lat}), 4326)::geography, ${COVERAGE[k]!}, ${v.langs}::"Language"[], ${v.rating}, ${v.resp}, ${v.night}, ${FEES[k]!})
       RETURNING id`;
     const vetId = rows[0]!.id;
     await prisma.vetSchedule.createMany({

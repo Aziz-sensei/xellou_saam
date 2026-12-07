@@ -201,7 +201,7 @@ export function AnimalPage() {
                     <p className="mt-0.5 text-ink-2">{detail}</p>
                   </div>
                   {action === 'callVet' && (
-                    <ButtonLink to="/eleveur/veterinaire" variant="ok" size="xl">
+                    <ButtonLink to={`/eleveur/veterinaire?bete=${a.id}`} variant="ok" size="xl">
                       <Phone aria-hidden />
                       {t('actions.callVet')}
                     </ButtonLink>

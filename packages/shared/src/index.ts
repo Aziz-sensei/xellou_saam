@@ -9,3 +9,4 @@ export * from './rules/auth.js';
 export * from './rules/herd.js';
 export * from './rules/fleet.js';
 export * from './rules/alerts.js';
+export * from './rules/vets.js';

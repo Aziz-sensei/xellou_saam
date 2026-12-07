@@ -172,7 +172,7 @@ export function HomePage() {
                 </div>
                 <div className="col-span-2 flex md:col-span-1">
                   {action === 'callVet' ? (
-                    <ButtonLink to="/eleveur/veterinaire" variant="ok" size="xl" className="flex-1">
+                    <ButtonLink to={`/eleveur/veterinaire?bete=${a.id}`} variant="ok" size="xl" className="flex-1">
                       <Phone aria-hidden />
                       {t('actions.callVet')}
                     </ButtonLink>

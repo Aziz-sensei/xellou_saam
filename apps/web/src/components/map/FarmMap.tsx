@@ -23,7 +23,7 @@ const STATUS_COLOR: Record<string, string> = {
   off: '#8C948F',
 };
 
-const OSM_STYLE: maplibregl.StyleSpecification = {
+export const OSM_STYLE: maplibregl.StyleSpecification = {
   version: 8,
   sources: {
     osm: {
