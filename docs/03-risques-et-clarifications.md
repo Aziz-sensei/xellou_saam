@@ -106,11 +106,11 @@ Hypothèses à compléter : la « marge » est une **marge sur coût composants*
 ### R‑11 🟠 ④ Prépaiement vs impayés
 - §8.2 : « Aucun crédit n'est accordé : aucun risque d'impayé » (prépaiement crédit‑jours).
 - §8.3 / §9D : rappels et sanctions à J+5, J+10 « impayé ».
-- Ces deux modèles sont **exclusifs** : en prépaiement, il n'y a pas d'impayé mais un **solde épuisé**. Interprétation possible : J0 = fin du crédit, J+5/J+10 = délais de grâce. **À confirmer.**
+- **Tranché le 07/12/2026** : crédit‑jours prépayé + délais de grâce (J0 = crédit épuisé, J+5 mode réduit, J+10 ligne suspendue).
 
 ### R‑12 🟡 ④ Calendriers de relance
 - §8 : J‑3 à J+3 (SMS + vocal, Wolof/Pulaar/Français) · §9D : J‑3 à J (SMS + push + lien de paiement) · §9B : J‑5, J‑2, J (+ vocal Wolof/Pulaar/Sérère).
-- **À unifier** ; la plateforme rendra ces délais paramétrables.
+- **Tranché le 07/12/2026** : J‑5, J‑2, J0, J+3 (SMS avec lien de paiement) ; paramétrable au lot 9.
 
 ### R‑13 🟠 ② Alertes hors couverture
 - Sabotage et vol surviennent souvent loin des zones couvertes. Une alerte non transmise n'existe pas pour l'éleveur.
@@ -119,6 +119,7 @@ Hypothèses à compléter : la « marge » est une **marge sur coût composants*
 ### R‑14 🟠 ③ Kill switch et santé animale
 - Désactiver les alertes sanitaires à J+5 peut conduire à la **mort évitable d'animaux** (et à un risque réputationnel, voire juridique, en cas d'épizootie non signalée).
 - Piste à arbitrer : conserver en mode dégradé les alertes **critiques** (fièvre + immobilité, sabotage) et retirer le confort (historiques, graphiques, rapports), comme le suggère d'ailleurs §9D (« seul le suivi GPS de base reste actif » ≠ §8 « désactivation des alertes de santé »).
+- **Tranché le 07/12/2026** : les alertes critiques (sabotage, vol, santé grave) et la position restent actives en mode réduit ; courbes, rumination, fièvre seule et rappels de soins sont en pause.
 
 ### R‑15 🟡 ② Réactivation < 30 s
 Réalisable pour la plateforme ; la réactivation SIM dépend de l'API de l'opérateur, et le collier ne reçoit l'ordre qu'au prochain contact réseau (LoRa classe A). À formuler : « services plateforme < 30 s ; collier au prochain contact ».
@@ -151,6 +152,7 @@ Le Sénégal est généralement rattaché au plan **EU863‑870** dans les param
 
 ### R‑24 🟡 ③ Paliers tarifaires
 Un éleveur avec 12 animaux paie‑t‑il 1 800 FCFA pour les 12, ou par tranches (3 × 3 500 + 7 × 2 500 + 2 × 1 800) ? Le « −28 % » calculé correspond au palier appliqué à tous ; à confirmer. Les maquettes affichent la lecture « palier unique ».
+**Tranché le 07/12/2026** : palier unique appliqué à toutes les bêtes.
 
 ---
 

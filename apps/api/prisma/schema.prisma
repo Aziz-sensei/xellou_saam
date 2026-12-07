@@ -65,6 +65,7 @@ model User {
   transfersTo    OwnershipTransfer[] @relation("TransferTo")
   sessions       Session[]
   vetContacts    VetContact[]
+  payments       Payment[]
 
   @@map("users")
 }
@@ -121,6 +122,7 @@ model Farm {
   zones        Zone[]
   alerts       Alert[]
   subscription Subscription?
+  payments     Payment[]
 
   @@index([ownerId])
   @@index([location], type: Gist)
@@ -289,6 +291,8 @@ model Device {
   firmware   String
   simIccid   String?     @unique @map("sim_iccid")
   simActive  Boolean     @default(true) @map("sim_active")
+  /// SIM coupée par l'abonnement (J+10) : rétablie au paiement ; une coupure manuelle ne l'est jamais
+  simBillingSuspended Boolean @default(false) @map("sim_billing_suspended")
   state      DeviceState @default(stock)
   batteryPct Int?        @map("battery_pct")
   /// Dernier niveau de signal radio reçu (dBm)
@@ -583,13 +587,23 @@ model Payment {
   externalRef    String?         @unique @map("external_ref")
   idempotencyKey String?         @unique @map("idempotency_key")
   payerPhone     String?         @map("payer_phone")
+  farmId         String?         @map("farm_id") @db.Uuid
+  farm           Farm?           @relation(fields: [farmId], references: [id], onDelete: SetNull)
+  /// Personne qui a lancé le paiement
+  userId         String?         @map("user_id") @db.Uuid
+  user           User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
+  /// Jours achetés, figés au lancement du paiement (le cheptel peut changer avant la confirmation)
+  days           Int?
+  failureReason  String?         @map("failure_reason")
   createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
   confirmedAt    DateTime?       @map("confirmed_at") @db.Timestamptz(3)
+  refundedAt     DateTime?       @map("refunded_at") @db.Timestamptz(3)
 
   ledgerEntry CreditLedgerEntry?
   transfers   OwnershipTransfer[]
 
   @@index([status, createdAt])
+  @@index([farmId, createdAt])
   @@map("payments")
 }
 

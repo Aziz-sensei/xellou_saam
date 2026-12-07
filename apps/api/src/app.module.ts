@@ -34,6 +34,12 @@ import { RealtimeService } from './realtime/realtime.service.js';
 import { RealtimeGateway } from './realtime/realtime.gateway.js';
 import { VetsController } from './vets/vets.controller.js';
 import { VetsService } from './vets/vets.service.js';
+import { ConfigService } from '@nestjs/config';
+import type { Env } from './config/env.js';
+import { BillingController } from './billing/billing.controller.js';
+import { BillingService } from './billing/billing.service.js';
+import { BillingWatcher } from './billing/billing.watcher.js';
+import { PAYMENT_GATEWAY, SandboxGateway } from './billing/payment-gateway.js';
 
 @Module({
   imports: [
@@ -58,6 +64,7 @@ import { VetsService } from './vets/vets.service.js';
     NotificationsController,
     DashboardController,
     VetsController,
+    BillingController,
   ],
   providers: [
     AnimalsService,
@@ -75,6 +82,14 @@ import { VetsService } from './vets/vets.service.js';
     RealtimeService,
     RealtimeGateway,
     VetsService,
+    BillingService,
+    BillingWatcher,
+    {
+      provide: PAYMENT_GATEWAY,
+      inject: [ConfigService],
+      useFactory: (config: ConfigService<Env, true>) =>
+        new SandboxGateway(config.get('PAYMENT_WEBHOOK_SECRET', { infer: true })),
+    },
   ],
 })
 export class AppModule {}

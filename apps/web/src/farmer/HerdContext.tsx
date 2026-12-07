@@ -29,6 +29,8 @@ export function HerdProvider({ children }: { children: ReactNode }) {
   // Temps réel : une alerte ou un mouvement du troupeau rafraîchit l'état des bêtes.
   useLiveReload(['alert', 'herd', 'reconnect'], reloadAnimals);
   useLiveReload(['notification', 'reconnect'], reloadUnread, 300);
+  // Paiement reçu, mode réduit… : l'état de l'abonnement des fermes se met à jour seul.
+  useLiveReload(['billing', 'reconnect'], reloadFarms, 300);
   const value = useMemo<HerdValue>(() => {
     const list = animals.data?.items ?? [];
     return {

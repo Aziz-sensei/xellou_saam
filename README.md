@@ -37,6 +37,8 @@ npm run build
 
 **Vétérinaire** : dans l'espace éleveur (Moussa), menu « Vétérinaire » : Coumba (fièvre) est en tête, les vétérinaires disponibles et couvrant la ferme d'abord. « Appeler » note le contact et envoie la fiche de Coumba au vétérinaire par SMS simulé (visible dans le journal de l'API). L'annuaire et les horaires se gèrent dans l'espace équipe, menu « Vétérinaires ».
 
+**Payer (bac à sable)** : dans l'espace éleveur, menu « Payer », « Payer avec Wave » puis « Simuler la validation » : +30 jours, message et SMS simulé « paiement reçu ». Aucun argent ne circule. Pour voir le **mode réduit**, dans l'espace équipe, menu « Abonnements », « Ajuster » avec un nombre de jours négatif (par exemple −52) : l'accueil de l'éleveur affiche « Suivi santé en pause », les courbes sont en pause, les alertes graves continuent. Un nouveau paiement relance tout aussitôt. `npm run db:seed` remet les données de démonstration.
+
 **Carte** : fond OpenStreetMap (connexion Internet nécessaire pour les tuiles en développement). Les pâturages se dessinent dans l'administration : Éleveurs → fiche → « Pâturages et carte ».
 
 Les photos des bêtes déposées en développement sont rangées dans `apps/api/storage/` (jamais versionné).

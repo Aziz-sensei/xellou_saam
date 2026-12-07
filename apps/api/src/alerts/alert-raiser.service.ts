@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import {
+  alertAllowed,
   ALERT_SEVERITY_BY_TYPE,
   type AlertType,
   compareSeverity,
@@ -42,6 +43,12 @@ export class AlertRaiser {
    * Retourne l'identifiant créé, ou null si rien n'a été levé.
    */
   async raise(input: RaiseInput): Promise<string | null> {
+    // Mode réduit (R‑14) : seules les alertes critiques, de position et de collier restent actives.
+    const sub = await this.prisma.subscription.findUnique({ where: { farmId: input.farmId }, select: { state: true } });
+    if (!alertAllowed(input.type, sub?.state ?? null)) {
+      this.log.log(`${input.type} non levée : abonnement en ${sub?.state}`);
+      return null;
+    }
     const health = HEALTH_ALERTS.includes(input.type);
     const open = await this.prisma.alert.findMany({
       where: {

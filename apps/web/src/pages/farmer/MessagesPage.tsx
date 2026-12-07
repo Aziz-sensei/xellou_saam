@@ -11,6 +11,8 @@ import { useLiveReload } from '../../lib/realtime';
 import { timeAgo } from '../../lib/fleet';
 import { isOpen, liveAlertText, reminderText, type NotificationItem } from '../../lib/alerts';
 import { useHerd } from '../../farmer/HerdContext';
+import { formatFcfa } from '@xellou/shared';
+import { longDate, planHeadline } from '../../lib/billing';
 
 interface Inbox {
   unread: number;
@@ -56,6 +58,24 @@ export function MessagesPage() {
       const r = reminderText(t, n.payload);
       return { n, ...r, tone: 'info' as const, to: n.payload.animals[0] ? `/eleveur/betes/${n.payload.animals[0].id}` : null, done: false };
     }
+    if (n.payload.kind === 'billing') {
+      const b = n.payload;
+      const amount = b.amountFcfa ? formatFcfa(b.amountFcfa) : '';
+      const title =
+        b.event === 'received'
+          ? t('messages.billing.received', { amount })
+          : b.event === 'reminder'
+            ? planHeadline(t, { state: (b.daysLeft ?? 0) < 0 ? 'overdue' : 'active', daysLeft: b.daysLeft ?? 0 })
+            : t(`messages.billing.${b.event}`);
+      const detail =
+        b.event === 'received'
+          ? t('messages.billing.receivedDetail', { count: b.days ?? 30, date: b.paidUntil ? longDate(b.paidUntil) : '' })
+          : b.event === 'reminder'
+            ? t('messages.billing.reminderDetail', { amount })
+            : t(`messages.billing.${b.event}Detail`);
+      const tone = b.event === 'received' ? 'done' : b.event === 'suspended' ? 'alert' : b.event === 'degraded' ? 'watch' : 'info';
+      return { n, title, detail, tone: tone as 'done' | 'alert' | 'watch' | 'info', to: '/eleveur/payer', done: false };
+    }
     const p = n.payload;
     const text = liveAlertText(t, { id: p.alertId, type: p.type, severity: p.severity, details: p.details, animalName: p.animalName });
     const done = !!n.alertStatus && !isOpen(n.alertStatus);
@@ -79,7 +99,7 @@ export function MessagesPage() {
       )}
       <ul className="grid gap-3">
         {rows.map(({ n, title, detail, tone, to, done }) => {
-          const Icon = tone === 'info' ? CalendarClock : done ? CircleCheck : tone === 'alert' ? Siren : TriangleAlert;
+          const Icon = tone === 'info' ? CalendarClock : done || tone === 'done' ? CircleCheck : tone === 'alert' ? Siren : TriangleAlert;
           const iconCls = {
             info: 'bg-info-soft text-info',
             alert: 'bg-alert-soft text-alert',

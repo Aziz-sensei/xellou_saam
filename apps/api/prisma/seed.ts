@@ -545,6 +545,9 @@ async function main() {
     const pay = await prisma.payment.create({
       data: {
         subscriptionId: sub.id,
+        farmId: farm.id,
+        userId: moussa.id,
+        days: 30,
         provider: k === 0 ? 'orange_money' : 'wave',
         amountFcfa: monthly,
         status: 'confirmed',

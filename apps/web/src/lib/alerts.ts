@@ -90,6 +90,14 @@ export type NotificationPayload =
       stage: 0 | 1 | 7;
       dueAt: string;
       animals: { id: string; name: string }[];
+    }
+  | {
+      kind: 'billing';
+      event: 'reminder' | 'received' | 'degraded' | 'suspended';
+      daysLeft?: number;
+      amountFcfa?: number;
+      days?: number;
+      paidUntil?: string;
     };
 
 export interface NotificationItem {

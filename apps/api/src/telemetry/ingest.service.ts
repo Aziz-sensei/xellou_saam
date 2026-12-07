@@ -55,6 +55,7 @@ export class IngestService {
         state: true,
         lastSeenAt: true,
         firmware: true,
+        simActive: true,
         assignments: {
           where: { endedAt: null },
           take: 1,
@@ -70,6 +71,8 @@ export class IngestService {
     if (device.state === 'retired') {
       throw new ConflictException({ message: 'Collier retiré du service.', code: 'device_retired' });
     }
+    // Ligne coupée (abonnement J+10 ou coupure manuelle) : en réel rien n'arrive ; le simulateur est ignoré.
+    if (!device.simActive) return { accepted: 0, rejected: [], raised: [], commands: [], simSuspended: true };
     const animal = device.assignments[0]?.animal ?? null;
 
     // 1. Validation : les mesures impossibles sont rejetées et journalisées, les autres gardées.

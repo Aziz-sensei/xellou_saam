@@ -48,7 +48,7 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 |---|---|---|
 | 5 | ~~Fond de carte~~ → **MapLibre + OpenStreetMap retenu** (fournisseur de tuiles à choisir avant le lot 10) | D‑06 |
 | 6 → 10 | Fournisseur SMS (simulé en attendant ; à choisir avant la mise en ligne) | D‑07 |
-| 8 | Comptes marchands Wave / Orange Money ; calendrier unique des relances ; alertes conservées en mode réduit | R‑12, R‑13, R‑14 |
+| 8 | ~~Calendrier unique des relances ; alertes conservées en mode réduit~~ → **tranchés le 07/12/2026** (voir « Ajouts du lot 8 ») · comptes marchands Wave / Orange Money : avant la mise en ligne | R‑10, R‑11, R‑12, R‑14, R‑24 |
 | Raccordement des vrais colliers | Réseau LoRaWAN ou cellulaire | D‑05, R‑01 |
 
 ## 4. Choix techniques confirmés pour le lot 0
@@ -144,6 +144,27 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 - Espace Admin : **annuaire** (A7) — partenaires et gardes de nuit, état du moment, recherche, filtre partenaires / inactifs, carte des zones couvertes ; **fiche** de création / modification : coordonnées, langues, garde de nuit, partenaire actif, prix, note, délai, horaires de la semaine (plusieurs créneaux par jour), emplacement à cliquer sur la carte avec le cercle couvert. Super admin et support modifient ; finance et technicien consultent. Chaque création / modification / activation / désactivation est inscrite au journal d'audit.
 - Données de démonstration : un 5ᵉ vétérinaire (Dr Ousmane Sarr, Tivaouane, à 35 km, hors de la zone de la ferme) et un prix de visite pour chacun.
 
+### Ajouts du lot 8
+
+- **Décisions prises le 07/12/2026** sur les contradictions du cahier des charges (docs/03) :
+  - **R‑11 — crédit‑jours prépayé avec délais de grâce** : J0 = crédit épuisé, **J+5 mode réduit**, **J+10 ligne des colliers suspendue** ;
+  - **R‑12 — rappels de paiement J‑5, J‑2, J0 et J+3** (SMS avec lien de paiement + message dans l'application), jamais envoyés deux fois ; réglables au lot 9 ;
+  - **R‑14 — en mode réduit, les alertes critiques restent actives** : sabotage (sangle, fermoir), vol (sortie de zone), santé grave (fièvre + immobilité), position, et l'état du collier (muet, batterie). Sont mis en pause : courbes, rumination, fièvre seule, « vétérinaire nécessaire », rappels de soins ;
+  - **R‑24 — palier unique** : le prix du palier s'applique à toutes les bêtes équipées (12 bêtes × 1 800 FCFA = 21 600 FCFA/mois).
+- **Valeurs proposées, à valider** :
+  - une recharge = **1 mois (30 jours)**, comme la maquette « Ajouter 1 mois » ;
+  - **bêtes facturées = bêtes actives qui portent un collier** ; le montant et les jours sont figés au lancement du paiement ;
+  - **jours de grâce** : un paiement fait pendant le retard (avant J+10) repart de l'ancienne échéance (les jours de grâce ont été servis) ; après la coupure de ligne, il repart d'aujourd'hui ;
+  - une demande de paiement non validée est réutilisée pendant **15 min** (pas de double débit au double clic) ;
+  - droits : consulter les abonnements = super admin, finance, support ; **relancer** = les mêmes ; **ajuster des jours et rembourser** = super admin et finance, avec une raison obligatoire. Le technicien IoT n'a pas accès aux montants ;
+  - revenu mensuel affiché = fermes à jour ou en simple retard (le mode réduit n'est plus compté).
+- **Paiements Mobile Money en bac à sable** (comme prévu, aucun argent ne circule) derrière l'interface `PaymentGateway` (docs/02 §8) : demande de paiement, **notification signée HMAC‑SHA256 du corps brut** sur `/payments/webhooks/{wave|orange_money}`, **idempotence** (en‑tête `Idempotency-Key`, référence fournisseur unique, notification renvoyée sans effet), montant différent de la demande → refusé. Les adaptateurs Wave Business et Orange Money se brancheront ici après les contrats marchands (R‑10). Le bac à sable est interdit en production (vérifié au démarrage).
+- **Grand livre des crédit‑jours** (append‑only) : paiement, ajustement, remboursement ; l'échéance est recalculée, chaque changement d'état est inscrit au journal d'audit.
+- **Tâche planifiée** (toutes les heures et au démarrage) : états (en retard → mode réduit → ligne suspendue) et rappels. **Réactivation immédiate au paiement** (RG‑18) : état, lignes des colliers rétablies, écrans ouverts mis à jour en temps réel. Seules les lignes coupées par l'abonnement sont rallumées, jamais une coupure manuelle (collier volé). Ligne coupée : les messages du collier sont ignorés (en réel, rien n'arrive).
+- Migration : `payments` reçoit la ferme, le payeur, les jours achetés, la raison d'un refus et la date de remboursement ; `devices.sim_billing_suspended`. Nouvelles variables : `PAYMENT_PROVIDER`, `PAYMENT_WEBHOOK_SECRET`, `PUBLIC_WEB_URL` (lien des SMS).
+- Espace Éleveur : écran **Payer** (B8, maquette retenue) — jours payés et barre des 30 jours, « Ajouter 1 mois » avec **Payer avec Wave / Orange Money**, attente « Validez le paiement sur votre téléphone » (mise à jour automatique ; en démonstration, boutons « Simuler la validation / un refus »), « Mes paiements », « Comment le prix est-il calculé ? ». **Bandeau sur l'accueil** à partir de J‑5 et en cas de retard (un seul bouton « Payer »), courbes de santé remplacées par « en pause » en mode réduit, messages de paiement dans « Mes messages ». Les SMS restent en français en attendant les textes des locuteurs natifs.
+- Espace Admin : écran **Abonnements** (A8, maquette retenue) — compteurs (payé, en retard, mode réduit, ligne suspendue), revenu mensuel et encaissé du mois, « Si l'éleveur ne paie pas », tarifs, liste par ferme (recherche, filtre par état, Relancer, Ajuster), derniers paiements (Rembourser).
+
 ## 5. Suivi d'avancement
 
 | Lot | État | Date |
@@ -156,4 +177,5 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 | 5 · Carte & pâturages | **Terminé** — carte MapLibre + OpenStreetMap, zones cercle / polygone autorisées / interdites (PostGIS), lieu en mots, trajet 24 h, alertes de sortie de zone avec anti‑oscillation, envoi des zones aux colliers ; Espace Éleveur : Carte (bandeau, retrouver une bête, toutes les lumières, agrandir / déplacer le pâturage) ; Espace Admin : dessin des zones par exploitation ; 11 nouveaux tests de bout en bout, 11 nouveaux tests de règles | 07/12/2026 |
 | 6 · Alertes & temps réel | **Terminé** — temps réel Socket.IO + Redis, workflow des alertes (prise en charge, assignation, commentaires, escalade, clôture, historique), notifications dans l'application, SMS simulés regroupés avec lien de carte, rappels de soins J‑7 / J‑1 / J0 ; Espace Éleveur : écran rouge d'alerte en direct, « Mes messages » ; Espace Admin : tableau de bord et centre d'alertes ; 15 nouveaux tests de bout en bout, 11 nouveaux tests de règles | 07/12/2026 |
 | 7 · Vétérinaires | **Terminé** — choix du vétérinaire (RG‑19), fiche de la bête envoyée par SMS, journal des contacts, vétérinaire proposé dans les alertes santé (RG‑03) ; Espace Éleveur : écran Vétérinaire (appeler, WhatsApp, route) ; Espace Admin : annuaire, carte des zones couvertes, fiche avec horaires ; 8 nouveaux tests de bout en bout, 9 nouveaux tests de règles | 07/12/2026 |
-| 8 · Abonnements & paiements | En attente de votre accord | — |
+| 8 · Abonnements & paiements | **Terminé** — décisions R‑11, R‑12, R‑14, R‑24 appliquées ; crédit‑jours (grand livre), paiements Wave / Orange Money en bac à sable (signés, idempotents), rappels J‑5 / J‑2 / J0 / J+3, mode réduit J+5 (alertes critiques conservées), ligne suspendue J+10, réactivation immédiate ; Espace Éleveur : Payer, bandeau de l'accueil ; Espace Admin : Abonnements (relancer, ajuster, rembourser) ; 13 nouveaux tests de bout en bout, 6 nouveaux tests de règles | 07/12/2026 |
+| 9 · Rapports, paramètres, audit | En attente de votre accord | — |

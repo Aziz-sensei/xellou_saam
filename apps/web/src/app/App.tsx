@@ -3,7 +3,7 @@ import { FarmerLayout } from '../layouts/FarmerLayout';
 import { AdminLayout } from '../layouts/AdminLayout';
 import { HomePage } from '../pages/farmer/HomePage';
 import { LanguagePage } from '../pages/LanguagePage';
-import { AdminComingSoon, FarmerComingSoon } from '../pages/ComingSoon';
+import { AdminComingSoon } from '../pages/ComingSoon';
 import { hasChosenLanguage } from '../i18n';
 import { LoginPage } from '../pages/LoginPage';
 import { AdminLoginPage } from '../pages/admin/AdminLoginPage';
@@ -29,25 +29,12 @@ import { DashboardPage } from '../pages/admin/DashboardPage';
 import { VetPage } from '../pages/farmer/VetPage';
 import { VetsPage } from '../pages/admin/VetsPage';
 import { VetFormPage } from '../pages/admin/VetFormPage';
+import { PayPage } from '../pages/farmer/PayPage';
+import { SubscriptionsPage } from '../pages/admin/SubscriptionsPage';
 import { RedirectIfSignedIn, RequireBreeder, RequireStaff } from '../auth/guards';
 
 /** Chaque écran pas encore construit indique le lot qui le livrera (docs/06-plan-implementation.md). */
-const FARMER_SOON = [
-  {
-    path: 'payer',
-    titleKey: 'nav.pay',
-    lot: 8,
-    what: 'crédit-jours et paiement Wave / Orange Money',
-  },
-];
-
 const ADMIN_SOON = [
-  {
-    path: 'abonnements',
-    titleKey: 'admin.subscriptions',
-    lot: 8,
-    what: 'abonnements, paiements et impayés',
-  },
   { path: 'rapports', titleKey: 'admin.reports', lot: 9, what: 'statistiques et exports' },
   {
     path: 'parametres',
@@ -102,9 +89,7 @@ export function App() {
             <Route path="messages" element={<MessagesPage />} />
             <Route path="veterinaire" element={<VetPage />} />
             <Route path="alertes/:id" element={<AlertPage />} />
-            {FARMER_SOON.map((p) => (
-              <Route key={p.path} path={p.path} element={<FarmerComingSoon {...p} />} />
-            ))}
+            <Route path="payer" element={<PayPage />} />
           </Route>
           <Route
             path="admin"
@@ -128,6 +113,7 @@ export function App() {
             <Route path="veterinaires" element={<VetsPage />} />
             <Route path="veterinaires/nouveau" element={<VetFormPage />} />
             <Route path="veterinaires/:id" element={<VetFormPage />} />
+            <Route path="abonnements" element={<SubscriptionsPage />} />
             {ADMIN_SOON.map((p) => (
               <Route key={p.path} path={p.path} element={<AdminComingSoon {...p} />} />
             ))}

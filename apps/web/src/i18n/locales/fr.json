@@ -362,7 +362,13 @@
     "zone_invalid": "Le contour se croise ou est trop petit. Redessinez-le.",
     "zone_not_found": "Zone introuvable.",
     "vet_not_found": "Vétérinaire introuvable.",
-    "share_failed": "La fiche n’a pas pu être envoyée. Appelez quand même le vétérinaire."
+    "share_failed": "La fiche n’a pas pu être envoyée. Appelez quand même le vétérinaire.",
+    "payment_not_found": "Paiement introuvable.",
+    "no_equipped_animals": "Aucune bête ne porte de collier : rien à payer.",
+    "payment_not_refundable": "Seul un paiement confirmé peut être remboursé.",
+    "no_subscription": "Aucun abonnement : impossible de retirer des jours.",
+    "owner_inactive": "L’éleveur n’a pas de compte actif.",
+    "plan_reduced": "En pause tant que l’abonnement n’est pas payé."
   },
   "common": {
     "retry": "Réessayer",
@@ -729,6 +735,85 @@
       "create": "Ajouter le vétérinaire",
       "cancel": "Annuler",
       "saved": "Modifications enregistrées."
+    },
+    "subs": {
+      "money": "Revenu mensuel {{mrr}} · encaissé ce mois {{month}}",
+      "kpi": {
+        "active": "Payé",
+        "overdue": "En retard (rappels)",
+        "degraded": "Mode réduit (J+5)",
+        "suspended": "Ligne suspendue (J+10)"
+      },
+      "ifUnpaid": "Si l’éleveur ne paie pas",
+      "step": {
+        "before": "J‑5, J‑2, J0, J+3",
+        "beforeText": "Rappels par SMS et message, avec le lien de paiement.",
+        "degradedText": "Courbes, rumination, fièvre et rappels de soins en pause. Alertes graves et position conservées.",
+        "suspendedText": "Ligne des colliers suspendue.",
+        "paid": "Paiement reçu",
+        "paidText": "Tout redémarre aussitôt (ligne rétablie, alertes, courbes)."
+      },
+      "decisions": "Choix validés le 07/12/2026 (docs/03 R‑11, R‑12, R‑14, R‑24). Délais réglables au lot 9.",
+      "prices": "Tarifs",
+      "tier": {
+        "particulier": "Particulier",
+        "ferme_moyenne": "Ferme moyenne",
+        "grande_ferme": "Grande ferme",
+        "cooperative": "Coopérative"
+      },
+      "range": "{{min}} à {{max}} bêtes",
+      "rangeMore": "Plus de {{min}} bêtes",
+      "perAnimal": "par bête et par mois",
+      "singleTier": "Palier unique : le prix du palier s’applique à toutes les bêtes équipées (ex. 12 bêtes × 1 800 FCFA).",
+      "list": "Par ferme",
+      "search": "Ferme, éleveur, téléphone…",
+      "stateFilter": "État",
+      "allStates": "Tous les états",
+      "state": {
+        "active": "Payé",
+        "overdue": "En retard",
+        "degraded": "Mode réduit",
+        "suspended": "Ligne suspendue",
+        "none": "Jamais payé"
+      },
+      "empty": "Aucun abonnement ne correspond.",
+      "col": {
+        "farm": "Ferme",
+        "animals": "Bêtes équipées",
+        "monthly": "Par mois",
+        "paidUntil": "Payé jusqu’au",
+        "state": "État",
+        "actions": "Actions",
+        "client": "Client",
+        "amount": "Montant",
+        "method": "Moyen",
+        "status": "Statut",
+        "date": "Date"
+      },
+      "late_one": "{{count}} jour de retard",
+      "late_other": "{{count}} jours de retard",
+      "left_one": "encore {{count}} jour",
+      "left_other": "encore {{count}} jours",
+      "remind": "Relancer",
+      "reminded": "Rappel envoyé à {{name}} (SMS et message).",
+      "adjust": "Ajuster les jours",
+      "adjustTitle": "Ajuster les jours · {{farm}}",
+      "adjusted": "Jours ajustés pour {{farm}}.",
+      "days": "Jours à ajouter (négatif pour retirer)",
+      "note": "Raison (inscrite au journal d’audit)",
+      "payments": "Derniers paiements",
+      "noPayments": "Aucun paiement pour le moment.",
+      "payStatus": {
+        "pending": "En attente",
+        "confirmed": "Confirmé",
+        "failed": "Échoué",
+        "refunded": "Remboursé"
+      },
+      "refund": "Rembourser",
+      "refundTitle": "Rembourser {{amount}} à {{name}}",
+      "refundExplain": "Les {{days}} jours achetés seront retirés de l’abonnement. Bac à sable : aucun argent ne circule.",
+      "refunded": "Paiement remboursé, jours retirés.",
+      "adjustShort": "Ajuster"
     }
   },
   "severity": {
@@ -848,6 +933,16 @@
       "tomorrow": "{{label}} demain",
       "today": "{{label}} aujourd'hui",
       "many": "{{names}} et {{count}} autres"
+    },
+    "billing": {
+      "received": "Paiement reçu : {{amount}}",
+      "receivedDetail_one": "+{{count}} jour · payé jusqu’au {{date}}",
+      "receivedDetail_other": "+{{count}} jours · payé jusqu’au {{date}}",
+      "reminderDetail": "Payez {{amount}} avec Wave ou Orange Money",
+      "degraded": "Suivi santé en pause",
+      "degradedDetail": "Abonnement non payé. Les alertes graves et la position continuent.",
+      "suspended": "Colliers coupés",
+      "suspendedDetail": "Abonnement non payé. Payez pour tout relancer."
     }
   },
   "urgent": {
@@ -900,5 +995,61 @@
     "say_one": "{{count}} vétérinaire disponible maintenant. Le plus indiqué : {{name}}{{where}}.",
     "say_other": "{{count}} vétérinaires disponibles maintenant. Le plus indiqué : {{name}}{{where}}.",
     "waGreeting": "Bonjour {{vet}}, je suis {{me}} ({{farm}}). {{about}}"
+  },
+  "pay": {
+    "none": "Pas encore d’abonnement",
+    "paidFor_one": "Payé pour {{count}} jour",
+    "paidFor_other": "Payé pour {{count}} jours",
+    "endsToday": "Votre abonnement se termine aujourd’hui",
+    "late_one": "Paiement en retard de {{count}} jour",
+    "late_other": "Paiement en retard de {{count}} jours",
+    "degraded": "Suivi santé en pause",
+    "suspended": "Colliers coupés",
+    "until": "Jusqu’au {{date}}",
+    "endedOn": "Terminé le {{date}}",
+    "status": {
+      "active": "Tout fonctionne",
+      "overdue": "À payer",
+      "degraded": "Mode réduit",
+      "suspended": "Ligne coupée",
+      "none": "À payer"
+    },
+    "barLabel_one": "{{count}} jour payé sur 30",
+    "barLabel_other": "{{count}} jours payés sur 30",
+    "today": "Aujourd’hui",
+    "degradedExplain": "Les courbes, la rumination, la fièvre et les rappels de soins sont en pause. Les alertes graves (vol, sangle coupée, bête très malade) et la position continuent. Payez pour tout relancer.",
+    "suspendedExplain": "La ligne des colliers est coupée : plus aucune alerte n’arrive. Payez : tout redémarre tout de suite.",
+    "addMonth": "Ajouter 1 mois",
+    "forAnimals_one": "pour votre bête · {{days}} jours",
+    "forAnimals_other": "pour vos {{count}} bêtes · {{days}} jours",
+    "sayRecharge": "Pour ajouter un mois, payez {{amount}} avec Wave ou Orange Money.",
+    "withWave": "Payer avec Wave",
+    "withOm": "Payer avec Orange Money",
+    "hint": "Vous validez le paiement sur votre téléphone. Les jours sont ajoutés tout de suite.",
+    "noAnimals": "Aucune bête ne porte de collier : il n’y a rien à payer pour le moment.",
+    "validate": "Validez le paiement sur votre téléphone ({{provider}})",
+    "validateHint": "{{amount}} · l’écran se met à jour tout seul.",
+    "sandbox": "Démonstration (bac à sable) : aucun argent ne circule.",
+    "simulateOk": "Simuler la validation",
+    "simulateNo": "Simuler un refus",
+    "changeMethod": "Changer de moyen de paiement",
+    "received": "Paiement reçu : +{{days}} jours. Tout fonctionne.",
+    "failed": "Le paiement n’a pas abouti. Aucun argent n’a été pris. Vous pouvez réessayer.",
+    "history": "Mes paiements",
+    "plusDays_one": "+{{count}} jour",
+    "plusDays_other": "+{{count}} jours",
+    "payStatus": {
+      "pending": "En attente",
+      "failed": "Non abouti",
+      "refunded": "Remboursé",
+      "confirmed": "Payé"
+    },
+    "howPrice": "Comment le prix est-il calculé ?",
+    "priceExplain_one": "Plus vous avez de bêtes, moins chaque bête coûte. Avec {{count}} bête, vous payez {{price}} par bête et par mois.",
+    "priceExplain_other": "Plus vous avez de bêtes, moins chaque bête coûte. Avec {{count}} bêtes, vous payez {{price}} par bête et par mois.",
+    "bannerSoon": "Payez pour que tout continue.",
+    "bannerDegraded": "Les alertes graves et la position continuent. Payez pour tout relancer.",
+    "bannerSuspended": "Plus aucune alerte n’arrive. Payez : tout redémarre tout de suite.",
+    "chartsPaused": "Les courbes sont en pause tant que l’abonnement n’est pas payé."
   }
 }

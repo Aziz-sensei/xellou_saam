@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { Activity, Thermometer, Utensils, type LucideIcon } from 'lucide-react';
+import { Activity, Gauge, Thermometer, Utensils, Wallet, type LucideIcon } from 'lucide-react';
 import { formatDate, formatTime, FLEET_RULES, TELEMETRY_RANGES, type TelemetryRange } from '@xellou/shared';
 import { BarChart, LineChart } from './Chart';
 import { Skeleton } from './LoadState';
 import { useApi } from '../lib/useApi';
+import { ApiError } from '../lib/api';
+import { ButtonLink } from './Button';
 import type { TelemetrySeries } from '../lib/fleet';
 
 const comma = (v: number, d = 1) => v.toFixed(d).replace('.', ',');
@@ -64,8 +66,21 @@ function Card({
 export function HealthCharts({ animalId, admin = false }: { animalId: string; admin?: boolean }) {
   const { t } = useTranslation();
   const [range, setRange] = useState<TelemetryRange>('24h');
-  const { data, loading } = useApi<TelemetrySeries>(`/animals/${animalId}/telemetry?range=${range}`);
+  const { data, loading, error } = useApi<TelemetrySeries>(`/animals/${animalId}/telemetry?range=${range}`);
 
+  // Mode réduit (abonnement non payé) : courbes en pause, une phrase et un bouton pour payer.
+  if (error instanceof ApiError && error.code === 'plan_reduced') {
+    return (
+      <div className="card flex flex-wrap items-center gap-4 p-5">
+        <Gauge className="size-10 flex-none text-watch" aria-hidden />
+        <p className="m-0 min-w-[12rem] flex-1 text-lg text-ink-2">{t('pay.chartsPaused')}</p>
+        <ButtonLink to="/eleveur/payer" variant="primary">
+          <Wallet aria-hidden />
+          {t('nav.pay')}
+        </ButtonLink>
+      </div>
+    );
+  }
   if (!data) return loading ? <Skeleton rows={2} /> : null;
   if (!data.points.length && range === '24h') {
     return <p className="card m-0 p-5 text-lg text-ink-2">{t('vitals.noData')}</p>;

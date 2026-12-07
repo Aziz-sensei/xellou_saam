@@ -19,6 +19,7 @@ import { ButtonLink, buttonClass } from '../../components/Button';
 import { ListenButton } from '../../components/ListenButton';
 import { LoadError, Skeleton } from '../../components/LoadState';
 import { useHerd } from '../../farmer/HerdContext';
+import { PlanBanner } from '../../components/PlanBanner';
 import { alertText, type AnimalSummary } from '../../lib/herd';
 
 const ORDER: Record<AnimalStatus, number> = { alert: 0, watch: 1, off: 2, ok: 3 };
@@ -109,6 +110,7 @@ export function HomePage() {
 
   return (
     <FarmerPage title={t('nav.home')}>
+      <PlanBanner state={farms[0]?.subscriptionState ?? null} paidUntil={farms[0]?.paidUntil ?? null} />
       {animals.length > 0 && (
         <section
           className={`flex flex-wrap items-center gap-5 rounded-3xl p-5 text-white md:p-[26px] ${

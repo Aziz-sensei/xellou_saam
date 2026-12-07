@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import {
   alertSmsText,
+  isReduced,
   type AlertSeverity,
   type AlertType,
   groupedSmsText,
@@ -232,8 +233,19 @@ export class NotificationsService {
       g.animals.push({ id: r.animal.id, name: r.animal.name });
       groups.set(key, g);
     }
+    // Mode réduit (R‑14) : les rappels de soins sont en pause.
+    const farmIds = [...new Set([...groups.values()].map((g) => g.farmId))];
+    const reduced = new Set(
+      (
+        await this.prisma.subscription.findMany({
+          where: { farmId: { in: farmIds }, state: { in: ['degraded', 'suspended'] } },
+          select: { farmId: true },
+        })
+      ).map((s) => s.farmId),
+    );
     let created = 0;
     for (const [key, g] of groups) {
+      if (reduced.has(g.farmId)) continue;
       for (const u of await this.farmPeople(g.farmId)) {
         const done = await this.prisma.notification.findFirst({
           where: { userId: u.id, channel: 'in_app', templateKey: 'reminder', payload: { path: ['key'], equals: key } },
@@ -266,6 +278,48 @@ export class NotificationsService {
       }
     }
     return created;
+  }
+
+  // ───────────── abonnement (M9) ─────────────
+
+  /**
+   * Message dans l'application et SMS au propriétaire d'une ferme (abonnement, paiements).
+   * Avec `key`, jamais envoyé deux fois. Retourne true si un message a été créé.
+   */
+  async toFarmOwner(
+    farmId: string,
+    templateKey: string,
+    payload: Record<string, Prisma.InputJsonValue | null>,
+    smsText: string | null,
+    key?: string,
+  ): Promise<boolean> {
+    const farm = await this.prisma.farm.findUnique({
+      where: { id: farmId },
+      select: { owner: { select: { id: true, language: true, status: true } } },
+    });
+    const u = farm?.owner;
+    if (!u || u.status !== 'active') return false;
+    if (key) {
+      const done = await this.prisma.notification.findFirst({
+        where: { userId: u.id, channel: 'in_app', templateKey, payload: { path: ['key'], equals: key } },
+        select: { id: true },
+      });
+      if (done) return false;
+    }
+    const full = { ...payload, farmId, ...(key ? { key } : {}) } as Prisma.InputJsonValue;
+    await this.inApp(u.id, u.language, templateKey, full);
+    if (smsText) {
+      await this.prisma.notification.create({
+        data: {
+          userId: u.id,
+          channel: 'sms',
+          templateKey,
+          language: u.language,
+          payload: { ...(key ? { key } : {}), text: smsText, smsLanguage: 'fr' },
+        },
+      });
+    }
+    return true;
   }
 
   // ───────────── centre de notifications (B9) ─────────────

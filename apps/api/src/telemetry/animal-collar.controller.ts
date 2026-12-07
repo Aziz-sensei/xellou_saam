@@ -10,7 +10,7 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { isStaffRole, TELEMETRY_RANGES, type TelemetryRange } from '@xellou/shared';
+import { isReduced, isStaffRole, TELEMETRY_RANGES, type TelemetryRange } from '@xellou/shared';
 import { z } from 'zod';
 import { ZodPipe } from '../common/zod.pipe.js';
 import { CurrentUser } from '../auth/decorators.js';
@@ -50,6 +50,15 @@ export class AnimalCollarController {
     @Query(new ZodPipe(Range)) q: z.infer<typeof Range>,
   ) {
     const a = await this.readable(user, id);
+    if (!isStaffRole(user.role)) {
+      const sub = await this.prisma.subscription.findUnique({ where: { farmId: a.farmId }, select: { state: true } });
+      if (isReduced(sub?.state ?? null)) {
+        throw new ForbiddenException({
+          message: 'Courbes en pause : rechargez l’abonnement pour les revoir.',
+          code: 'plan_reduced',
+        });
+      }
+    }
     return this.telemetry.series(a, q.range);
   }
 
@@ -91,6 +100,7 @@ export class AnimalCollarController {
     if (!a || !(await this.access.canAccessFarm(user, a.farmId))) throw NOT_FOUND();
     return {
       id: a.id,
+      farmId: a.farmId,
       ruminationBaselineMin: a.ruminationBaselineMin,
       deviceId: a.assignments[0]?.deviceId ?? null,
     };

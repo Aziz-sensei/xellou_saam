@@ -9,6 +9,7 @@ export const DEV_SECRETS = {
   OTP_PEPPER: 'dev-only-otp-pepper-change-me',
   TOTP_ENC_KEY: '0'.repeat(64),
   INGEST_KEY: 'dev-only-ingest-key-change-me',
+  PAYMENT_WEBHOOK_SECRET: 'dev-only-payment-webhook-secret-change-me',
 } as const;
 
 const bool = z
@@ -46,6 +47,15 @@ const EnvSchema = z
     STORAGE_DIR: z.string().min(1).default('storage'),
     /** Clé partagée exigée des messages de colliers (en-tête X-Ingest-Key) — 24 caractères minimum. */
     INGEST_KEY: z.string().min(24).default(DEV_SECRETS.INGEST_KEY),
+    /**
+     * Paiements Mobile Money : « sandbox » = bac à sable (aucun argent ne circule ; l'écran propose
+     * « Simuler la validation »). Les adaptateurs Wave / Orange Money se brancheront ici (R‑10).
+     */
+    PAYMENT_PROVIDER: z.enum(['sandbox']).default('sandbox'),
+    /** Secret de signature des notifications de paiement (HMAC-SHA256 du corps brut). */
+    PAYMENT_WEBHOOK_SECRET: z.string().min(24).default(DEV_SECRETS.PAYMENT_WEBHOOK_SECRET),
+    /** Adresse publique de l'application Web (lien de paiement dans les SMS). */
+    PUBLIC_WEB_URL: z.url().default('http://127.0.0.1:5173'),
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV !== 'production') return;
@@ -63,6 +73,13 @@ const EnvSchema = z
         code: 'custom',
         path: ['SMS_PROVIDER'],
         message: 'la simulation SMS est interdite en production',
+      });
+    }
+    if (env.PAYMENT_PROVIDER === 'sandbox') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['PAYMENT_PROVIDER'],
+        message: 'le bac à sable des paiements est interdit en production',
       });
     }
     if (env.DEV_LOGIN_ANY) {
