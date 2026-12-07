@@ -45,6 +45,17 @@ npm run build
 
 Les photos des bêtes déposées en développement sont rangées dans `apps/api/storage/` (jamais versionné).
 
+## Mise en ligne
+
+Préproduction ou production sur un serveur, avec Docker Compose et Caddy (HTTPS automatique), et sauvegardes chaque nuit :
+
+```
+cp deploy/.env.example deploy/.env   # puis remplir (jamais commité)
+docker compose -f deploy/compose.yml --env-file deploy/.env up -d --build
+```
+
+Tout est détaillé dans `docs/07-exploitation.md` : installation, premier administrateur, mises à jour, sauvegardes et restauration, surveillance, et ce qu'il reste à décider avant la production.
+
 ## Organisation
 
 | Dossier | Rôle |
@@ -52,7 +63,8 @@ Les photos des bêtes déposées en développement sont rangées dans `apps/api/
 | `apps/web` | Application Web React (Vite, Tailwind, React Router, i18next) |
 | `packages/shared` | Types du domaine et règles du cahier des charges (fièvre, paliers, impayés…), testés |
 | `apps/api` | API NestJS + Prisma (PostgreSQL / PostGIS / TimescaleDB), documentation OpenAPI |
-| `docs/` | Analyse, architecture, risques, principes KISS, plan d'implémentation |
+| `docs/` | Analyse, architecture, risques, principes KISS, plan d'implémentation, guide d'exploitation |
+| `deploy/` | Mise en ligne : images Docker, Caddy, Compose, sauvegardes |
 | `design/` | Maquettes HTML de référence |
 
 Avancement : voir `docs/06-plan-implementation.md`.

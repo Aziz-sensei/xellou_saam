@@ -1,0 +1,16 @@
+# Contexte des images Docker (lot 10) : uniquement le code, jamais de secrets ni de données locales.
+**/node_modules
+**/dist
+**/.vite
+**/coverage
+.git
+.env
+**/.env
+**/.env.*
+!**/.env.example
+apps/api/storage
+apps/api/src/generated
+design
+docs
+deploy/backups
+*.log

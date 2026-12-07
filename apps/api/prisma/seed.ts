@@ -12,8 +12,14 @@ import { hashPassword } from '../src/auth/crypto.js';
 /** Mot de passe du compte admin de démonstration (développement uniquement). */
 const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD ?? 'XellouSam-dev-2026!';
 
-if (process.env.NODE_ENV === 'production') {
-  console.error('Seed refusé en production.');
+// Données de démonstration : en local et en préproduction seulement (le seed efface tout).
+const online = process.env.NODE_ENV === 'production';
+if (online && process.env.APP_ENV !== 'staging') {
+  console.error('Seed refusé : il efface toutes les données. Autorisé en local et en préproduction (APP_ENV=staging) seulement.');
+  process.exit(1);
+}
+if (online && !process.env.SEED_ADMIN_PASSWORD) {
+  console.error('Préproduction : indiquez SEED_ADMIN_PASSWORD (le mot de passe de développement est interdit en ligne).');
   process.exit(1);
 }
 
@@ -588,7 +594,7 @@ async function main() {
 
   console.log(
     `Seed terminé : 2 fermes (Keur Moussa : ${HERD.length} bêtes, ${telemetry.length} mesures ; Awa Sow : 2 bêtes), ${alertDefs.length} alertes, ${vets.length} vétérinaires.\n` +
-      `Connexion éleveur : 77 000 00 01 (Moussa) ou 78 000 00 02 (Awa) — admin : admin@xellou.test / ${ADMIN_PASSWORD}`,
+      `Connexion éleveur : 77 000 00 01 (Moussa) ou 78 000 00 02 (Awa) — admin : admin@xellou.test / ${online ? '(SEED_ADMIN_PASSWORD)' : ADMIN_PASSWORD}`,
   );
 }
 

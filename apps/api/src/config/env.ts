@@ -21,7 +21,21 @@ const bool = z
 const EnvSchema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+    /**
+     * Où tourne l'API (lot 10) : « local » (poste de développement), « staging » (préproduction en
+     * ligne : vraies sécurités, mais SMS et paiement simulés, bandeau « Démonstration » visible) ou
+     * « production » (fournisseurs réels obligatoires).
+     */
+    APP_ENV: z.enum(['local', 'staging', 'production']).default('local'),
     PORT: z.coerce.number().int().positive().default(3000),
+    /** Adresse d'écoute : 127.0.0.1 en local, 0.0.0.0 dans un conteneur (derrière Caddy). */
+    HOST: z.string().min(1).default('127.0.0.1'),
+    /** Derrière un proxy (Caddy) : lire l'adresse du visiteur dans X-Forwarded-For (1 proxy de confiance). */
+    TRUST_PROXY: bool,
+    /** Documentation OpenAPI (/api/docs) : active par défaut, sauf en production. */
+    API_DOCS: z.enum(['true', 'false']).optional(),
+    /** Limite globale de requêtes par adresse IP et par minute (hors réception des colliers). */
+    RATE_LIMIT_PER_MIN: z.coerce.number().int().min(10).max(100_000).default(600),
     DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
     REDIS_URL: z.url({ protocol: /^rediss?$/ }),
     CORS_ORIGINS: z.string().default(''),
@@ -58,45 +72,31 @@ const EnvSchema = z
     PUBLIC_WEB_URL: z.url().default('http://127.0.0.1:5173'),
   })
   .superRefine((env, ctx) => {
-    if (env.NODE_ENV !== 'production') return;
+    const issue = (key: string, message: string) => ctx.addIssue({ code: 'custom', path: [key], message });
+    if (env.NODE_ENV !== 'production') {
+      if (env.APP_ENV !== 'local') issue('NODE_ENV', 'doit valoir production en préproduction et en production');
+      return;
+    }
+    // ── En ligne (préproduction comme production) : vraies sécurités ──
+    if (env.APP_ENV === 'local') issue('APP_ENV', 'indiquez staging (préproduction) ou production');
     for (const key of Object.keys(DEV_SECRETS) as (keyof typeof DEV_SECRETS)[]) {
-      if (env[key] === DEV_SECRETS[key]) {
-        ctx.addIssue({
-          code: 'custom',
-          path: [key],
-          message: 'secret de développement interdit en production',
-        });
+      if (env[key] === DEV_SECRETS[key]) issue(key, 'secret de développement interdit en ligne');
+    }
+    if (env.DEV_LOGIN_ANY) issue('DEV_LOGIN_ANY', 'le mode test de connexion est interdit en ligne');
+    if (!env.COOKIE_SECURE) issue('COOKIE_SECURE', 'doit valoir true en ligne (HTTPS)');
+    if (!env.PUBLIC_WEB_URL.startsWith('https://')) issue('PUBLIC_WEB_URL', 'adresse https:// attendue en ligne');
+    // ── Production : aucun service simulé ──
+    if (env.APP_ENV === 'production') {
+      if (env.SMS_PROVIDER === 'dev') issue('SMS_PROVIDER', 'la simulation SMS est interdite en production');
+      if (env.PAYMENT_PROVIDER === 'sandbox') {
+        issue('PAYMENT_PROVIDER', 'le bac à sable des paiements est interdit en production');
       }
     }
-    if (env.SMS_PROVIDER === 'dev') {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['SMS_PROVIDER'],
-        message: 'la simulation SMS est interdite en production',
-      });
-    }
-    if (env.PAYMENT_PROVIDER === 'sandbox') {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['PAYMENT_PROVIDER'],
-        message: 'le bac à sable des paiements est interdit en production',
-      });
-    }
-    if (env.DEV_LOGIN_ANY) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['DEV_LOGIN_ANY'],
-        message: 'le mode test de connexion est interdit en production',
-      });
-    }
-    if (!env.COOKIE_SECURE) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['COOKIE_SECURE'],
-        message: 'doit valoir true en production',
-      });
-    }
-  });
+  })
+  .transform((env) => ({
+    ...env,
+    API_DOCS: env.API_DOCS ? env.API_DOCS === 'true' : env.APP_ENV !== 'production',
+  }));
 
 export type Env = z.infer<typeof EnvSchema>;
 

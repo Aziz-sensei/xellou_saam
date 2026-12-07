@@ -6,6 +6,19 @@ const ok = {
   REDIS_URL: 'redis://localhost:6379',
 };
 
+/** Configuration en ligne complète (secrets générés pour le test). */
+const online = {
+  ...ok,
+  NODE_ENV: 'production',
+  JWT_ACCESS_SECRET: 'x'.repeat(48),
+  OTP_PEPPER: 'y'.repeat(24),
+  TOTP_ENC_KEY: 'a'.repeat(64),
+  INGEST_KEY: 'z'.repeat(32),
+  PAYMENT_WEBHOOK_SECRET: 'w'.repeat(32),
+  COOKIE_SECURE: 'true',
+  PUBLIC_WEB_URL: 'https://demo.xellou.test',
+};
+
 describe('configuration', () => {
   it('applique les valeurs par défaut', () => {
     expect(validateEnv(ok)).toMatchObject({ NODE_ENV: 'development', PORT: 3000 });
@@ -18,13 +31,23 @@ describe('configuration', () => {
       /DATABASE_URL/,
     );
   });
-  it('refuse les secrets de développement et la simulation SMS en production', () => {
+  it('en ligne : refuse un mode non déclaré, les secrets de développement et le cookie non sécurisé', () => {
     expect(() => validateEnv({ ...ok, NODE_ENV: 'production' })).toThrow(
-      /JWT_ACCESS_SECRET[\s\S]*SMS_PROVIDER[\s\S]*COOKIE_SECURE/,
+      /APP_ENV[\s\S]*JWT_ACCESS_SECRET[\s\S]*COOKIE_SECURE[\s\S]*PUBLIC_WEB_URL/,
     );
+    expect(() => validateEnv({ ...ok, APP_ENV: 'staging' })).toThrow(/NODE_ENV/);
   });
-  it('refuse le mode test de connexion en production', () => {
-    expect(() => validateEnv({ ...ok, NODE_ENV: 'production', DEV_LOGIN_ANY: 'true' })).toThrow(
+  it('production : SMS et paiement simulés interdits ; préproduction : autorisés', () => {
+    expect(() => validateEnv({ ...online, APP_ENV: 'production' })).toThrow(/SMS_PROVIDER[\s\S]*PAYMENT_PROVIDER/);
+    const staging = validateEnv({ ...online, APP_ENV: 'staging' });
+    expect(staging).toMatchObject({ SMS_PROVIDER: 'dev', PAYMENT_PROVIDER: 'sandbox', API_DOCS: true });
+  });
+  it('documentation OpenAPI coupée par défaut en production', () => {
+    expect(validateEnv(ok).API_DOCS).toBe(true);
+    expect(validateEnv({ ...ok, API_DOCS: 'false' }).API_DOCS).toBe(false);
+  });
+  it('refuse le mode test de connexion en ligne', () => {
+    expect(() => validateEnv({ ...online, APP_ENV: 'staging', DEV_LOGIN_ANY: 'true' })).toThrow(
       /DEV_LOGIN_ANY/,
     );
     expect(validateEnv(ok).DEV_LOGIN_ANY).toBe(false);

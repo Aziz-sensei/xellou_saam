@@ -201,11 +201,12 @@ export class AuthController {
     return { messages: await this.devSms.outbox(p) };
   }
 
+  /**
+   * SMS simulés : en local et en préproduction (codes visibles à l'écran pour la démonstration).
+   * La production refuse de démarrer avec la simulation (config/env.ts).
+   */
   private isDevSms() {
-    return (
-      this.config.get('NODE_ENV', { infer: true }) !== 'production' &&
-      this.config.get('SMS_PROVIDER', { infer: true }) === 'dev'
-    );
+    return this.config.get('SMS_PROVIDER', { infer: true }) === 'dev';
   }
 
   private respond(res: Response, r: LoginResult) {

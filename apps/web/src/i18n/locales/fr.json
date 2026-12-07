@@ -1102,7 +1102,9 @@
         "subscription_adjusted": "Jours ajustés",
         "subscription_reminded": "Rappel de paiement envoyé",
         "vet_created": "Vétérinaire ajouté",
-        "seed": "Données de démonstration"
+        "seed": "Données de démonstration",
+        "user_created_cli": "Compte créé (serveur)",
+        "user_password_reset_cli": "Mot de passe réinitialisé (serveur)"
       }
     }
   },
@@ -1341,5 +1343,6 @@
     "bannerDegraded": "Les alertes graves et la position continuent. Payez pour tout relancer.",
     "bannerSuspended": "Plus aucune alerte n’arrive. Payez : tout redémarre tout de suite.",
     "chartsPaused": "Les courbes sont en pause tant que l’abonnement n’est pas payé."
-  }
+  },
+  "envBanner": "Démonstration : aucun SMS et aucun paiement ne sont réels."
 }

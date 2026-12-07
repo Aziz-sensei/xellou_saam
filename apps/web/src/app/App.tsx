@@ -32,6 +32,7 @@ import { PayPage } from '../pages/farmer/PayPage';
 import { SubscriptionsPage } from '../pages/admin/SubscriptionsPage';
 import { ReportsPage } from '../pages/admin/ReportsPage';
 import { SettingsPage } from '../pages/admin/SettingsPage';
+import { EnvBanner } from '../components/EnvBanner';
 import { RedirectIfSignedIn, RequireBreeder, RequireStaff } from '../auth/guards';
 
 export function App() {
@@ -39,6 +40,7 @@ export function App() {
     <BrowserRouter>
       <AuthProvider>
         <RealtimeProvider>
+        <EnvBanner />
         <Routes>
           <Route
             index

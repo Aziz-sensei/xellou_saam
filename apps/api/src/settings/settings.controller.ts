@@ -40,7 +40,7 @@ export class SettingsController {
   @Roles('super_admin', 'support', 'finance', 'iot_technician')
   @ApiOperation({ summary: 'État des services branchés : SMS, paiement, cartes, réception des colliers (jamais de secret)' })
   integrations() {
-    const env = this.config.get('NODE_ENV', { infer: true });
+    const env = this.config.get('APP_ENV', { infer: true });
     return {
       environment: env,
       sms: { provider: this.config.get('SMS_PROVIDER', { infer: true }), live: false },

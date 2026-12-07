@@ -193,6 +193,41 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 - Migration : table `settings` (clé, valeur, date et auteur du changement). Nouvelles routes : `GET/PATCH /settings`, `GET /settings/integrations`, `GET /reports/{finance|health|equipment}` (+ `.csv`), `GET /audit`, `/audit/facets`, `/audit/export.csv`, `PATCH /users/:id`.
 - L'écran provisoire « Bientôt disponible » est retiré : tous les écrans prévus jusqu'au lot 9 existent.
 
+### Ajouts du lot 10
+
+- **Décisions prises le 07/12/2026** :
+  - **préproduction + production** : un mode « préproduction » en ligne (vraies sécurités, SMS et paiement simulés, bandeau « Démonstration » permanent) ; la production reste bloquée tant que les vrais fournisseurs ne sont pas branchés ;
+  - **Caddy** pour HTTPS (certificats automatiques) ;
+  - **sauvegardes chaque nuit**, 7 jours + 4 semaines, avec essai de restauration.
+- **Mise en ligne par Docker Compose** (`deploy/`) : application Web servie par Caddy, API, migrations automatiques avant chaque démarrage, PostgreSQL + TimescaleDB + PostGIS, Redis protégé par mot de passe, sauvegardes. Seuls les ports 80 et 443 sont ouverts ; journaux des conteneurs bornés. Guide complet : **docs/07-exploitation.md**.
+- **Configuration en ligne vérifiée au démarrage** (`APP_ENV` = local, staging ou production). L'API refuse :
+  - en ligne, les secrets de développement, un cookie non sécurisé, une adresse non HTTPS et le mode test de connexion ;
+  - en production, les SMS simulés et le bac à sable des paiements.
+  - Les données de démonstration sont refusées en production, et en préproduction sans mot de passe d'administrateur propre.
+- **Sécurité** :
+  - en‑têtes sur l'application (politique de contenu stricte, HSTS, interdiction d'affichage dans un cadre) et sur l'API (`default-src 'none'`, rien en cache, `X-Powered-By` retiré) ;
+  - **limite globale de 600 requêtes par minute et par adresse IP** (valeur proposée, réglable ; colliers et sonde de santé exclus), avec l'adresse réelle lue derrière Caddy ;
+  - documentation de l'API coupée en production ;
+  - l'API tourne sans droits d'administrateur dans son conteneur.
+- **Premier compte en production** : script `create-admin` (mot de passe aléatoire affiché une seule fois, double authentification à la première connexion, action inscrite au journal) ; il sert aussi à réinitialiser le mot de passe d'un membre de l'équipe.
+- **Performances** :
+  - les mesures de plus de 30 jours sont compressées par TimescaleDB (nouvelle migration) ; **aucune suppression automatique** : la durée de conservation est à décider avec la déclaration CDP ;
+  - essai de charge : **176 mesures de colliers par seconde** sans erreur, contre environ 17 nécessaires pour 10 000 colliers ; écrans de l'éleveur entre 57 et 190 ms en médiane (docs/07 §9).
+- **Vérifié sur une préproduction complète lancée en local** :
+  - HTTPS ;
+  - connexion par code simulé, carte et tuiles sous la politique de contenu, paiement en bac à sable, bandeau « Démonstration » ;
+  - sauvegarde, rotation et essai de restauration réussis ;
+  - refus de démarrer en production avec des services simulés.
+- **Images en Node 24 (LTS)**. Node 20, utilisé sur le poste de développement, n'est plus maintenu depuis avril 2026 : passer le poste en Node 24 est conseillé.
+- **Reste à décider avant l'ouverture en production** (docs/07 §10) :
+  - fournisseur SMS (D‑07) ;
+  - comptes marchands Wave / Orange Money (R‑10) ;
+  - **fournisseur de fonds de carte**, car les serveurs d'OpenStreetMap n'acceptent pas un usage intensif en production (D‑06) ;
+  - hébergeur (D‑04) ;
+  - stockage des sauvegardes hors du serveur ;
+  - déclaration CDP et durée de conservation ;
+  - réseau des colliers (D‑05).
+
 ## 5. Suivi d'avancement
 
 | Lot | État | Date |
@@ -207,4 +242,4 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 | 7 · Vétérinaires | **Terminé** — choix du vétérinaire (RG‑19), fiche de la bête envoyée par SMS, journal des contacts, vétérinaire proposé dans les alertes santé (RG‑03) ; Espace Éleveur : écran Vétérinaire (appeler, WhatsApp, route) ; Espace Admin : annuaire, carte des zones couvertes, fiche avec horaires ; 8 nouveaux tests de bout en bout, 9 nouveaux tests de règles | 07/12/2026 |
 | 8 · Abonnements & paiements | **Terminé** — décisions R‑11, R‑12, R‑14, R‑24 appliquées ; crédit‑jours (grand livre), paiements Wave / Orange Money en bac à sable (signés, idempotents), rappels J‑5 / J‑2 / J0 / J+3, mode réduit J+5 (alertes critiques conservées), ligne suspendue J+10, réactivation immédiate ; Espace Éleveur : Payer, bandeau de l'accueil ; Espace Admin : Abonnements (relancer, ajuster, rembourser) ; 13 nouveaux tests de bout en bout, 6 nouveaux tests de règles | 07/12/2026 |
 | 9 · Rapports, paramètres, audit | **Terminé** — paramètres réglables (seuils de santé, batterie, délais d'impayés, rappels) bornés et audités ; rapports finance, santé du cheptel et équipements (30 j / 3 mois / 12 mois) avec export CSV et impression PDF ; journal d'audit filtrable et exportable ; équipe et rôles (changer un rôle, suspendre), matrice des permissions, état des langues et des intégrations ; 13 nouveaux tests de bout en bout, 10 nouveaux tests de règles | 07/12/2026 |
-| 10 · Mise en production | En attente de votre accord | — |
+| 10 · Mise en production | **Terminé (préproduction prête ; production en attente des fournisseurs)** — déploiement Docker Compose + Caddy (HTTPS), configuration vérifiée au démarrage (préproduction / production), en‑têtes de sécurité et limite anti‑abus, compression des mesures, sauvegardes nocturnes avec rotation et essai de restauration, script du premier administrateur, essai de charge, guide d'exploitation (docs/07) ; 4 nouveaux tests de bout en bout, 4 nouveaux tests de configuration | 07/12/2026 |
