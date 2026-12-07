@@ -7,6 +7,7 @@ import {
 } from '@xellou/shared';
 import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
 
 /** Alertes de santé : une seule ouverte à la fois par bête, la plus grave (RG-01 à RG-03). */
 export const HEALTH_ALERTS: AlertType[] = ['critical_health', 'vet_needed', 'fever', 'rumination_drop'];
@@ -23,14 +24,17 @@ export interface RaiseInput {
 }
 
 /**
- * Création des alertes produites par les colliers (lot 4).
- * Le traitement des alertes (prise en charge, résolution, temps réel, SMS) arrive au lot 6.
+ * Création des alertes produites par les colliers (lot 4), diffusées en temps réel
+ * et notifiées aux personnes de la ferme (lot 6). Le traitement est dans AlertsService.
  */
 @Injectable()
 export class AlertRaiser {
   private readonly log = new Logger('Alertes');
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notifications: NotificationsService,
+  ) {}
 
   /**
    * Lève une alerte, sauf si une alerte équivalente est déjà ouverte (pas de doublon).
@@ -71,6 +75,8 @@ export class AlertRaiser {
       select: { id: true },
     });
     this.log.log(`${input.type} levée (${alert.id})`);
+    // Une panne de notification ne doit jamais empêcher l'enregistrement de l'alerte.
+    await this.notifications.alertRaised(alert.id).catch((e: unknown) => this.log.error(e));
     return alert.id;
   }
 
@@ -90,6 +96,7 @@ export class AlertRaiser {
           events: { create: [{ kind: 'auto_resolved', note, at: now }] },
         },
       });
+      await this.notifications.publishAlert(a.id, 'updated').catch(() => undefined);
     }
     return open.length;
   }

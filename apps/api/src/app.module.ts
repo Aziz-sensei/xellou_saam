@@ -24,6 +24,14 @@ import { TelemetryService } from './telemetry/telemetry.service.js';
 import { AnimalCollarController } from './telemetry/animal-collar.controller.js';
 import { GeoService } from './geo/geo.service.js';
 import { MapController } from './geo/map.controller.js';
+import { AlertsController } from './alerts/alerts.controller.js';
+import { AlertsService } from './alerts/alerts.service.js';
+import { DashboardController } from './alerts/dashboard.controller.js';
+import { NotificationsController } from './notifications/notifications.controller.js';
+import { NotificationsService } from './notifications/notifications.service.js';
+import { NotificationsWatcher } from './notifications/notifications.watcher.js';
+import { RealtimeService } from './realtime/realtime.service.js';
+import { RealtimeGateway } from './realtime/realtime.gateway.js';
 
 @Module({
   imports: [
@@ -44,6 +52,9 @@ import { MapController } from './geo/map.controller.js';
     IngestController,
     AnimalCollarController,
     MapController,
+    AlertsController,
+    NotificationsController,
+    DashboardController,
   ],
   providers: [
     AnimalsService,
@@ -55,6 +66,11 @@ import { MapController } from './geo/map.controller.js';
     IngestService,
     TelemetryService,
     GeoService,
+    AlertsService,
+    NotificationsService,
+    NotificationsWatcher,
+    RealtimeService,
+    RealtimeGateway,
   ],
 })
 export class AppModule {}

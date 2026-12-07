@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useCallback, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
@@ -19,6 +19,9 @@ import { buttonClass } from '../components/Button';
 import { ListenButton } from '../components/ListenButton';
 import { useAuth } from '../auth/AuthProvider';
 import { HerdProvider, useHerd } from '../farmer/HerdContext';
+import { UrgentAlert } from '../components/UrgentAlert';
+import { useLive } from '../lib/realtime';
+import { beep, type LiveAlert } from '../lib/alerts';
 
 /** Règle KISS n°5 : 5 menus, pas plus, toujours au même endroit. */
 const NAV: { to: string; icon: LucideIcon; key: string }[] = [
@@ -44,6 +47,16 @@ function FarmerShell() {
   const navigate = useNavigate();
   const farmName = farms[0]?.name ?? user?.farms[0]?.name ?? '';
   const langName = LANGUAGES.find((l) => l.code === i18n.language)?.name ?? 'Français';
+  // Alerte critique reçue en direct (vol, santé grave) : écran rouge plein écran, avec un bip.
+  const [urgentId, setUrgentId] = useState<string | null>(null);
+  useLive('alert', (d) => {
+    const ev = d as LiveAlert;
+    if (ev.action === 'raised' && ev.alert.severity === 'critical') {
+      beep();
+      setUrgentId(ev.alert.id);
+    }
+  });
+  const closeUrgent = useCallback(() => setUrgentId(null), []);
 
   return (
     <div className="min-h-dvh text-[17px] md:grid md:grid-cols-[248px_1fr]">
@@ -107,6 +120,7 @@ function FarmerShell() {
       <div className="min-w-0">
         <Outlet />
       </div>
+      {urgentId && <UrgentAlert key={urgentId} id={urgentId} onClose={closeUrgent} />}
 
       <nav
         className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-surface px-1 pt-1.5 pb-[calc(8px+env(safe-area-inset-bottom))] md:hidden"
@@ -147,7 +161,7 @@ export function FarmerPage({
 }) {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const { hasUrgent } = useHerd();
+  const { unread } = useHerd();
   const initials = (user?.fullName ?? '')
     .split(' ')
     .map((w) => w[0])
@@ -172,13 +186,15 @@ export function FarmerPage({
             <Languages className="size-6" aria-hidden />
           </Link>
           <Link
-            to="/eleveur"
+            to="/eleveur/messages"
             className="relative grid size-[52px] place-items-center rounded-[14px] border-2 border-line bg-surface"
-            aria-label={t('nav.alerts')}
+            aria-label={unread ? t('messages.bellUnread', { count: unread }) : t('messages.title')}
           >
             <Bell className="size-6" aria-hidden />
-            {hasUrgent && (
-              <span className="absolute top-2.5 right-[11px] size-[11px] rounded-full border-2 border-white bg-alert" />
+            {unread > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 grid h-6 min-w-6 place-items-center rounded-full border-2 border-white bg-alert px-1 text-[13px] leading-none font-bold text-white">
+                {unread > 9 ? '9+' : unread}
+              </span>
             )}
           </Link>
           <Link

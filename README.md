@@ -27,11 +27,13 @@ npm run build
 | Espace | Connexion |
 |---|---|
 | Éleveur — http://127.0.0.1:5173/connexion | **77 000 00 01** (Moussa Ndiaye, 14 bêtes) ou **78 000 00 02** (Awa Sow, 2 bêtes). Aucun SMS n'est envoyé : le code s'affiche dans le bandeau « Mode démo ». |
-| Équipe — http://127.0.0.1:5173/admin/connexion | **admin@xellou.test** / **XellouSam-dev-2026!**, puis activation de la double authentification avec une application (Google Authenticator, Microsoft Authenticator…). |
+| Équipe — http://127.0.0.1:5173/admin/connexion | **admin@xellou.test** / **XellouSam-dev-2026!**, puis activation de la double authentification avec une application (Google Authenticator, Microsoft Authenticator…). Un technicien IoT, **technicien@xellou.test** (même mot de passe), permet d'essayer « Confier à… » dans le centre d'alertes. |
 
 **Mode test** : avec `DEV_LOGIN_ANY=true` dans `apps/api/.env`, n'importe quel e-mail et mot de passe ouvrent l'administration en Super Admin (sans double authentification), et n'importe quel numéro et code ouvrent l'espace éleveur (un numéro inconnu ouvre la ferme de Moussa). L'API refuse de démarrer en production si ce réglage est activé, et les tests automatiques le coupent toujours.
 
 **Simulateur de colliers** : `npm run sim` (avec l'API lancée) fait envoyer une mesure par minute à chaque collier porté, en gardant l'état prévu par les données de démonstration. Options : `--every 10` (toutes les 10 s), `--once`, `--scenario XS-0133=fever` (ou `rumination`), `--event XS-0132=strap_cut` (ou `clasp_forced`), `--silent XS-0136`. Le simulateur exécute aussi les ordres « Faire clignoter » et « Faire sonner » envoyés depuis l'écran.
+
+**Alertes en direct** : laissez l'espace éleveur (Moussa) ouvert dans un onglet et le centre d'alertes de l'équipe dans un autre, puis lancez `npm run sim -- --once --event XS-0137=strap_cut`. L'écran rouge « La sangle de Sokhna a été coupée » s'ouvre chez l'éleveur et un bandeau apparaît chez l'équipe, sans recharger la page. Les SMS sont simulés : ils s'affichent dans le journal de l'API (`SMS (simulation)`), regroupés toutes les 10 s, et envoyés tout de suite pour une alerte critique.
 
 **Carte** : fond OpenStreetMap (connexion Internet nécessaire pour les tuiles en développement). Les pâturages se dessinent dans l'administration : Éleveurs → fiche → « Pâturages et carte ».
 

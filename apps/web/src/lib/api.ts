@@ -47,6 +47,11 @@ export function setAccessToken(token: string | null) {
   accessToken = token;
 }
 
+/** Jeton courant, pour le canal temps réel (jamais stocké ailleurs qu'en mémoire). */
+export function getAccessToken(): string | null {
+  return accessToken;
+}
+
 /** Appelé quand la session ne peut plus être renouvelée (déconnexion forcée). */
 export function setSessionLostHandler(fn: (() => void) | null) {
   onSessionLost = fn;

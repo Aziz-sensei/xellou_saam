@@ -345,6 +345,16 @@ export class AnimalsService {
     }
     await this.prisma.animal.update({ where: { id }, data: { lifeStatus: 'stolen' } });
     await this.audit(user, 'animal.declared_stolen', id);
+    // Trace dans les alertes de sabotage ouvertes : l'équipe voit que l'éleveur a déclaré le vol.
+    const open = await this.prisma.alert.findMany({
+      where: { animalId: id, type: { in: ['strap_cut', 'clasp_forced'] }, status: { in: ['new', 'in_progress'] } },
+      select: { id: true },
+    });
+    if (open.length) {
+      await this.prisma.alertEvent.createMany({
+        data: open.map((a) => ({ alertId: a.id, kind: 'stolen_declared', actorId: user.id })),
+      });
+    }
     return this.get(user, id);
   }
 

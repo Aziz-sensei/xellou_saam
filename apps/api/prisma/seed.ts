@@ -214,6 +214,16 @@ async function main() {
       language: 'fr',
     },
   });
+  // Technicien IoT : quelqu'un à qui confier une alerte (lot 6). Même mot de passe de démonstration.
+  await prisma.user.create({
+    data: {
+      fullName: 'Ibrahima Fall',
+      email: 'technicien@xellou.test',
+      passwordHash: await hashPassword(ADMIN_PASSWORD),
+      role: 'iot_technician',
+      language: 'fr',
+    },
+  });
   const moussa = await prisma.user.create({
     data: {
       fullName: 'Moussa Ndiaye',
@@ -385,7 +395,7 @@ async function main() {
   ];
   for (const a of alertDefs) {
     const an = animals.get(a.name)!;
-    await prisma.alert.create({
+    const created = await prisma.alert.create({
       data: {
         type: a.type,
         severity: ALERT_SEVERITY_BY_TYPE[a.type],
@@ -397,6 +407,31 @@ async function main() {
         details: a.details,
         raisedAt: new Date(NOW.getTime() - a.minutesAgo * MIN),
         events: { create: [{ kind: 'raised', at: new Date(NOW.getTime() - a.minutesAgo * MIN) }] },
+      },
+      select: { id: true },
+    });
+    // Message dans l'application pour l'éleveur (centre de messages, lot 6) ; seuls les plus anciens sont lus.
+    const at = new Date(NOW.getTime() - a.minutesAgo * MIN);
+    await prisma.notification.create({
+      data: {
+        userId: moussa.id,
+        channel: 'in_app',
+        templateKey: `alert.${a.type}`,
+        language: moussa.language,
+        alertId: created.id,
+        status: 'delivered',
+        payload: {
+          kind: 'alert',
+          alertId: created.id,
+          type: a.type,
+          severity: ALERT_SEVERITY_BY_TYPE[a.type],
+          animalId: an.id,
+          animalName: a.name,
+          details: a.details,
+        },
+        createdAt: at,
+        sentAt: at,
+        readAt: a.minutesAgo > 100 ? at : null,
       },
     });
   }

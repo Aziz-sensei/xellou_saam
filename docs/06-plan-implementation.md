@@ -47,7 +47,7 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 | Avant le lot | Décision | Référence |
 |---|---|---|
 | 5 | ~~Fond de carte~~ → **MapLibre + OpenStreetMap retenu** (fournisseur de tuiles à choisir avant le lot 10) | D‑06 |
-| 6 | Fournisseur SMS | D‑07 |
+| 6 → 10 | Fournisseur SMS (simulé en attendant ; à choisir avant la mise en ligne) | D‑07 |
 | 8 | Comptes marchands Wave / Orange Money ; calendrier unique des relances ; alertes conservées en mode réduit | R‑12, R‑13, R‑14 |
 | Raccordement des vrais colliers | Réseau LoRaWAN ou cellulaire | D‑05, R‑01 |
 
@@ -114,6 +114,25 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 - Carte éleveur : bandeau en une phrase (« Bamba est hors de la zone »), pastilles nommées colorées selon l'état, trajet de la bête choisie, « Allumer toutes les lumières », « Changer mon pâturage ». Fiche d'une bête : « Où est‑elle ? » et lien vers la carte.
 - Carte équipe (par exploitation) : dessin des zones, activation / désactivation, suppression, position de la ferme, liste des bêtes hors zone en premier.
 
+### Ajouts du lot 6
+
+- **Temps réel : Socket.IO**, comme prévu dans docs/02 (§2, §6.6), à l'adresse `/api/v1/socket.io`. Les événements passent par Redis (pub/sub, avec ioredis déjà installé) pour atteindre toutes les instances de l'API. Paquets ajoutés : `@nestjs/websockets`, `@nestjs/platform-socket.io` (API) et `socket.io-client` (Web). Le navigateur s'authentifie avec son jeton ; les sessions sont revérifiées chaque minute (déconnexion, compte suspendu). Le canal est en lecture seule : toutes les actions passent par l'API REST.
+- Salons : l'éleveur reçoit les alertes de ses fermes, l'équipe reçoit toutes les alertes, chacun reçoit ses messages. Les écrans se mettent à jour seuls (troupeau, carte, centre d'alertes, tableau de bord) et se rechargent aussi après une reconnexion, pour ne rien manquer sur un réseau faible.
+- **Workflow des alertes** (A6) : nouvelle → en cours → résolue / fausse alerte, rouvrir si besoin. Actions de l'équipe : « Je m'en occupe », confier à une personne, commenter, escalader (un cran de sévérité), résolue, fausse alerte. Historique complet (« Ce qui s'est passé ») et journal d'audit des changements de statut. Deux personnes qui agissent en même temps ne s'écrasent pas : la seconde reçoit « l'alerte a changé entre-temps ».
+- Droits : super admin, support et technicien IoT traitent les alertes ; finance consulte. L'éleveur peut seulement dire « J'ai vu » et, pour une sangle ou un fermoir, « C'est moi qui ai retiré le collier » (fausse alerte). Une déclaration de vol est notée dans l'alerte de sabotage ouverte. L'éleveur ne voit jamais les coordonnées ni le numéro de l'éleveur.
+- **Notifications** (M10) : chaque alerte produit un message dans l'application pour le propriétaire et les membres de la ferme, et un SMS selon la sévérité. Journal d'envoi : en attente → envoyé / échec.
+- **SMS simulés** derrière l'interface `SmsProvider` : le fournisseur réel (D‑07) se branchera sans autre changement. Le SMS d'une sortie de zone contient un lien de carte OpenStreetMap avec la position (RG‑10). Les SMS en attente d'une même personne partent ensemble toutes les 10 s, en un seul message ; une alerte critique part tout de suite.
+- **Les SMS sont en français pour tous** en attendant les textes wolof, pulaar et sérère de locuteurs natifs (jamais de traduction automatique). La langue de chaque personne est déjà enregistrée avec le message.
+- **Rappels de soins J‑7, J‑1, J0** (RG‑14), tirés des soins prévus au carnet : un message et un SMS par ferme, par soin et par jour, regroupant les bêtes (« Rappel : Vaccin PPR dans 7 jours pour Bamba, Teranga et 4 autres. »), jamais envoyés deux fois. Vérification toutes les heures.
+- **Valeurs proposées, à valider** :
+  - SMS pour les alertes **critiques et hautes** (sabotage, santé grave, fièvre, sortie de zone) ; message dans l'application seulement pour les **moyennes** (rumination, batterie, collier muet) ;
+  - regroupement des SMS : **10 s** ;
+  - un SMS de rappel à **chacune** des 3 étapes (J‑7, J‑1, J0) ;
+  - un SMS de rappel cite **3 noms** au plus.
+- Espace Éleveur : **écran rouge « Alerte urgente »** plein écran à l'arrivée d'une alerte critique (maquette retenue), avec un bip et la lecture du message, la carte, « Voir où est Sokhna », « Déclarer le vol de Sokhna » et « C'est moi qui ai retiré le collier ». La cloche ouvre **« Mes messages »** (B9) : alertes et rappels, pastille des non lus, écouter chaque message. Pas de 6ᵉ menu (règle KISS n°5).
+- Espace Admin : **tableau de bord** (urgences à traiter, éleveurs, animaux suivis, colliers en ligne, encaissements, animaux équipés sur 12 mois, abonnements, animaux par région, état des colliers). Encaissements et abonnements affichent les données existantes ; ils prendront leur sens au lot 8. **Centre d'alertes** : filtres par gravité, ouvertes / mes alertes / closes, recherche, détail avec carte, historique et actions. Compteur dans le menu, cloche, bandeau à l'arrivée d'une alerte critique ou haute.
+- Données de démonstration : un technicien IoT (technicien@xellou.test) et les messages de Moussa pour les 5 alertes existantes.
+
 ## 5. Suivi d'avancement
 
 | Lot | État | Date |
@@ -124,4 +143,5 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 | 3 · Éleveurs, exploitations, cheptel | **Terminé** — Espace Éleveur sur données réelles (accueil, Mes bêtes, fiche et passeport, photo, carnet de santé, ajout et modification, déclaration de vol en 2 étapes) ; Espace Admin (éleveurs : liste, inscription, fiche, suspension, exploitations ; animaux : liste, filtres, registre des vols, fiche) ; 15 nouveaux tests de bout en bout | 06/12/2026 |
 | 4 · Colliers & télémétrie | **Terminé** — réception des mesures (tous réseaux), simulateur de colliers, alertes des colliers (RG‑01 à RG‑03, RG‑05, RG‑06, RG‑11, collier muet), commandes lumière / haut‑parleur ; Espace Éleveur : « Retrouver ma bête » et « Sa santé » (courbes) ; Espace Admin : parc de colliers (stock, pose datée, réparation, SIM, messages) et courbes ; 19 nouveaux tests de bout en bout | 07/12/2026 |
 | 5 · Carte & pâturages | **Terminé** — carte MapLibre + OpenStreetMap, zones cercle / polygone autorisées / interdites (PostGIS), lieu en mots, trajet 24 h, alertes de sortie de zone avec anti‑oscillation, envoi des zones aux colliers ; Espace Éleveur : Carte (bandeau, retrouver une bête, toutes les lumières, agrandir / déplacer le pâturage) ; Espace Admin : dessin des zones par exploitation ; 11 nouveaux tests de bout en bout, 11 nouveaux tests de règles | 07/12/2026 |
-| 6 · Alertes & temps réel | En attente de votre accord | — |
+| 6 · Alertes & temps réel | **Terminé** — temps réel Socket.IO + Redis, workflow des alertes (prise en charge, assignation, commentaires, escalade, clôture, historique), notifications dans l'application, SMS simulés regroupés avec lien de carte, rappels de soins J‑7 / J‑1 / J0 ; Espace Éleveur : écran rouge d'alerte en direct, « Mes messages » ; Espace Admin : tableau de bord et centre d'alertes ; 15 nouveaux tests de bout en bout, 11 nouveaux tests de règles | 07/12/2026 |
+| 7 · Vétérinaires | En attente de votre accord | — |

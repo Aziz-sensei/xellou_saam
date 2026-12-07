@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft,
@@ -60,7 +60,9 @@ export function AnimalPage() {
   const { t } = useTranslation();
   const herd = useHerd();
   const { data: a, error, loading, reload, setData } = useApi<AnimalDetail>(`/animals/${id}`);
-  const [confirm, setConfirm] = useState(false);
+  // « Il a été volé » depuis l'écran d'alerte : la confirmation s'ouvre directement (?vol=1).
+  const [params] = useSearchParams();
+  const [confirm, setConfirm] = useState(params.get('vol') === '1');
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const justCreated = !!(useLocation().state as { created?: boolean } | null)?.created;
@@ -347,6 +349,9 @@ export function AnimalPage() {
               className="grid gap-4 rounded-3xl border-2 border-alert bg-alert-soft p-5"
               role="alertdialog"
               aria-labelledby="stolen-title"
+              ref={(el) => {
+                if (el && params.get('vol') === '1') el.scrollIntoView({ block: 'center' });
+              }}
             >
               <div className="flex items-center gap-4">
                 <AnimalPhoto

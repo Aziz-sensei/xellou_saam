@@ -21,6 +21,11 @@ import { CollarsPage } from '../pages/admin/CollarsPage';
 import { CollarPage } from '../pages/admin/CollarPage';
 import { FarmMapPage } from '../pages/admin/FarmMapPage';
 import { AuthProvider } from '../auth/AuthProvider';
+import { RealtimeProvider } from '../lib/realtime';
+import { MessagesPage } from '../pages/farmer/MessagesPage';
+import { AlertPage } from '../pages/farmer/AlertPage';
+import { AlertsPage } from '../pages/admin/AlertsPage';
+import { DashboardPage } from '../pages/admin/DashboardPage';
 import { RedirectIfSignedIn, RequireBreeder, RequireStaff } from '../auth/guards';
 
 /** Chaque écran pas encore construit indique le lot qui le livrera (docs/06-plan-implementation.md). */
@@ -40,8 +45,6 @@ const FARMER_SOON = [
 ];
 
 const ADMIN_SOON = [
-  { path: '', titleKey: 'admin.dashboard', lot: 6, what: 'indicateurs et urgences à traiter' },
-  { path: 'alertes', titleKey: 'admin.alerts', lot: 6, what: 'centre d’alertes et suivi' },
   {
     path: 'veterinaires',
     titleKey: 'admin.vets',
@@ -67,6 +70,7 @@ export function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <RealtimeProvider>
         <Routes>
           <Route
             index
@@ -104,6 +108,8 @@ export function App() {
             <Route path="betes/:id" element={<AnimalPage />} />
             <Route path="betes/:id/modifier" element={<AnimalFormPage />} />
             <Route path="carte" element={<MapPage />} />
+            <Route path="messages" element={<MessagesPage />} />
+            <Route path="alertes/:id" element={<AlertPage />} />
             {FARMER_SOON.map((p) => (
               <Route key={p.path} path={p.path} element={<FarmerComingSoon {...p} />} />
             ))}
@@ -125,16 +131,15 @@ export function App() {
             <Route path="colliers" element={<CollarsPage />} />
             <Route path="colliers/:id" element={<CollarPage />} />
             <Route path="fermes/:id/carte" element={<FarmMapPage />} />
-            {ADMIN_SOON.map((p) =>
-              p.path ? (
-                <Route key={p.path} path={p.path} element={<AdminComingSoon {...p} />} />
-              ) : (
-                <Route key="index" index element={<AdminComingSoon {...p} />} />
-              ),
-            )}
+            <Route index element={<DashboardPage />} />
+            <Route path="alertes" element={<AlertsPage />} />
+            {ADMIN_SOON.map((p) => (
+              <Route key={p.path} path={p.path} element={<AdminComingSoon {...p} />} />
+            ))}
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </RealtimeProvider>
       </AuthProvider>
     </BrowserRouter>
   );

@@ -23,6 +23,6 @@ import { TokensService } from './tokens.service.js';
     { provide: SMS_PROVIDER, useExisting: DevSmsProvider },
     { provide: APP_GUARD, useClass: AccessGuard },
   ],
-  exports: [SessionsService, TokensService],
+  exports: [SessionsService, TokensService, SMS_PROVIDER],
 })
 export class AuthModule {}

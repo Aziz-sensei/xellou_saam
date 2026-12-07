@@ -14,6 +14,7 @@ import {
 import { AlertRaiser } from '../alerts/alert-raiser.service.js';
 import { GeoService } from '../geo/geo.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { RealtimeService } from '../realtime/realtime.service.js';
 
 export type DeviceEventType = 'strap_cut' | 'strap_restored' | 'clasp_forced' | 'clasp_locked';
 
@@ -42,6 +43,7 @@ export class IngestService {
     private readonly prisma: PrismaService,
     private readonly alerts: AlertRaiser,
     private readonly geo: GeoService,
+    private readonly realtime: RealtimeService,
   ) {}
 
   async ingest(up: Uplink, now = new Date()) {
@@ -202,6 +204,8 @@ export class IngestService {
         if (exit) raised.push(exit);
       }
     }
+
+    if (animal && accepted.length) this.realtime.herdChanged(animal.farmId);
 
     return {
       accepted: accepted.length,

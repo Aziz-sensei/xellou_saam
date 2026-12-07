@@ -57,6 +57,10 @@ async function cleanup() {
     select: { id: true },
   });
   const ids = devices.map((d) => d.id);
+  // Notifications produites par ces alertes (lot 6).
+  await prisma.notification.deleteMany({
+    where: { alertId: { in: (await prisma.alert.findMany({ where: { OR: [{ deviceId: { in: ids } }, { animalId: { in: createdAnimals } }] }, select: { id: true } })).map((a) => a.id) } },
+  });
   await prisma.alert.deleteMany({
     where: { OR: [{ deviceId: { in: ids } }, { animalId: { in: createdAnimals } }] },
   });

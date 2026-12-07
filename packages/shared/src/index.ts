@@ -8,3 +8,4 @@ export * from './rules/phone.js';
 export * from './rules/auth.js';
 export * from './rules/herd.js';
 export * from './rules/fleet.js';
+export * from './rules/alerts.js';

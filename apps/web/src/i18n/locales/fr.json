@@ -556,6 +556,126 @@
       "located": "Position de la ferme enregistrée.",
       "animals": "Bêtes sur la carte",
       "away": "hors zone"
+    },
+    "alerts": {
+      "search": "Animal, collier, éleveur, ferme…",
+      "list": "Liste des alertes",
+      "view": "Afficher",
+      "views": {
+        "open": "Alertes ouvertes",
+        "mine": "Mes alertes",
+        "closed": "Alertes closes"
+      },
+      "chip": {
+        "all": "Toutes",
+        "critical": "Critiques",
+        "high": "Hautes",
+        "medium": "Moyennes"
+      },
+      "none": "Aucune alerte ouverte. Tout est calme.",
+      "noneClosed": "Aucune alerte close.",
+      "pick": "Choisissez une alerte dans la liste.",
+      "backToList": "Retour à la liste",
+      "status": {
+        "new": "Nouvelle",
+        "in_progress": "En cours",
+        "resolved": "Résolue",
+        "false_alarm": "Fausse alerte"
+      },
+      "type": {
+        "strap_cut": "Sabotage — sangle sectionnée",
+        "clasp_forced": "Ouverture frauduleuse du fermoir",
+        "critical_health": "Fièvre + immobilité",
+        "vet_needed": "Fièvre + rumination en baisse",
+        "fever": "Fièvre",
+        "geofence_exit": "Sortie de zone",
+        "rumination_drop": "Rumination en baisse",
+        "low_battery": "Batterie faible",
+        "offline": "Collier hors ligne",
+        "health_reminder": "Rappel de soin"
+      },
+      "followedBy": "Suivie par {{name}}",
+      "nobody": "Personne ne s'en occupe encore.",
+      "history": "Ce qui s'est passé",
+      "event": {
+        "raised": "Alerte levée par le collier",
+        "take": "Prise en charge",
+        "assign": "Confiée à",
+        "comment": "Commentaire",
+        "escalate": "Escaladée",
+        "resolve": "Résolue",
+        "false_alarm": "Fausse alerte",
+        "reopen": "Rouverte",
+        "acknowledged": "L'éleveur a vu l'alerte",
+        "auto_resolved": "Close automatiquement",
+        "stolen_declared": "L'éleveur a déclaré la bête volée"
+      },
+      "sentTo_one": "Éleveur prévenu : {{count}} notification",
+      "sentTo_other": "Éleveur prévenu : {{count}} notifications",
+      "sms": {
+        "sent_one": "SMS envoyé",
+        "sent_other": "{{count}} SMS envoyés",
+        "queued_one": "SMS en attente",
+        "queued_other": "{{count}} SMS en attente",
+        "failed_one": "SMS non envoyé",
+        "failed_other": "{{count}} SMS non envoyés",
+        "delivered_one": "SMS reçu",
+        "delivered_other": "{{count}} SMS reçus"
+      },
+      "readOnly": "Votre compte consulte les alertes sans les traiter.",
+      "take": "Je m'en occupe",
+      "callBreeder": "Appeler l'éleveur",
+      "seeAnimal": "Voir la bête",
+      "assign": "Confier à…",
+      "escalate": "Escalader",
+      "note": "Commentaire",
+      "notePlaceholder": "Ce qui a été fait, qui a été appelé…",
+      "comment": "Ajouter le commentaire",
+      "resolve": "Résolue",
+      "falseAlarm": "Fausse alerte",
+      "reopen": "Rouvrir",
+      "closedAt": "Close le {{date}} à {{time}}",
+      "bellUrgent_one": "{{count}} alerte urgente à prendre en charge",
+      "bellUrgent_other": "{{count}} alertes urgentes à prendre en charge",
+      "live": "Alertes en direct",
+      "offline": "Connexion temps réel interrompue : reconnexion…",
+      "toast": "Nouvelle alerte {{severity}}"
+    },
+    "dash": {
+      "urgent_one": "À traiter maintenant · {{count}} urgence",
+      "urgent_other": "À traiter maintenant · {{count}} urgences",
+      "noUrgent": "Aucune urgence en ce moment",
+      "openAlerts": "Ouvrir les alertes",
+      "breeders": "Éleveurs",
+      "newThisMonth": "+{{count}} ce mois",
+      "tracked": "Animaux suivis",
+      "farms": "{{count}} exploitations · {{total}} bêtes",
+      "online": "Colliers en ligne",
+      "offline": "{{count}} hors ligne",
+      "revenue": "Encaissé ce mois",
+      "revenueSoon": "Paiements au lot 8",
+      "revenueDelta": "{{pct}} % sur le mois dernier",
+      "equipped": "Animaux équipés",
+      "last12": "12 derniers mois",
+      "equippedLabel": "Courbe des animaux équipés d'un collier sur 12 mois ; aujourd'hui {{count}}",
+      "subscriptions": "Abonnements",
+      "upToDate": "{{pct}} % à jour",
+      "subscriptionsSoon": "Aucun abonnement enregistré (lot 8).",
+      "sub": {
+        "active": "Payé",
+        "overdue": "Rappel envoyé",
+        "degraded": "Mode réduit (J+5)",
+        "suspended": "Ligne suspendue (J+10)"
+      },
+      "regions": "Animaux par région",
+      "collars": "État des colliers",
+      "see": "Voir",
+      "collar": {
+        "goodBattery": "Batterie bonne",
+        "lowBattery": "Batterie < 15 %",
+        "noSignal": "Sans signal",
+        "tamper": "Sangle ou fermoir attaqué"
+      }
     }
   },
   "severity": {
@@ -661,5 +781,28 @@
     "trail": "Trajet des dernières 24 heures",
     "close": "Fermer",
     "attribution": "© contributeurs OpenStreetMap"
+  },
+  "messages": {
+    "title": "Mes messages",
+    "empty": "Aucun message pour l'instant.",
+    "new": "Nouveau",
+    "done": "C'est réglé.",
+    "anAnimal": "Une bête",
+    "bellUnread_one": "Mes messages : {{count}} nouveau",
+    "bellUnread_other": "Mes messages : {{count}} nouveaux",
+    "reminder": {
+      "week": "{{label}} dans 7 jours",
+      "tomorrow": "{{label}} demain",
+      "today": "{{label}} aujourd'hui",
+      "many": "{{names}} et {{count}} autres"
+    }
+  },
+  "urgent": {
+    "listen": "Écouter le message",
+    "whereIs": "Voir où est {{name}}",
+    "stolen": "Déclarer le vol de {{name}}",
+    "removedMyself": "C'est moi qui ai retiré le collier",
+    "seen": "J'ai vu, fermer",
+    "closed": "Cette alerte est réglée."
   }
 }
