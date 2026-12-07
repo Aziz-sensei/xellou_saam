@@ -177,7 +177,7 @@ export function HomePage() {
                       {t('actions.callVet')}
                     </ButtonLink>
                   ) : action === 'locate' ? (
-                    <ButtonLink to="/eleveur/carte" variant="danger" size="xl" className="flex-1">
+                    <ButtonLink to={`/eleveur/carte?bete=${a.id}`} variant="danger" size="xl" className="flex-1">
                       <MapPin aria-hidden />
                       {t('actions.locate')}
                     </ButtonLink>

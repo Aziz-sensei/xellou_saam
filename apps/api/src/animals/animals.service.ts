@@ -25,6 +25,7 @@ import { AccessService } from '../access/access.service.js';
 import type { AuthUser } from '../auth/types.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { sniffImage, StorageService } from '../storage/storage.service.js';
+import { GeoService } from '../geo/geo.service.js';
 
 export interface AnimalInput {
   name: string;
@@ -67,7 +68,9 @@ const SUMMARY_INCLUDE = {
     where: { endedAt: null },
     take: 1,
     select: {
-      device: { select: { id: true, serial: true, batteryPct: true, lastSeenAt: true } },
+      device: {
+        select: { id: true, serial: true, batteryPct: true, rssi: true, lastSeenAt: true },
+      },
     },
   },
   alerts: {
@@ -110,8 +113,10 @@ function toSummary(a: AnimalWithSummary, now: Date) {
     ),
     collar: device
       ? {
+          id: device.id,
           serial: device.serial,
           batteryPct: device.batteryPct,
+          rssi: device.rssi,
           lastSeenAt: device.lastSeenAt,
           online,
         }
@@ -129,6 +134,7 @@ export class AnimalsService {
     private readonly prisma: PrismaService,
     private readonly access: AccessService,
     private readonly storage: StorageService,
+    private readonly geo: GeoService,
   ) {}
 
   async list(user: AuthUser, query: ListQuery): Promise<{ items: AnimalSummary[]; total: number }> {
@@ -213,9 +219,17 @@ export class AnimalsService {
           })
         : null;
     const summary = toSummary(a as unknown as AnimalWithSummary, new Date());
+    const [positions, zones] = await Promise.all([
+      this.geo.lastPositions([a.id]),
+      this.geo.zones([a.farmId]),
+    ]);
+    const position = positions.get(a.id) ?? null;
     const staff = isStaffRole(user.role);
     return {
       ...summary,
+      /** Dernière position connue et « lieu en mots » (dans le pâturage, hors zone à 1,8 km…). */
+      position,
+      place: this.geo.place(position, zones),
       rfid: a.rfid,
       valueFcfa: a.valueFcfa,
       weightKg: a.weightKg === null ? null : Number(a.weightKg),

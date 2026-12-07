@@ -8,6 +8,7 @@ export const DEV_SECRETS = {
   JWT_ACCESS_SECRET: 'dev-only-jwt-secret-change-me-0123456789abcdef',
   OTP_PEPPER: 'dev-only-otp-pepper-change-me',
   TOTP_ENC_KEY: '0'.repeat(64),
+  INGEST_KEY: 'dev-only-ingest-key-change-me',
 } as const;
 
 const bool = z
@@ -43,6 +44,8 @@ const EnvSchema = z
     DEV_LOGIN_ANY: bool,
     /** Dossier des fichiers déposés (photos des bêtes). Relatif au dossier de lancement de l'API. */
     STORAGE_DIR: z.string().min(1).default('storage'),
+    /** Clé partagée exigée des messages de colliers (en-tête X-Ingest-Key) — 24 caractères minimum. */
+    INGEST_KEY: z.string().min(24).default(DEV_SECRETS.INGEST_KEY),
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV !== 'production') return;

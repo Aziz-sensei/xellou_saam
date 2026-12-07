@@ -46,7 +46,7 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 
 | Avant le lot | Décision | Référence |
 |---|---|---|
-| 5 | Fond de carte : MapLibre + OpenStreetMap (gratuit) ou Google Maps (payant) | D‑06 |
+| 5 | ~~Fond de carte~~ → **MapLibre + OpenStreetMap retenu** (fournisseur de tuiles à choisir avant le lot 10) | D‑06 |
 | 6 | Fournisseur SMS | D‑07 |
 | 8 | Comptes marchands Wave / Orange Money ; calendrier unique des relances ; alertes conservées en mode réduit | R‑12, R‑13, R‑14 |
 | Raccordement des vrais colliers | Réseau LoRaWAN ou cellulaire | D‑05, R‑01 |
@@ -83,6 +83,37 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 - Déclaration de vol (RG-12) en 2 étapes, tracée dans le journal d'audit, visible par l'équipe dans le « registre des vols ». Le scan d'une bête volée par un tiers reste hors périmètre Web (application mobile / registre public).
 - Reporté, comme prévu au cahier des charges : transfert de propriété via Mobile Money (RG-13, P2, dépend du lot 8), export PDF du passeport (P2), position de la ferme sur la carte (lot 5), invitation de membres d'une ferme.
 
+### Ajouts du lot 4
+
+- **Porte d'entrée unique des colliers** (`POST /api/v1/ingest/uplinks`, clé `X-Ingest-Key`) : un format commun, indépendant du réseau. Quand le réseau sera choisi (LoRaWAN ou cellulaire, D‑05), un petit adaptateur traduira ses messages vers ce format ; rien d'autre ne changera.
+- **Simulateur de colliers** (`npm run sim`) : il envoie des mesures par cette même porte d'entrée, et exécute puis acquitte les commandes. Scénarios disponibles : fièvre, baisse de rumination, collier muet, coupure de sangle, fermoir forcé.
+- Mesures physiquement impossibles rejetées et journalisées (T° hors 30–45 °C, position nulle ou hors bornes, date future ou de plus de 7 jours) ; un message répété par le réseau n'est enregistré qu'une fois.
+- Alertes levées par les colliers, sans doublon : sangle coupée (RG‑05), fermoir forcé (RG‑06), batterie < 15 % (RG‑11), fièvre (RG‑01), baisse de rumination et vétérinaire (RG‑02), état critique (RG‑03), collier muet. Une alerte de santé plus grave remplace une moins grave. Fermeture automatique quand la cause disparaît (le signal revient, la batterie est changée) ; les alertes de santé restent à traiter par une personne. Le traitement des alertes (prise en charge, temps réel, SMS) reste au lot 6.
+- **Valeurs proposées, à valider** (le CDC ne les chiffre pas) :
+  - « bête immobile » (RG‑03) : mouvement moyen **< 15 sur 100** pendant **6 h** ;
+  - rumination comparée à la référence journalière de la bête sur les **24 dernières heures** (calcul fait seulement si au moins 12 h de mesures) ;
+  - une commande non acquittée **expire après 24 h** ; la lumière clignote **5 min** ;
+  - colliers muets vérifiés **toutes les 5 min**.
+- Commandes depuis le Web : lumière et appel sonore (haut‑parleur), avec le suivi « en attente → envoyée → acquittée / expirée ». Le déverrouillage du fermoir n'est jamais proposé depuis le Web (R‑09).
+- Pose datée d'un collier sur une bête : poser un nouveau collier remet l'ancien en stock ; un collier porté doit être retiré avant réparation ou retrait. SIM suspendue / réactivée, journalisée.
+- Droits : super admin et technicien IoT gèrent le parc ; le support peut aussi faire clignoter ou sonner un collier ; finance consulte. L'éleveur, ou un membre de la ferme, fait clignoter ou sonner les colliers de ses bêtes.
+- Signal radio (RSSI) ajouté au collier et aux mesures (migration `fleet_signal`).
+- Courbes en SVG, sans bibliothèque ajoutée (ECharts reste possible si les volumes l'exigent) : température avec la ligne de fièvre, rumination par jour avec la ligne « habituel », mouvement. Éleveur : 24 h et 7 jours, sans réglage. Équipe : 24 h, 7 jours ou 30 jours.
+
+### Ajouts du lot 5
+
+- **Fond de carte : MapLibre + OpenStreetMap** (D‑06), gratuit et sans clé. La bibliothèque n'est chargée que sur les écrans de carte. ⚠️ Les tuiles publiques d'OpenStreetMap conviennent au développement, pas à un trafic de production : avant la mise en ligne (lot 10), il faudra un fournisseur de tuiles (hébergement propre ou service payant, quelques euros par mois). Le code ne change pas, seule l'adresse des tuiles change.
+- Zones (RG‑09) : pâturages et zones interdites, en **cercle** (rayons proposés 50 m, 200 m, 500 m, 1 km) ou en **polygone**, stockés dans PostGIS. Un contour qui se croise ou une zone de moins de 100 m² sont refusés.
+- Comme dans la maquette retenue, **l'équipe Xellou Sam dessine les zones** à l'installation (super admin, support, technicien IoT) ; **l'éleveur peut seulement agrandir ou déplacer son pâturage**, jamais le réduire sous sa taille de départ ni toucher aux zones interdites. Chaque modification est journalisée et envoyée aux colliers (commande « zones », évaluation embarquée, docs/02 §6.7).
+- « Le lieu en mots » : dans le pâturage, près de la limite, hors de la zone · 1,4 km, dans une zone interdite. Jamais de coordonnées pour l'éleveur.
+- Sortie de zone (RG‑10, côté serveur) : alerte « hors du pâturage » ou « dans une zone interdite », avec la distance ; close automatiquement quand la bête revient. La réaction du collier (voix, bip, vibreur) est embarquée ; le SMS reste au lot 6.
+- **Valeurs proposées, à valider** (R‑16, le CDC ne les chiffre pas) :
+  - bande d'avertissement : **30 m** à l'intérieur de la limite ;
+  - anti‑oscillation : alerte après **2 positions consécutives** dehors ;
+  - trajet affiché : **24 h**, une position toutes les 10 min.
+- Carte éleveur : bandeau en une phrase (« Bamba est hors de la zone »), pastilles nommées colorées selon l'état, trajet de la bête choisie, « Allumer toutes les lumières », « Changer mon pâturage ». Fiche d'une bête : « Où est‑elle ? » et lien vers la carte.
+- Carte équipe (par exploitation) : dessin des zones, activation / désactivation, suppression, position de la ferme, liste des bêtes hors zone en premier.
+
 ## 5. Suivi d'avancement
 
 | Lot | État | Date |
@@ -91,4 +122,6 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 | 1 · Backend de base | **Terminé** — API NestJS documentée (OpenAPI), schéma de 22 tables couvrant les 12 modules, migration, données de démonstration (14 bêtes, 4 712 mesures, 5 alertes, 4 vétérinaires), 10 tests unitaires + 4 tests de bout en bout | 06/12/2026 |
 | 2 · Comptes & accès | **Terminé** — connexion éleveur par téléphone + code SMS (simulé en développement), connexion équipe par e-mail + mot de passe + double authentification obligatoire, sessions sécurisées (renouvellement, détection de vol de jeton, déconnexion immédiate), rôles et périmètres ; écrans Connexion, Mon compte, Administration ; 13 nouveaux tests de bout en bout | 06/12/2026 |
 | 3 · Éleveurs, exploitations, cheptel | **Terminé** — Espace Éleveur sur données réelles (accueil, Mes bêtes, fiche et passeport, photo, carnet de santé, ajout et modification, déclaration de vol en 2 étapes) ; Espace Admin (éleveurs : liste, inscription, fiche, suspension, exploitations ; animaux : liste, filtres, registre des vols, fiche) ; 15 nouveaux tests de bout en bout | 06/12/2026 |
-| 4 · Colliers & télémétrie | En attente de votre accord | — |
+| 4 · Colliers & télémétrie | **Terminé** — réception des mesures (tous réseaux), simulateur de colliers, alertes des colliers (RG‑01 à RG‑03, RG‑05, RG‑06, RG‑11, collier muet), commandes lumière / haut‑parleur ; Espace Éleveur : « Retrouver ma bête » et « Sa santé » (courbes) ; Espace Admin : parc de colliers (stock, pose datée, réparation, SIM, messages) et courbes ; 19 nouveaux tests de bout en bout | 07/12/2026 |
+| 5 · Carte & pâturages | **Terminé** — carte MapLibre + OpenStreetMap, zones cercle / polygone autorisées / interdites (PostGIS), lieu en mots, trajet 24 h, alertes de sortie de zone avec anti‑oscillation, envoi des zones aux colliers ; Espace Éleveur : Carte (bandeau, retrouver une bête, toutes les lumières, agrandir / déplacer le pâturage) ; Espace Admin : dessin des zones par exploitation ; 11 nouveaux tests de bout en bout, 11 nouveaux tests de règles | 07/12/2026 |
+| 6 · Alertes & temps réel | En attente de votre accord | — |

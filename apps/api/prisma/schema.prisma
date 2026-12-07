@@ -289,6 +289,8 @@ model Device {
   simActive  Boolean     @default(true) @map("sim_active")
   state      DeviceState @default(stock)
   batteryPct Int?        @map("battery_pct")
+  /// Dernier niveau de signal radio reçu (dBm)
+  rssi       Int?
   lastSeenAt DateTime?   @map("last_seen_at") @db.Timestamptz(3)
   strapOk    Boolean     @default(true) @map("strap_ok")
   claspState ClaspState  @default(locked) @map("clasp_state")
@@ -362,6 +364,7 @@ model Telemetry {
   ruminationMin Float?   @map("rumination_min")
   activity      Int?
   batteryPct    Int?     @map("battery_pct")
+  rssi          Int?
 
   @@id([deviceId, ts])
   @@index([animalId, ts(sort: Desc)])

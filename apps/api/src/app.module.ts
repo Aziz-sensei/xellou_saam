@@ -14,6 +14,16 @@ import { AnimalsService } from './animals/animals.service.js';
 import { BreedersController } from './breeders/breeders.controller.js';
 import { BreedersService } from './breeders/breeders.service.js';
 import { StorageService } from './storage/storage.service.js';
+import { AlertRaiser } from './alerts/alert-raiser.service.js';
+import { DevicesController } from './fleet/devices.controller.js';
+import { FleetService } from './fleet/fleet.service.js';
+import { OfflineWatcher } from './fleet/offline.watcher.js';
+import { IngestController } from './telemetry/ingest.controller.js';
+import { IngestService } from './telemetry/ingest.service.js';
+import { TelemetryService } from './telemetry/telemetry.service.js';
+import { AnimalCollarController } from './telemetry/animal-collar.controller.js';
+import { GeoService } from './geo/geo.service.js';
+import { MapController } from './geo/map.controller.js';
 
 @Module({
   imports: [
@@ -30,7 +40,21 @@ import { StorageService } from './storage/storage.service.js';
     UsersController,
     AnimalsController,
     BreedersController,
+    DevicesController,
+    IngestController,
+    AnimalCollarController,
+    MapController,
   ],
-  providers: [AnimalsService, BreedersService, StorageService],
+  providers: [
+    AnimalsService,
+    BreedersService,
+    StorageService,
+    AlertRaiser,
+    FleetService,
+    OfflineWatcher,
+    IngestService,
+    TelemetryService,
+    GeoService,
+  ],
 })
 export class AppModule {}

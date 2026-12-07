@@ -7,3 +7,4 @@ export * from './format.js';
 export * from './rules/phone.js';
 export * from './rules/auth.js';
 export * from './rules/herd.js';
+export * from './rules/fleet.js';

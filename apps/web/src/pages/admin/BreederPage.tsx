@@ -1,7 +1,7 @@
 import { type FormEvent, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Ban, Home, Pencil, Plus, RotateCcw } from 'lucide-react';
+import { Ban, Home, Pencil, Plus, RotateCcw, Map as MapIcon } from 'lucide-react';
 import {
   formatDate,
   formatSenegalPhone,
@@ -229,6 +229,10 @@ export function BreederPage() {
                   <Pill tone="off">{t('adm.breeders.noSub')}</Pill>
                 )}
               </span>
+              <ButtonLink size="sm" to={`/admin/fermes/${f.id}/carte`}>
+                <MapIcon aria-hidden />
+                {t('adm.map.open')}
+              </ButtonLink>
               {editable && (
                 <ButtonLink size="sm" to={`/admin/animaux/nouveau?ferme=${f.id}`}>
                   <Plus aria-hidden />

@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "noEmit": true, "rootDir": "." },
-  "include": ["src", "test", "prisma", "prisma.config.ts", "vitest.config.ts", "vitest.e2e.config.ts"]
+  "include": ["src", "test", "prisma", "scripts", "prisma.config.ts", "vitest.config.ts", "vitest.e2e.config.ts"]
 }

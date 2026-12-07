@@ -11,17 +11,20 @@ import { AccountPage } from '../pages/farmer/AccountPage';
 import { AnimalsPage } from '../pages/farmer/AnimalsPage';
 import { AnimalPage } from '../pages/farmer/AnimalPage';
 import { AnimalFormPage } from '../pages/farmer/AnimalFormPage';
+import { MapPage } from '../pages/farmer/MapPage';
 import { BreedersPage } from '../pages/admin/BreedersPage';
 import { BreederPage } from '../pages/admin/BreederPage';
 import { AnimalsAdminPage } from '../pages/admin/AnimalsAdminPage';
 import { AnimalAdminPage } from '../pages/admin/AnimalAdminPage';
 import { AnimalAdminFormPage } from '../pages/admin/AnimalAdminFormPage';
+import { CollarsPage } from '../pages/admin/CollarsPage';
+import { CollarPage } from '../pages/admin/CollarPage';
+import { FarmMapPage } from '../pages/admin/FarmMapPage';
 import { AuthProvider } from '../auth/AuthProvider';
 import { RedirectIfSignedIn, RequireBreeder, RequireStaff } from '../auth/guards';
 
 /** Chaque écran pas encore construit indique le lot qui le livrera (docs/06-plan-implementation.md). */
 const FARMER_SOON = [
-  { path: 'carte', titleKey: 'nav.map', lot: 5, what: 'carte du troupeau et pâturages' },
   {
     path: 'veterinaire',
     titleKey: 'nav.vet',
@@ -39,7 +42,6 @@ const FARMER_SOON = [
 const ADMIN_SOON = [
   { path: '', titleKey: 'admin.dashboard', lot: 6, what: 'indicateurs et urgences à traiter' },
   { path: 'alertes', titleKey: 'admin.alerts', lot: 6, what: 'centre d’alertes et suivi' },
-  { path: 'colliers', titleKey: 'admin.collars', lot: 4, what: 'supervision des colliers' },
   {
     path: 'veterinaires',
     titleKey: 'admin.vets',
@@ -101,6 +103,7 @@ export function App() {
             <Route path="betes/nouvelle" element={<AnimalFormPage />} />
             <Route path="betes/:id" element={<AnimalPage />} />
             <Route path="betes/:id/modifier" element={<AnimalFormPage />} />
+            <Route path="carte" element={<MapPage />} />
             {FARMER_SOON.map((p) => (
               <Route key={p.path} path={p.path} element={<FarmerComingSoon {...p} />} />
             ))}
@@ -119,6 +122,9 @@ export function App() {
             <Route path="animaux/nouveau" element={<AnimalAdminFormPage />} />
             <Route path="animaux/:id" element={<AnimalAdminPage />} />
             <Route path="animaux/:id/modifier" element={<AnimalAdminFormPage />} />
+            <Route path="colliers" element={<CollarsPage />} />
+            <Route path="colliers/:id" element={<CollarPage />} />
+            <Route path="fermes/:id/carte" element={<FarmMapPage />} />
             {ADMIN_SOON.map((p) =>
               p.path ? (
                 <Route key={p.path} path={p.path} element={<AdminComingSoon {...p} />} />

@@ -30,8 +30,10 @@ export interface AnimalSummary {
   photoUrl: string | null;
   status: AnimalStatus;
   collar: {
+    id: string;
     serial: string;
     batteryPct: number | null;
+    rssi: number | null;
     lastSeenAt: string | null;
     online: boolean;
   } | null;
@@ -49,6 +51,8 @@ export interface HealthRecord {
 }
 
 export interface AnimalDetail extends AnimalSummary {
+  position: { ts: string; lat: number; lng: number } | null;
+  place: import('./geo').Place | null;
   rfid: string | null;
   valueFcfa: number | null;
   weightKg: number | null;
@@ -113,6 +117,16 @@ export function alertText(t: TFunction, name: string, alert: AlertBrief) {
     case 'low_battery': {
       const pct = num(d.batteryPct);
       detail = pct !== null ? t('issue.low_battery.pct', { pct }) : t('issue.low_battery.detail');
+      break;
+    }
+    case 'geofence_exit': {
+      const km = num(d.distanceKm);
+      detail =
+        d.forbidden === true
+          ? t('issue.geofence_exit.forbidden', { zone: typeof d.zoneName === 'string' ? d.zoneName : '' })
+          : km !== null
+            ? t('issue.geofence_exit.far', { km: fmt(km) })
+            : t('issue.geofence_exit.detail');
       break;
     }
     case 'offline': {

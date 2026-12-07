@@ -14,6 +14,8 @@ import { AdminHeader, Modal, Pill } from '../../components/AdminUi';
 import { AnimalPhoto } from '../../components/AnimalPhoto';
 import { AnimalStatePill } from '../../components/Status';
 import { HealthLog } from '../../components/HealthLog';
+import { HealthCharts } from '../../components/HealthCharts';
+import { isAway, placeText } from '../../lib/geo';
 import { PhotoButton } from '../../components/PhotoButton';
 import { LoadError, Skeleton } from '../../components/LoadState';
 import { Notice } from '../../components/Notice';
@@ -47,7 +49,7 @@ export function AnimalAdminPage() {
 
   const stolen = a.lifeStatus === 'stolen';
   const age = ageText(t, ageInMonths(a.birthDate ? new Date(a.birthDate) : null, new Date()));
-  const rows: [string, string][] = [
+  const rows: [string, React.ReactNode][] = [
     [t('animal.rfid'), a.rfid ?? t('animal.noRfid')],
     [
       t('animal.born'),
@@ -61,11 +63,18 @@ export function AnimalAdminPage() {
     [t('animal.father'), a.sire?.name ?? '—'],
     [
       t('animal.collar'),
-      a.collar
-        ? `${a.collar.serial} · ${a.collar.online ? t('animal.collarOn') : t('animal.collarOff')}${
-            a.collar.batteryPct !== null ? ` · ${a.collar.batteryPct} %` : ''
-          }`
-        : t('animal.noCollar'),
+      a.collar ? (
+        <Link to={`/admin/colliers/${a.collar.id}`} className="underline underline-offset-4">
+          {a.collar.serial}
+          <span className="font-normal text-muted">
+            {' '}
+            · {a.collar.online ? t('animal.collarOn') : t('animal.collarOff')}
+            {a.collar.batteryPct !== null ? ` · ${a.collar.batteryPct} %` : ''}
+          </span>
+        </Link>
+      ) : (
+        t('animal.noCollar')
+      ),
     ],
     [t('adm.animals.createdAt'), formatDate(new Date(a.createdAt))],
   ];
@@ -160,7 +169,15 @@ export function AnimalAdminPage() {
               <div>
                 <dt className="text-sm text-muted">{t('animal.farm')}</dt>
                 <dd className="m-0 font-bold">
-                  {a.farm.name} <span className="font-normal text-muted">· {a.farm.region}</span>
+                  <Link to={`/admin/fermes/${a.farm.id}/carte`} className="underline underline-offset-4">
+                    {a.farm.name}
+                  </Link>{' '}
+                  <span className="font-normal text-muted">· {a.farm.region}</span>
+                  {a.position && (
+                    <span className={`block text-sm ${isAway(a.place) ? 'text-alert' : 'font-normal text-ink-2'}`}>
+                      {placeText(t, a.place)}
+                    </span>
+                  )}
                 </dd>
               </div>
               <div>
@@ -222,6 +239,13 @@ export function AnimalAdminPage() {
               </ul>
             )}
           </section>
+
+          {a.collar && (
+            <section>
+              <h2 className="mb-3 font-display text-lg font-semibold">{t('adm.collars.curves')}</h2>
+              <HealthCharts animalId={a.id} admin />
+            </section>
+          )}
 
           <section>
             <h2 className="mb-3 font-display text-lg font-semibold">{t('health.title')}</h2>

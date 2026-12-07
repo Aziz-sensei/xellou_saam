@@ -76,3 +76,45 @@
     transform: scale(1.06);
   }
 }
+
+/* Carte : pastilles des bêtes (lot 5) — nom toujours écrit à côté de la couleur (règle KISS 2). */
+.xs-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: 700 14px/1 var(--font-sans, system-ui);
+  color: var(--color-ink);
+}
+.xs-pin .xs-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  flex: none;
+}
+.xs-pin .xs-name {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  white-space: nowrap;
+}
+.xs-pin-on .xs-dot {
+  width: 24px;
+  height: 24px;
+  outline: 3px solid var(--color-gold);
+}
+.xs-pin-on .xs-name {
+  background: var(--color-forest);
+  color: #fff;
+}
+.xs-pin:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 999px;
+}

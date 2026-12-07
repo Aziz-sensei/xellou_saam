@@ -6,12 +6,15 @@ import {
   Cake,
   Coins,
   FileText,
+  HeartPulse,
   Home,
+  Map as MapIcon,
   MapPin,
   Nfc,
   Pencil,
   Phone,
   Radio,
+  Search,
   ShieldAlert,
   ShieldCheck,
   User,
@@ -25,6 +28,10 @@ import { AnimalPhoto } from '../../components/AnimalPhoto';
 import { Button, ButtonLink } from '../../components/Button';
 import { AnimalStatePill } from '../../components/Status';
 import { HealthLog } from '../../components/HealthLog';
+import { HealthCharts } from '../../components/HealthCharts';
+import { CollarActions } from '../../components/CollarActions';
+import { isAway, placeText } from '../../lib/geo';
+import { timeAgo } from '../../lib/fleet';
 import { PhotoButton } from '../../components/PhotoButton';
 import { LoadError, Skeleton } from '../../components/LoadState';
 import { Notice } from '../../components/Notice';
@@ -198,7 +205,7 @@ export function AnimalPage() {
                     </ButtonLink>
                   )}
                   {action === 'locate' && (
-                    <ButtonLink to="/eleveur/carte" variant="danger" size="xl">
+                    <ButtonLink to={`/eleveur/carte?bete=${a.id}`} variant="danger" size="xl">
                       <MapPin aria-hidden />
                       {t('actions.locate')}
                     </ButtonLink>
@@ -207,6 +214,43 @@ export function AnimalPage() {
               );
             })}
           </div>
+        </>
+      )}
+
+      {a.collar && (
+        <>
+          <h2 className="section-title">
+            <Search className="size-6 text-forest" aria-hidden />
+            {t('collar.find', { name: a.name })}
+          </h2>
+          <div className="card grid gap-4 p-4 md:p-5">
+            <div className="flex flex-wrap items-center gap-3">
+              <span
+                className={`grid size-11 flex-none place-items-center rounded-[13px] ${
+                  isAway(a.place) ? 'bg-alert-soft text-alert' : 'bg-sage text-forest'
+                }`}
+              >
+                <MapPin className="size-6" aria-hidden />
+              </span>
+              <div className="min-w-0 flex-1">
+                <b className={`block text-xl ${isAway(a.place) ? 'text-alert' : ''}`}>{placeText(t, a.place)}</b>
+                {a.position && (
+                  <span className="text-ink-2">{t('place.seen', { ago: timeAgo(t, a.position.ts) })}</span>
+                )}
+              </div>
+              <ButtonLink to={`/eleveur/carte?bete=${a.id}`} size="sm" className="w-full sm:w-auto">
+                <MapIcon aria-hidden />
+                {t('map.onMap')}
+              </ButtonLink>
+            </div>
+            <CollarActions animalId={a.id} name={a.name} />
+          </div>
+
+          <h2 className="section-title">
+            <HeartPulse className="size-6 text-forest" aria-hidden />
+            {t('vitals.title')}
+          </h2>
+          <HealthCharts animalId={a.id} />
         </>
       )}
 

@@ -237,6 +237,16 @@ async function main() {
     INSERT INTO zones (id, farm_id, name, kind, shape, radius_m, geom)
     VALUES (gen_random_uuid(), ${farm.id}::uuid, 'Pâturage principal', 'allowed', 'circle', 400,
             ST_Buffer(ST_SetSRID(ST_MakePoint(${FARM.lng}, ${FARM.lat}), 4326)::geography, 400))`;
+  // Zone interdite : champ cultivé du voisin, au sud-est du pâturage.
+  {
+    const kx = 111_320 * Math.cos((FARM.lat * Math.PI) / 180);
+    const pt = (dx: number, dy: number) => `${FARM.lng + dx / kx} ${FARM.lat + dy / 110_574}`;
+    const wkt = `POLYGON((${[pt(500, -150), pt(800, -150), pt(800, -500), pt(500, -500), pt(500, -150)].join(', ')}))`;
+    await prisma.$executeRaw`
+      INSERT INTO zones (id, farm_id, name, kind, shape, geom)
+      VALUES (gen_random_uuid(), ${farm.id}::uuid, 'Champ de mil du voisin', 'forbidden', 'polygon',
+              ST_GeomFromText(${wkt}, 4326)::geography)`;
+  }
 
   // ── Bêtes, colliers, associations, mesures
   const telemetry: {
@@ -250,6 +260,7 @@ async function main() {
     ruminationMin: number;
     activity: number;
     batteryPct: number;
+    rssi: number;
   }[] = [];
   const animals = new Map<string, { id: string; deviceId: string; lat: number; lng: number }>();
 
@@ -332,9 +343,13 @@ async function main() {
         ruminationMin: Math.round(rum * 10) / 10,
         activity,
         batteryPct: Math.min(100, battery + Math.round((s / steps) * 6)),
+        rssi: Math.round(-85 - rand() * 25),
       });
     }
-    await prisma.device.update({ where: { id: device.id }, data: { lastSeenAt: lastSeen } });
+    await prisma.device.update({
+      where: { id: device.id },
+      data: { lastSeenAt: lastSeen, rssi: telemetry.at(-1)?.rssi ?? null },
+    });
     animals.set(h.name, { id: animal.id, deviceId: device.id, ...last });
   }
   for (let i = 0; i < telemetry.length; i += 2000) {

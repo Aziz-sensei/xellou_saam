@@ -19,7 +19,8 @@
     "dev:api": "npm run dev -w @xellou/api",
     "test:e2e": "npm run test:e2e -w @xellou/api",
     "db:migrate": "npm run db:migrate -w @xellou/api",
-    "db:seed": "npm run db:seed -w @xellou/api"
+    "db:seed": "npm run db:seed -w @xellou/api",
+    "sim": "npm run sim -w @xellou/api --"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
