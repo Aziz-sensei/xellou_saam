@@ -166,7 +166,7 @@ export function LoginPage() {
     <div className="grid min-h-dvh place-items-center px-[18px] py-7 text-base">
       <div className="grid w-full max-w-[520px] gap-5">
         <div className="flex items-center gap-3">
-          <Logo size={52} />
+          <Logo size={64} label="" />
           <div>
             <b className="block font-display text-2xl leading-none font-bold">
               {t('app.name')}

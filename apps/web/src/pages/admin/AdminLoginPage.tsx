@@ -163,7 +163,7 @@ export function AdminLoginPage() {
         className={`grid w-full gap-5 ${step.kind === 'enroll' ? 'max-w-[560px]' : 'max-w-[420px]'}`}
       >
         <div className="flex items-center gap-3">
-          <Logo size={44} />
+          <Logo size={56} label="" />
           <div>
             <b className="block font-display text-lg leading-none font-bold">
               {t('app.name')}

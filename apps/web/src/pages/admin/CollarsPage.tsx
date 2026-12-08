@@ -157,7 +157,7 @@ export function CollarsPage() {
                   </td>
                   <td className="px-4 py-2.5">
                     <div className="flex flex-wrap gap-1.5">
-                      <DeviceStateMini device={d} />
+                      <DeviceStateMini device={d} quiet />
                       <IssuePills issues={d.issues} />
                     </div>
                   </td>

@@ -266,9 +266,11 @@ export function SubscriptionsPage() {
                     {p.reference && <div className="font-mono text-xs text-muted">{p.reference}</div>}
                   </td>
                   <td className="px-4 py-3">
-                    <Pill tone={p.status === 'confirmed' ? 'ok' : p.status === 'failed' ? 'alert' : p.status === 'pending' ? 'watch' : 'off'}>
-                      {t(`adm.subs.payStatus.${p.status}`)}
-                    </Pill>
+                    {p.status !== 'confirmed' && (
+                      <Pill tone={p.status === 'failed' ? 'alert' : p.status === 'pending' ? 'watch' : 'off'}>
+                        {t(`adm.subs.payStatus.${p.status}`)}
+                      </Pill>
+                    )}
                     {p.failureReason && <div className="text-xs text-muted">{p.failureReason}</div>}
                   </td>
                   <td className="px-4 py-3 text-muted tabular-nums">{formatDate(new Date(p.confirmedAt ?? p.createdAt))}</td>

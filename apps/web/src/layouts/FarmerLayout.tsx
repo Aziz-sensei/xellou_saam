@@ -63,7 +63,7 @@ function FarmerShell() {
     <div className="min-h-dvh text-base md:grid md:grid-cols-[248px_1fr]">
       <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-surface px-4 py-[22px] md:flex">
         <div className="flex items-center gap-3 px-1.5 pb-6">
-          <Logo />
+          <Logo size={52} label="" />
           <div>
             <b className="block font-display text-xl leading-none font-bold tracking-[0.06em] uppercase">
               {t('app.name')}

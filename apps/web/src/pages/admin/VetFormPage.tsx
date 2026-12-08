@@ -1,7 +1,13 @@
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { MapPin, Plus, Save, Trash2 } from 'lucide-react';
+import {
+  ArrowRight,
+  MapPin,
+  Plus,
+  Save,
+  Trash2,
+} from 'lucide-react';
 import { formatSenegalPhone, VET_RULES, type LatLng, type VetSlot } from '@xellou/shared';
 import { AdminField, AdminHeader, adminInput, Pill } from '../../components/AdminUi';
 import { Button } from '../../components/Button';
@@ -229,7 +235,7 @@ function VetForm({ vet }: { vet?: Vet & { contacts: number } }) {
                           ))}
                         </select>
                         <input type="time" className={`${inline} w-full`} value={s.opens} onChange={(e) => setSlot(i, { opens: e.target.value })} aria-label={t('adm.vets.opens')} />
-                        <span aria-hidden className="hidden sm:inline">→</span>
+                        <ArrowRight aria-hidden className="hidden size-5 flex-none text-muted sm:block" />
                         <input type="time" className={`${inline} w-full`} value={s.closes} onChange={(e) => setSlot(i, { closes: e.target.value })} aria-label={t('adm.vets.closes')} aria-invalid={!!slotError(i)} />
                         <Button size="sm" variant="dangerOutline" onClick={() => setSlots((x) => x.filter((_, j) => j !== i))} aria-label={t('adm.vets.removeSlot')}>
                           <Trash2 aria-hidden />

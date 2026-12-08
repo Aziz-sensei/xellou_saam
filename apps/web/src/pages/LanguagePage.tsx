@@ -25,7 +25,7 @@ export function LanguagePage() {
     <div className="grid min-h-dvh place-items-center px-[18px] py-7 text-base">
       <div className="grid w-full max-w-[640px] gap-3.5 text-center">
         <span className="mx-auto">
-          <Logo size={64} />
+          <Logo size={150} />
         </span>
         <h1 className="font-display text-3xl font-bold">{t('language.title')}</h1>
         <p className="mb-1.5 text-ink-2">{t('language.hint')}</p>
@@ -45,7 +45,7 @@ export function LanguagePage() {
               }}
             >
               {l.name}
-              <small className="block text-sm font-normal text-muted">{SUBTITLE[l.code]}</small>
+              <small className="block font-sans text-sm font-normal text-muted">{SUBTITLE[l.code]}</small>
             </button>
             <button
               type="button"

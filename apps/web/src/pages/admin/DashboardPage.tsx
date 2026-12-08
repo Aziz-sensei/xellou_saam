@@ -18,7 +18,7 @@ import { useLiveReload } from '../../lib/realtime';
 import { useSettings } from '../../lib/settings';
 import { timeAgo } from '../../lib/fleet';
 import type { AlertCounts, AlertItem } from '../../lib/alerts';
-import { AlertIcon, SeverityPill } from './AlertsPage';
+import { AlertIcon } from './AlertsPage';
 import { useDocumentTitle } from '../../lib/useDocumentTitle';
 
 interface Dashboard {
@@ -127,9 +127,6 @@ export function DashboardPage() {
                     <span className="block truncate text-sm text-ink-2">
                       {[a.animal?.name, a.farm.name, a.farm.region].filter(Boolean).join(' · ')}
                     </span>
-                  </span>
-                  <span className="hidden sm:inline">
-                    <SeverityPill severity={a.severity} />
                   </span>
                   <span className="w-20 text-right text-sm whitespace-nowrap text-muted tabular-nums">{timeAgo(t, a.raisedAt)}</span>
                 </Link>

@@ -1,6 +1,12 @@
 import { type FormEvent, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, ChevronDown, Save } from 'lucide-react';
+import {
+  Check,
+  ChevronDown,
+  Mars,
+  Save,
+  Venus,
+} from 'lucide-react';
 import { BREEDS, SEXES, SPECIES, type Sex, type Species } from '@xellou/shared';
 import { Button } from './Button';
 import { Notice } from './Notice';
@@ -196,9 +202,7 @@ export function AnimalForm({
         <div className="grid grid-cols-2 gap-3">
           {SEXES.map((s) => (
             <Choice key={s} on={sex === s} onClick={() => setSex(s)}>
-              <span className="text-2xl" aria-hidden>
-                {s === 'female' ? '♀' : '♂'}
-              </span>
+              {s === 'female' ? <Venus className="size-7" aria-hidden /> : <Mars className="size-7" aria-hidden />}
               {t(`sex.${s}`)}
             </Choice>
           ))}

@@ -67,7 +67,7 @@ export function AdminLayout() {
     <div className="min-h-dvh text-sm lg:grid lg:grid-cols-[248px_1fr] print:block">
       <aside className="print:hidden sticky top-0 hidden h-dvh flex-col border-r border-line bg-surface px-3.5 py-[22px] lg:flex">
         <div className="flex items-center gap-3 px-1.5 pb-6">
-          <Logo />
+          <Logo size={52} label="" />
           <div>
             <b className="block font-display text-xl leading-none font-bold tracking-[0.06em] uppercase">
               {t('app.name')}

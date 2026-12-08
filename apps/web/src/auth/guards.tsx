@@ -10,8 +10,8 @@ function Splash() {
       role="status"
       aria-label="Chargement"
     >
-      <span className="animate-pulse">
-        <Logo size={64} />
+      <span>
+        <Logo size={120} />
       </span>
     </div>
   );

@@ -72,14 +72,14 @@ export function VerifyPage() {
     <div className="grid min-h-dvh justify-items-center px-[18px] py-7 text-base">
       <div className="grid w-full max-w-[560px] content-start gap-5">
         <div className="flex items-center gap-3">
-          <Logo size={48} />
+          <Logo size={56} label="" />
           <div>
             <b className="block font-display text-2xl">{t('verify.title')}</b>
             <span className="text-ink-2">Xellou Sam</span>
           </div>
         </div>
 
-        {state.kind === 'loading' && <div className="card h-48 animate-pulse" aria-busy />}
+        {state.kind === 'loading' && <div className="card h-48" aria-busy />}
 
         {verdict && (
           <section className={`grid justify-items-center gap-3 rounded-lg border-2 p-6 text-center ${verdict.cls}`} aria-live="polite">

@@ -10,7 +10,6 @@ import {
   FlaskConical,
   Handshake,
   Hourglass,
-  Loader,
   RotateCcw,
   Smartphone,
   X,
@@ -268,7 +267,7 @@ export function PurchasePage() {
             <section className="card grid gap-4 border-2 border-info p-5 md:p-6" aria-live="polite">
               <div className="flex flex-wrap items-center gap-4">
                 <span className="grid flex-none place-items-center text-info">
-                  <Loader className="size-8 animate-spin" aria-hidden />
+                  <Hourglass className="size-8" aria-hidden />
                 </span>
                 <div className="min-w-[12rem] flex-1">
                   <h3 className="text-lg font-bold">{t('pay.validate', { provider: providerName(current.provider) })}</h3>

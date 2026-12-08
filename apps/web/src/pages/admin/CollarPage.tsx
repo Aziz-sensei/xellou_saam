@@ -1,7 +1,20 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Box, Link2, Link2Off, Lightbulb, Pencil, Power, PowerOff, Search, Trash2, Volume2, Wrench } from 'lucide-react';
+import {
+  ArrowRight,
+  Box,
+  Lightbulb,
+  Link2,
+  Link2Off,
+  Pencil,
+  Power,
+  PowerOff,
+  Search,
+  Trash2,
+  Volume2,
+  Wrench,
+} from 'lucide-react';
 import { formatDate, formatTime } from '@xellou/shared';
 import { AdminHeader, adminInput, Modal, Pill } from '../../components/AdminUi';
 import { Button } from '../../components/Button';
@@ -245,7 +258,7 @@ export function CollarPage() {
                   </Link>
                   <span className="text-muted">{h.farmName}</span>
                   <span className="ml-auto text-sm tabular-nums text-ink-2">
-                    {formatDate(new Date(h.startedAt))} → {h.endedAt ? formatDate(new Date(h.endedAt)) : t('adm.collars.present')}
+                    {formatDate(new Date(h.startedAt))} <ArrowRight className="inline size-4 align-[-2px]" aria-hidden /><span className="sr-only">→</span> {h.endedAt ? formatDate(new Date(h.endedAt)) : t('adm.collars.present')}
                   </span>
                 </li>
               ))}

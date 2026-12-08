@@ -76,6 +76,7 @@
   --color-om: #e8590c;
 
   /* Arrondis : petits et volontaires. Seule la boucle est vraiment arrondie. */
+  --radius-xs: 2px; /* élément collé dans un cadre : 6 − bordure − marge */
   --radius-sm: 3px;
   --radius: 4px;
   --radius-md: 4px;
@@ -166,12 +167,6 @@
   }
 }
 
-@keyframes beat {
-  50% {
-    transform: scale(1.06);
-  }
-}
-
 /* Carte : pastilles des bêtes — nom toujours écrit à côté de la couleur (règle KISS 2). */
 .xs-pin {
   display: inline-flex;
@@ -209,6 +204,20 @@
 .xs-pin:focus-visible {
   outline: 3px solid var(--color-ink);
   outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Contrôles de la carte : plats comme le reste (petit arrondi, trait d'encre, pas d'ombre). */
+.xs-map .maplibregl-ctrl-group {
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+.xs-map .maplibregl-ctrl-group button + button {
+  border-top-color: var(--color-line);
+}
+.xs-map .maplibregl-ctrl-attrib.maplibregl-compact,
+.xs-map .maplibregl-ctrl-attrib-button {
   border-radius: var(--radius-sm);
 }
 

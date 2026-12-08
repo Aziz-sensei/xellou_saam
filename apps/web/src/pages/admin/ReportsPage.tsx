@@ -97,14 +97,14 @@ export function ReportsPage() {
   return (
     <>
       <AdminHeader title={t('admin.reports')}>
-        <div role="group" aria-label={t('adm.reports.period')} className="flex rounded-xl border-2 border-line bg-surface p-0.5 print:hidden">
+        <div role="group" aria-label={t('adm.reports.period')} className="flex rounded-lg border-2 border-field bg-surface p-0.5 print:hidden">
           {REPORT_PERIODS.map((p) => (
             <button
               key={p}
               type="button"
               aria-pressed={p === period}
               onClick={() => set('periode', p)}
-              className={`min-h-10 rounded-lg px-3 text-sm font-bold ${p === period ? 'bg-forest text-white' : 'text-ink-2 hover:text-ink'}`}
+              className={`min-h-10 rounded-xs px-3 text-sm font-bold ${p === period ? 'bg-forest text-white' : 'text-ink-2 hover:text-ink'}`}
             >
               {t(`adm.reports.periods.${p}`)}
             </button>
@@ -328,7 +328,7 @@ function FinanceTab({ period }: { period: ReportPeriod }) {
               </td>
               <td className={`${td} text-right font-bold tabular-nums`}>{formatFcfa(p.amountFcfa)}</td>
               <td className={td}>
-                <Pill tone={STATUS_TONE[p.status]}>{t(`adm.reports.payStatus.${p.status}`)}</Pill>
+                {p.status !== 'confirmed' && <Pill tone={STATUS_TONE[p.status]}>{t(`adm.reports.payStatus.${p.status}`)}</Pill>}
               </td>
             </tr>
           ))}
@@ -505,7 +505,7 @@ function EquipmentTab({ period }: { period: ReportPeriod }) {
             <td className={td}>
               <div className="flex flex-wrap gap-1">
                 {d.issues.length === 0
-                  ? d.state === 'active' && <Pill tone="ok">{t('adm.reports.eq.ok')}</Pill>
+                  ? null
                   : d.issues.map((i) => (
                       <Pill key={i} tone={i === 'strap_cut' || i === 'clasp_forced' ? 'alert' : i === 'low_battery' ? 'watch' : 'off'}>
                         {t(`deviceIssue.${i}`)}

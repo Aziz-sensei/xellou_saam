@@ -2,6 +2,7 @@ import { type FormEvent, type ReactNode, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
+  ArrowRight,
   Check,
   Download,
   Globe,
@@ -13,7 +14,6 @@ import {
   Plus,
   Radio,
   RotateCcw,
-  ShieldCheck,
   SlidersHorizontal,
   Users,
   Wallet,
@@ -403,13 +403,8 @@ function TeamTab({ manager, selfId }: { manager: boolean; selfId: string }) {
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex flex-wrap gap-1">
-                        {u.status === 'active' ? <Pill tone="ok">{t('adm.team.active')}</Pill> : <Pill tone="alert">{t('adm.team.suspended')}</Pill>}
-                        {u.mfaEnabled ? (
-                          <Pill tone="ok">
-                            <ShieldCheck className="size-3.5" aria-hidden />
-                            {t('adm.team.mfaOn')}
-                          </Pill>
-                        ) : (
+                        {u.status !== 'active' && <Pill tone="alert">{t('adm.team.suspended')}</Pill>}
+                        {u.mfaEnabled ? null : (
                           <Pill tone="watch">
                             <KeyRound className="size-3.5" aria-hidden />
                             {t('adm.team.mfaOff')}
@@ -753,7 +748,7 @@ function AuditData({ data }: { data: unknown }) {
             <span className="text-muted">{t(`adm.settings.key.${k}`, { defaultValue: k })} : </span>
             {change ? (
               <>
-                {show(change.from)} → <b>{show(change.to)}</b>
+                {show(change.from)} <ArrowRight className="inline size-4 align-[-2px]" aria-hidden /><span className="sr-only">→</span> <b>{show(change.to)}</b>
               </>
             ) : (
               show(v)

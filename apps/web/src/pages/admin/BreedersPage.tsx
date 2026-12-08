@@ -111,9 +111,7 @@ export function BreedersPage() {
                     {LANGUAGES.find((l) => l.code === b.language)?.name}
                   </td>
                   <td className="px-4 py-3">
-                    <Pill tone={b.status === 'active' ? 'ok' : 'alert'}>
-                      {t(`adm.breeders.${b.status}`)}
-                    </Pill>
+                    {b.status !== 'active' && <Pill tone="alert">{t(`adm.breeders.${b.status}`)}</Pill>}
                   </td>
                   <td className="px-4 py-3 text-muted tabular-nums">
                     {formatDate(new Date(b.createdAt))}

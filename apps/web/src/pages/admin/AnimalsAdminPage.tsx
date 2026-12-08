@@ -162,20 +162,12 @@ export function AnimalsAdminPage() {
                     <StateMini status={a.status} noCollar={!a.collar} />
                   </td>
                   <td className="px-4 py-2.5">
-                    <Pill
-                      tone={
-                        a.lifeStatus === 'active'
-                          ? 'ok'
-                          : a.lifeStatus === 'stolen'
-                            ? 'alert'
-                            : 'off'
-                      }
-                    >
-                      {a.lifeStatus === 'stolen' && (
-                        <ShieldAlert className="size-3.5" aria-hidden />
-                      )}
-                      {t(`life.${a.lifeStatus}`, { context: a.sex })}
-                    </Pill>
+                    {a.lifeStatus !== 'active' && (
+                      <Pill tone={a.lifeStatus === 'stolen' ? 'alert' : 'off'}>
+                        {a.lifeStatus === 'stolen' && <ShieldAlert className="size-3.5" aria-hidden />}
+                        {t(`life.${a.lifeStatus}`, { context: a.sex })}
+                      </Pill>
+                    )}
                   </td>
                   <td className="px-4 py-2.5 tabular-nums">
                     {a.collar ? (

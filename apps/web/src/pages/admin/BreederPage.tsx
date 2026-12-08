@@ -138,9 +138,9 @@ export function BreederPage() {
         title={
           <span className="flex flex-wrap items-center gap-3">
             {b.fullName}
-            <Pill tone={b.status === 'active' ? 'ok' : 'alert'}>
-              {t(`adm.breeders.${b.status}`)}
-            </Pill>
+            {b.status !== 'active' && (
+              <Pill tone="alert">{t(`adm.breeders.${b.status}`)}</Pill>
+            )}
           </span>
         }
       >

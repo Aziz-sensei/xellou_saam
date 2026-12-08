@@ -89,10 +89,9 @@ export function AnimalAdminPage() {
         title={
           <span className="flex flex-wrap items-center gap-3">
             {a.name}
-            <Pill tone={a.lifeStatus === 'active' ? 'ok' : stolen ? 'alert' : 'off'}>
-              {stolen && <ShieldAlert className="size-3.5" aria-hidden />}
-              {t(`life.${a.lifeStatus}`, { context: a.sex })}
-            </Pill>
+            {a.lifeStatus !== 'active' && !stolen && (
+              <Pill tone="off">{t(`life.${a.lifeStatus}`, { context: a.sex })}</Pill>
+            )}
           </span>
         }
       >

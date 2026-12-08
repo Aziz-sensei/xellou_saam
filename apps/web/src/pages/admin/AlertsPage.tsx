@@ -77,7 +77,9 @@ export function SeverityPill({ severity }: { severity: AlertSeverity }) {
 
 function StatusPill({ status }: { status: AlertItem['status'] }) {
   const { t } = useTranslation();
-  const tone = status === 'new' ? 'alert' : status === 'in_progress' ? 'watch' : status === 'resolved' ? 'ok' : 'off';
+  // « Nouvelle » est l'état par défaut d'une alerte ouverte : seule la prise en charge ou la clôture mérite une étiquette.
+  if (status === 'new') return null;
+  const tone = status === 'in_progress' ? 'watch' : status === 'resolved' ? 'ok' : 'off';
   return <Pill tone={tone}>{t(`adm.alerts.status.${status}`)}</Pill>;
 }
 
