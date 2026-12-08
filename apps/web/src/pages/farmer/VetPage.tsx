@@ -115,15 +115,15 @@ export function VetPage() {
   const card = (v: NearbyVet) => (
     <li key={v.id} className="card grid gap-4 p-4 md:p-5">
       <div className="flex items-start gap-4">
-        <span className="grid size-14 flex-none place-items-center rounded-2xl bg-info-soft font-display text-xl font-semibold text-info md:size-16 md:text-2xl">
+        <span className="grid size-14 flex-none place-items-center rounded-lg bg-info-soft font-display text-xl font-bold text-info md:size-16 md:text-2xl">
           {initials(v.fullName)}
         </span>
         <div className="min-w-0">
-          <h3 className="text-[21px] leading-tight font-bold">{v.fullName}</h3>
+          <h3 className="text-lg leading-tight font-bold">{v.fullName}</h3>
           <p className="m-0 text-ink-2">{v.clinic}</p>
-          <div className="mt-2 flex flex-wrap gap-1.5 text-[15px] font-bold">
+          <div className="mt-2 flex flex-wrap gap-1.5 text-sm font-bold">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 ${
                 v.available ? 'bg-ok-soft text-ok' : 'bg-off-soft text-off'
               }`}
             >
@@ -131,18 +131,18 @@ export function VetPage() {
               {availabilityText(t, v.availability)}
             </span>
             {v.distanceKm !== null && (
-              <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 ${v.covers ? 'bg-info-soft text-info' : 'bg-watch-soft text-watch'}`}>
+              <span className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 ${v.covers ? 'bg-info-soft text-info' : 'bg-watch-soft text-watch'}`}>
                 <Navigation className="size-4" aria-hidden />
                 {t('vets.at', { km: km(v.distanceKm) })}
                 {!v.covers && ` · ${t('vets.far')}`}
               </span>
             )}
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-info-soft px-3 py-1 text-info">
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-info-soft px-3 py-1 text-info">
               <Languages className="size-4" aria-hidden />
               {languagesText(t, v.languages)}
             </span>
           </div>
-          <p className="mt-2 mb-0 flex flex-wrap gap-x-3 text-[15px] text-ink-2">
+          <p className="mt-2 mb-0 flex flex-wrap gap-x-3 text-sm text-ink-2">
             {v.rating !== null && (
               <span className="inline-flex items-center gap-1">
                 <Star className="size-4 fill-gold text-gold" aria-hidden />
@@ -188,13 +188,14 @@ export function VetPage() {
   return (
     <FarmerPage title={t('nav.vet')} say={say}>
       {sick && (
-        <section className="mb-5 flex flex-wrap items-center gap-4 rounded-[20px] border-2 border-alert-line bg-surface p-4 shadow-[var(--shadow-card)]">
+        <section className="mb-5 flex flex-wrap items-center gap-4 rounded-lg border-2 border-alert-line bg-surface p-4">
           <AnimalPhoto
             species={sick.species}
             status={sick.status}
             size={64}
             name={sick.name}
             photoUrl={sick.photoUrl}
+            collar={sick.collar?.serial}
           />
           <div className="min-w-[10rem] flex-1">
             <h2 className="text-xl font-bold">{t('vets.for', { name: sick.name })}</h2>
@@ -206,7 +207,7 @@ export function VetPage() {
             type="button"
             aria-pressed={share}
             onClick={() => setShare((s) => !s)}
-            className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 font-bold sm:w-auto ${
+            className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg px-4 font-bold sm:w-auto ${
               share ? 'bg-ok-soft text-ok' : 'bg-off-soft text-off'
             }`}
           >

@@ -19,14 +19,14 @@ export const STATUS_META: Record<
     icon: CircleAlert,
     pill: 'bg-watch-soft text-watch',
     ring: 'ring-watch-ring',
-    badge: 'bg-[#d98512]',
+    badge: 'bg-watch-ring',
   },
   alert: { icon: Siren, pill: 'bg-alert-soft text-alert', ring: 'ring-alert', badge: 'bg-alert' },
   off: {
     icon: WifiOff,
     pill: 'bg-off-soft text-off',
-    ring: 'ring-[#a9b0ac]',
-    badge: 'bg-[#8c948f]',
+    ring: 'ring-line',
+    badge: 'bg-off',
   },
 };
 
@@ -35,7 +35,7 @@ export function StatusPill({ status, label }: { status: AnimalStatus; label?: st
   const { icon: Icon, pill } = STATUS_META[status];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full py-1.5 pr-3.5 pl-2.5 text-base font-bold ${pill}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md py-1 pr-3 pl-2 text-base font-bold ${pill}`}
     >
       <Icon className="size-5" aria-hidden />
       {label ?? t(`status.${status}`)}
@@ -47,7 +47,7 @@ export function StatusPill({ status, label }: { status: AnimalStatus; label?: st
 export function StolenPill({ sex }: { sex: 'male' | 'female' }) {
   const { t } = useTranslation();
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-alert py-1.5 pr-3.5 pl-2.5 text-base font-bold text-white uppercase">
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-alert py-1 pr-3 pl-2 text-base font-bold tracking-wide text-white uppercase">
       <ShieldAlert className="size-5" aria-hidden />
       {t('life.stolen', { context: sex })}
     </span>

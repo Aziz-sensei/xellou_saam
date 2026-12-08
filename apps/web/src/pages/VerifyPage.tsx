@@ -8,6 +8,7 @@ import { Button } from '../components/Button';
 import { ListenButton } from '../components/ListenButton';
 import { api } from '../lib/api';
 import type { PassportCheck } from '../lib/transfers';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 type State = { kind: 'idle' } | { kind: 'loading' } | { kind: 'found'; p: PassportCheck } | { kind: 'unknown' } | { kind: 'error' };
 
@@ -18,6 +19,7 @@ type State = { kind: 'idle' } | { kind: 'loading' } | { kind: 'found'; p: Passpo
 export function VerifyPage() {
   const { code = '' } = useParams();
   const { t } = useTranslation();
+  useDocumentTitle(t('verify.title'));
   const navigate = useNavigate();
   const [typed, setTyped] = useState(code ? formatPassportCode(code) : '');
   const [state, setState] = useState<State>({ kind: 'idle' });
@@ -67,22 +69,22 @@ export function VerifyPage() {
   }
 
   return (
-    <div className="grid min-h-dvh justify-items-center bg-[radial-gradient(ellipse_at_top,#E5EEE7,var(--color-canvas)_60%)] px-[18px] py-7 text-[17px]">
+    <div className="grid min-h-dvh justify-items-center px-[18px] py-7 text-base">
       <div className="grid w-full max-w-[560px] content-start gap-5">
         <div className="flex items-center gap-3">
-          <Logo size={48} />
+          <Logo size={56} label="" />
           <div>
             <b className="block font-display text-2xl">{t('verify.title')}</b>
             <span className="text-ink-2">Xellou Sam</span>
           </div>
         </div>
 
-        {state.kind === 'loading' && <div className="card h-48 animate-pulse" aria-busy />}
+        {state.kind === 'loading' && <div className="card h-48" aria-busy />}
 
         {verdict && (
-          <section className={`grid justify-items-center gap-3 rounded-3xl border-2 p-6 text-center ${verdict.cls}`} aria-live="polite">
+          <section className={`grid justify-items-center gap-3 rounded-lg border-2 p-6 text-center ${verdict.cls}`} aria-live="polite">
             <verdict.Icon className="size-20" aria-hidden />
-            <h1 className="font-display text-[32px] leading-tight font-semibold">{verdict.title}</h1>
+            <h1 className="font-display text-3xl leading-tight font-bold">{verdict.title}</h1>
             {verdict.detail && <p className="m-0 text-lg text-ink">{verdict.detail}</p>}
             <ListenButton text={[verdict.title, verdict.detail].filter(Boolean).join('. ')} compact />
           </section>
@@ -90,7 +92,7 @@ export function VerifyPage() {
 
         {state.kind === 'found' && (
           <section className="card grid gap-3 p-5">
-            <h2 className="font-display text-[26px] font-semibold">{state.p.name}</h2>
+            <h2 className="font-display text-2xl font-bold">{state.p.name}</h2>
             <p className="m-0 text-lg text-ink-2">
               {[t(`species.${state.p.species}`), state.p.breed, t(`sex.${state.p.sex}`), state.p.birthYear ? t('verify.born', { year: state.p.birthYear, context: state.p.sex === 'female' ? 'female' : undefined }) : null]
                 .filter(Boolean)
@@ -114,7 +116,7 @@ export function VerifyPage() {
                 <dd className="m-0 text-lg font-bold">{state.p.collar ? t('verify.collarYes') : t('animal.noCollar')}</dd>
               </div>
             </dl>
-            <p className="m-0 text-[15px] text-muted">{t('verify.privacy')}</p>
+            <p className="m-0 text-sm text-muted">{t('verify.privacy')}</p>
           </section>
         )}
 
@@ -130,7 +132,7 @@ export function VerifyPage() {
             onChange={(e) => setTyped(e.target.value.toUpperCase().slice(0, 16))}
             placeholder="3F9A C21B 7D04"
             autoComplete="off"
-            className="min-h-[60px] rounded-2xl border-2 border-line bg-surface px-4 text-[24px] font-bold tracking-wider tabular-nums outline-none focus:border-emerald"
+            className="min-h-[60px] w-full min-w-0 rounded-lg border-2 border-field bg-surface px-4 text-2xl font-bold tracking-wider tabular-nums outline-none focus:border-ink"
           />
           <Button type="submit" variant="ok" size="xl" full>
             <Search aria-hidden />

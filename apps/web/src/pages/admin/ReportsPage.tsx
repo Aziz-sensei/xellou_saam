@@ -97,14 +97,14 @@ export function ReportsPage() {
   return (
     <>
       <AdminHeader title={t('admin.reports')}>
-        <div role="group" aria-label={t('adm.reports.period')} className="flex rounded-xl border-2 border-line bg-surface p-0.5 print:hidden">
+        <div role="group" aria-label={t('adm.reports.period')} className="flex rounded-lg border-2 border-field bg-surface p-0.5 print:hidden">
           {REPORT_PERIODS.map((p) => (
             <button
               key={p}
               type="button"
               aria-pressed={p === period}
               onClick={() => set('periode', p)}
-              className={`min-h-10 rounded-[10px] px-3 text-[15px] font-bold ${p === period ? 'bg-forest text-white' : 'text-ink-2 hover:text-ink'}`}
+              className={`min-h-10 rounded-xs px-3 text-sm font-bold ${p === period ? 'bg-forest text-white' : 'text-ink-2 hover:text-ink'}`}
             >
               {t(`adm.reports.periods.${p}`)}
             </button>
@@ -160,29 +160,25 @@ export function ReportsPage() {
 
 // ───────────── Éléments communs ─────────────
 
-function Kpi({ icon: Icon, label, value, hint, tone }: { icon: LucideIcon; label: string; value: ReactNode; hint?: ReactNode; tone: string }) {
+/** Un chiffre de la bande d'indicateurs (l'icône n'est plus dessinée : le libellé suffit). */
+function Kpi({ label, value, hint }: { icon: LucideIcon; label: string; value: ReactNode; hint?: ReactNode; tone: string }) {
   return (
-    <div className="card flex items-center gap-3 p-4">
-      <span className={`grid size-12 shrink-0 place-items-center rounded-2xl ${tone}`}>
-        <Icon className="size-6" aria-hidden />
-      </span>
-      <div className="min-w-0">
-        <b className="block font-display text-2xl tabular-nums">{value}</b>
-        <div className="text-sm text-ink-2">{label}</div>
-        {hint && <div className="text-[13px] text-muted">{hint}</div>}
-      </div>
+    <div className="min-w-0 py-4 xl:border-r xl:border-line xl:px-5 xl:first:pl-0 xl:last:border-r-0">
+      <b className="block font-display text-3xl leading-none tabular-nums">{value}</b>
+      <div className="mt-1 text-sm font-bold">{label}</div>
+      {hint && <div className="text-sm text-muted">{hint}</div>}
     </div>
   );
 }
 
 function Kpis({ children }: { children: ReactNode }) {
-  return <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{children}</div>;
+  return <div className="grid grid-cols-2 gap-x-4 border-y border-line xl:grid-cols-4">{children}</div>;
 }
 
 function Panel({ title, children, className = '' }: { title: string; children: ReactNode; className?: string }) {
   return (
-    <section className={`card p-4 ${className}`}>
-      <h2 className="mb-3 font-display text-lg font-semibold">{title}</h2>
+    <section className={`break-inside-avoid border-t-2 border-ink pt-3 ${className}`}>
+      <h2 className="mb-3 font-display text-xl font-bold tracking-[0.04em] uppercase">{title}</h2>
       {children}
     </section>
   );
@@ -196,16 +192,16 @@ function HBars({ rows, format = String }: { rows: { key: string; label: string; 
   return (
     <ul className="m-0 grid list-none gap-2.5 p-0">
       {rows.map((r) => (
-        <li key={r.key} className="grid grid-cols-[minmax(0,14rem)_minmax(3rem,1fr)_auto] items-center gap-3 text-[15px]">
+        <li key={r.key} className="grid grid-cols-[minmax(0,14rem)_minmax(3rem,1fr)_auto] items-center gap-3 text-sm">
           <span className="min-w-0">
             <span className="block truncate" title={r.label}>
               {r.label}
             </span>
-            {r.hint && <span className="block text-[13px] text-muted">{r.hint}</span>}
+            {r.hint && <span className="block text-xs text-muted">{r.hint}</span>}
           </span>
-          <span className="h-2.5 rounded-full bg-line-2" aria-hidden>
+          <span className="h-2.5 rounded-sm bg-line-2" aria-hidden>
             <span
-              className="block h-full rounded-full"
+              className="block h-full rounded-sm"
               style={{ width: `${(r.value / max) * 100}%`, background: r.color ?? 'var(--color-emerald)', minWidth: r.value ? 4 : 0 }}
             />
           </span>
@@ -221,8 +217,8 @@ function HBars({ rows, format = String }: { rows: { key: string; label: string; 
 function Table({ head, children, minWidth = 760 }: { head: { label: string; right?: boolean }[]; children: ReactNode; minWidth?: number }) {
   return (
     <div className="card overflow-x-auto">
-      <table className="w-full border-collapse text-left text-[15px]" style={{ minWidth }}>
-        <thead className="border-b border-line text-[13px] text-muted uppercase">
+      <table className="w-full border-collapse text-left text-sm" style={{ minWidth }}>
+        <thead className="border-b border-line text-xs text-muted uppercase">
           <tr>
             {head.map((h) => (
               <th key={h.label} className={`px-4 py-3 font-bold ${h.right ? 'text-right' : ''}`}>
@@ -279,7 +275,7 @@ function FinanceTab({ period }: { period: ReportPeriod }) {
         <Kpi icon={ShieldAlert} tone="bg-info-soft text-info" label={t('adm.reports.fin.success')} value={pct(kpis.successRatePct)} hint={t('adm.reports.fin.failed', { count: kpis.failedCount })} />
       </Kpis>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-[2fr_1fr]">
+      <div className="mt-8 grid gap-x-10 gap-y-8 xl:grid-cols-[2fr_1fr]">
         <Panel title={t(`adm.reports.fin.chart.${period}`)}>
           <BarChart bars={bars} format={(v) => (v >= 1000 ? `${Math.round(v / 1000)} k` : String(v))} label={t(`adm.reports.fin.chart.${period}`)} height={220} />
         </Panel>
@@ -332,7 +328,7 @@ function FinanceTab({ period }: { period: ReportPeriod }) {
               </td>
               <td className={`${td} text-right font-bold tabular-nums`}>{formatFcfa(p.amountFcfa)}</td>
               <td className={td}>
-                <Pill tone={STATUS_TONE[p.status]}>{t(`adm.reports.payStatus.${p.status}`)}</Pill>
+                {p.status !== 'confirmed' && <Pill tone={STATUS_TONE[p.status]}>{t(`adm.reports.payStatus.${p.status}`)}</Pill>}
               </td>
             </tr>
           ))}
@@ -370,7 +366,7 @@ function HealthTab({ period }: { period: ReportPeriod }) {
         <Kpi icon={Syringe} tone="bg-gold-soft text-gold" label={t('adm.reports.health.overdueCare')} value={kpis.overdueCare} hint={t('adm.reports.health.overdueCareHint')} />
       </Kpis>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-[2fr_1fr]">
+      <div className="mt-8 grid gap-x-10 gap-y-8 xl:grid-cols-[2fr_1fr]">
         <Panel title={t(`adm.reports.health.chart.${period}`)}>
           <BarChart bars={bars} color="var(--color-forest)" format={String} label={t(`adm.reports.health.chart.${period}`)} height={220} />
         </Panel>
@@ -384,7 +380,7 @@ function HealthTab({ period }: { period: ReportPeriod }) {
               hint: resolutionMinBySeverity[s] === null ? undefined : t('adm.reports.health.closedIn', { delay: formatDuration(resolutionMinBySeverity[s]) }),
             }))}
           />
-          <p className="mt-3 mb-0 text-[13px] text-muted">{t('adm.reports.health.severityHint')}</p>
+          <p className="mt-3 mb-0 text-xs text-muted">{t('adm.reports.health.severityHint')}</p>
         </Panel>
       </div>
 
@@ -460,7 +456,7 @@ function EquipmentTab({ period }: { period: ReportPeriod }) {
         <Kpi icon={ShieldAlert} tone="bg-info-soft text-info" label={t('adm.reports.eq.ack')} value={pct(kpis.commandAckPct)} hint={t('adm.reports.eq.ackHint')} />
       </Kpis>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+      <div className="mt-8 grid gap-x-10 gap-y-8 lg:grid-cols-3">
         <Panel title={t('adm.reports.eq.byState')}>
           <HBars rows={DEVICE_STATES.map((s) => ({ key: s, label: t(`adm.collars.state.${s}`), value: byState[s] }))} />
         </Panel>
@@ -509,7 +505,7 @@ function EquipmentTab({ period }: { period: ReportPeriod }) {
             <td className={td}>
               <div className="flex flex-wrap gap-1">
                 {d.issues.length === 0
-                  ? d.state === 'active' && <Pill tone="ok">{t('adm.reports.eq.ok')}</Pill>
+                  ? null
                   : d.issues.map((i) => (
                       <Pill key={i} tone={i === 'strap_cut' || i === 'clasp_forced' ? 'alert' : i === 'low_battery' ? 'watch' : 'off'}>
                         {t(`deviceIssue.${i}`)}

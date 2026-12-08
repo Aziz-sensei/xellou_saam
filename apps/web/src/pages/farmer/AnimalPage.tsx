@@ -5,8 +5,6 @@ import {
   ArrowLeft,
   Cake,
   Coins,
-  FileText,
-  HeartPulse,
   Home,
   Map as MapIcon,
   MapPin,
@@ -14,7 +12,6 @@ import {
   Pencil,
   Phone,
   Radio,
-  Search,
   ShieldAlert,
   ShieldCheck,
   User,
@@ -43,13 +40,13 @@ import { ageText, alertText, errorMessage, type AnimalDetail } from '../../lib/h
 
 function Row({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }) {
   return (
-    <div className="flex items-center gap-3.5 p-4">
-      <span className="grid size-11 flex-none place-items-center rounded-[13px] bg-sage text-forest">
+    <div className="flex min-w-0 items-center gap-3.5 p-4">
+      <span className="grid flex-none place-items-center text-forest">
         <Icon className="size-[22px]" aria-hidden />
       </span>
       <div className="min-w-0">
-        <span className="block text-[15px] text-muted">{label}</span>
-        <b className="block truncate text-lg">{value}</b>
+        <span className="block text-sm text-muted">{label}</span>
+        <b className="block text-lg break-words">{value}</b>
       </div>
     </div>
   );
@@ -114,10 +111,10 @@ export function AnimalPage() {
       </Link>
 
       {stolen && (
-        <section className="mb-5 grid gap-4 rounded-3xl bg-[linear-gradient(120deg,#8E1C13,#B42318)] p-5 text-white md:flex md:items-center">
+        <section className="mb-5 grid gap-4 rounded-lg bg-alert p-5 text-white md:flex md:items-center">
           <ShieldAlert className="size-12 flex-none" aria-hidden />
           <div>
-            <h2 className="font-display text-2xl font-semibold">
+            <h2 className="font-display text-2xl font-bold">
               {t('animal.stolenTitle', { name: a.name, context: a.sex })}
             </h2>
             {a.stolenAt && (
@@ -131,7 +128,7 @@ export function AnimalPage() {
           </div>
           <Button
             size="xl"
-            className="border-white bg-white text-forest md:ml-auto"
+            className="border-surface bg-surface text-ink hover:bg-line-2 md:ml-auto"
             onClick={() => void setLife('recovered')}
             disabled={busy}
           >
@@ -147,14 +144,15 @@ export function AnimalPage() {
         </div>
       )}
 
-      <section className="card grid gap-5 p-5 md:grid-cols-[auto_1fr] md:items-center">
-        <div className="grid w-full max-w-[240px] justify-items-center justify-self-center gap-3">
+      <section className="-mx-3.5 grid grid-cols-[auto_1fr] items-center gap-x-6 gap-y-4 border-y border-line bg-surface px-4 py-5 md:mx-0 md:rounded-lg md:border md:p-6">
+        <div className="grid justify-items-start gap-5">
           <AnimalPhoto
             species={a.species}
             status={a.status}
-            size={168}
+            size={136}
             name={a.name}
             photoUrl={a.photoUrl}
+            collar={a.collar?.serial}
             stolen={stolen}
           />
           {a.canManage && (
@@ -169,16 +167,14 @@ export function AnimalPage() {
             />
           )}
         </div>
-        <div className="grid gap-2 text-center md:text-left">
-          <h2 className="font-display text-[34px] leading-tight font-semibold">{a.name}</h2>
+        <div className="grid justify-items-start gap-2">
+          <h2 className="font-display text-4xl font-bold">{a.name}</h2>
           <p className="m-0 text-lg text-ink-2">
             {[t(`species.${a.species}`), a.breed, t(`sex.${a.sex}`), age]
               .filter(Boolean)
               .join(' · ')}
           </p>
-          <div>
-            <AnimalStatePill animal={a} />
-          </div>
+          <AnimalStatePill animal={a} />
         </div>
       </section>
 
@@ -193,8 +189,8 @@ export function AnimalPage() {
               return (
                 <div
                   key={al.id}
-                  className={`grid gap-4 rounded-[20px] border-2 bg-surface p-4 md:grid-cols-[1fr_auto] md:items-center ${
-                    urgent ? 'border-alert-line' : 'border-line'
+                  className={`grid gap-4 rounded-b-lg border-t-[3px] p-4 md:grid-cols-[1fr_auto] md:items-center ${
+                    urgent ? 'border-alert bg-alert-soft' : 'border-watch bg-watch-soft'
                   }`}
                 >
                   <div>
@@ -223,18 +219,11 @@ export function AnimalPage() {
       {a.collar && (
         <>
           <h2 className="section-title">
-            <Search className="size-6 text-forest" aria-hidden />
             {t('collar.find', { name: a.name })}
           </h2>
           <div className="card grid gap-4 p-4 md:p-5">
             <div className="flex flex-wrap items-center gap-3">
-              <span
-                className={`grid size-11 flex-none place-items-center rounded-[13px] ${
-                  isAway(a.place) ? 'bg-alert-soft text-alert' : 'bg-sage text-forest'
-                }`}
-              >
-                <MapPin className="size-6" aria-hidden />
-              </span>
+              <MapPin className={`size-7 flex-none ${isAway(a.place) ? 'text-alert' : 'text-forest'}`} aria-hidden />
               <div className="min-w-0 flex-1">
                 <b className={`block text-xl ${isAway(a.place) ? 'text-alert' : ''}`}>{placeText(t, a.place)}</b>
                 {a.position && (
@@ -250,7 +239,6 @@ export function AnimalPage() {
           </div>
 
           <h2 className="section-title">
-            <HeartPulse className="size-6 text-forest" aria-hidden />
             {t('vitals.title')}
           </h2>
           <HealthCharts animalId={a.id} />
@@ -258,7 +246,6 @@ export function AnimalPage() {
       )}
 
       <h2 className="section-title">
-        <FileText className="size-6 text-forest" aria-hidden />
         {t('animal.passport')}
         {a.canManage && (
           <ButtonLink
@@ -271,7 +258,7 @@ export function AnimalPage() {
           </ButtonLink>
         )}
       </h2>
-      <div className="card grid divide-y divide-line sm:grid-cols-2 sm:divide-y-0 [&>*]:border-line sm:[&>*]:border-b">
+      <div className="card grid grid-cols-1 divide-y divide-line sm:grid-cols-2 sm:divide-y-0 [&>*]:border-line sm:[&>*]:border-b">
         <Row icon={Nfc} label={t('animal.rfid')} value={a.rfid ?? t('animal.noRfid')} />
         <Row
           icon={Cake}
@@ -354,7 +341,7 @@ export function AnimalPage() {
             </Button>
           ) : (
             <section
-              className="grid gap-4 rounded-3xl border-2 border-alert bg-alert-soft p-5"
+              className="grid gap-4 rounded-lg border-2 border-alert bg-alert-soft p-5"
               role="alertdialog"
               aria-labelledby="stolen-title"
               ref={(el) => {
@@ -368,8 +355,9 @@ export function AnimalPage() {
                   size={72}
                   name={a.name}
                   photoUrl={a.photoUrl}
+                  collar={a.collar?.serial}
                 />
-                <h2 id="stolen-title" className="font-display text-2xl font-semibold text-alert">
+                <h2 id="stolen-title" className="font-display text-2xl font-bold text-alert">
                   {t('animal.confirmTitle', { name: a.name, context: a.sex })}
                 </h2>
               </div>

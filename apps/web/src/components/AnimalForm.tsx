@@ -1,6 +1,12 @@
 import { type FormEvent, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, ChevronDown, Save } from 'lucide-react';
+import {
+  Check,
+  ChevronDown,
+  Mars,
+  Save,
+  Venus,
+} from 'lucide-react';
 import { BREEDS, SEXES, SPECIES, type Sex, type Species } from '@xellou/shared';
 import { Button } from './Button';
 import { Notice } from './Notice';
@@ -23,7 +29,7 @@ export interface AnimalBody {
 }
 
 const input =
-  'h-14 w-full rounded-2xl border-2 border-line bg-white px-4 text-lg outline-none focus:border-emerald focus:ring-4 focus:ring-emerald/15 aria-[invalid=true]:border-alert';
+  'h-14 w-full rounded-lg border-2 border-field bg-surface px-4 text-lg outline-none focus:border-ink aria-[invalid=true]:border-alert';
 
 function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
   return (
@@ -52,7 +58,7 @@ function Choice({
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={`relative flex min-h-14 items-center gap-3 rounded-2xl border-2 px-4 text-lg font-bold ${
+      className={`relative flex min-h-14 items-center gap-3 rounded-lg border-2 px-4 text-lg font-bold ${
         on ? 'border-emerald bg-ok-soft text-forest' : 'border-line bg-surface text-ink-2'
       } ${className}`}
     >
@@ -179,7 +185,7 @@ export function AnimalForm({
                 setSpecies(s);
                 if (!otherBreed && !BREEDS[s].includes(breed)) setBreed('');
               }}
-              className={`grid justify-items-center gap-2 rounded-2xl border-2 p-3 text-lg font-bold ${
+              className={`grid justify-items-center gap-2 rounded-lg border-2 p-3 text-lg font-bold ${
                 species === s ? 'border-emerald bg-ok-soft text-forest' : 'border-line bg-surface'
               }`}
             >
@@ -196,9 +202,7 @@ export function AnimalForm({
         <div className="grid grid-cols-2 gap-3">
           {SEXES.map((s) => (
             <Choice key={s} on={sex === s} onClick={() => setSex(s)}>
-              <span className="text-2xl" aria-hidden>
-                {s === 'female' ? '♀' : '♂'}
-              </span>
+              {s === 'female' ? <Venus className="size-7" aria-hidden /> : <Mars className="size-7" aria-hidden />}
               {t(`sex.${s}`)}
             </Choice>
           ))}
@@ -268,7 +272,7 @@ export function AnimalForm({
         />
       </Field>
 
-      <div className="rounded-2xl border-2 border-line bg-surface">
+      <div className="rounded-lg border-2 border-line bg-surface">
         <button
           type="button"
           className="flex min-h-14 w-full items-center gap-3 px-4 text-left text-lg font-bold"

@@ -23,12 +23,14 @@ import { api } from '../../lib/api';
 import { useApi } from '../../lib/useApi';
 import { PassportCard } from '../../components/PassportCard';
 import { ageText, alertText, errorMessage, type AnimalDetail } from '../../lib/herd';
+import { useDocumentTitle } from '../../lib/useDocumentTitle';
 
 /** Équipe : passeport d'un animal, alertes, carnet, déclaration de vol. */
 export function AnimalAdminPage() {
   const { id = '' } = useParams();
   const { t } = useTranslation();
   const { data: a, error, loading, reload, setData } = useApi<AnimalDetail>(`/animals/${id}`);
+  useDocumentTitle(a?.name);
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
@@ -87,10 +89,9 @@ export function AnimalAdminPage() {
         title={
           <span className="flex flex-wrap items-center gap-3">
             {a.name}
-            <Pill tone={a.lifeStatus === 'active' ? 'ok' : stolen ? 'alert' : 'off'}>
-              {stolen && <ShieldAlert className="size-3.5" aria-hidden />}
-              {t(`life.${a.lifeStatus}`, { context: a.sex })}
-            </Pill>
+            {a.lifeStatus !== 'active' && !stolen && (
+              <Pill tone="off">{t(`life.${a.lifeStatus}`, { context: a.sex })}</Pill>
+            )}
           </span>
         }
       >
@@ -139,6 +140,7 @@ export function AnimalAdminPage() {
             size={180}
             name={a.name}
             photoUrl={a.photoUrl}
+            collar={a.collar?.serial}
             stolen={stolen}
           />
           {a.canManage && (
@@ -159,7 +161,7 @@ export function AnimalAdminPage() {
 
         <div className="grid content-start gap-5">
           <section className="card p-5">
-            <h2 className="mb-3 font-display text-lg font-semibold">{t('adm.animals.identity')}</h2>
+            <h2 className="mb-3 font-display text-lg font-bold">{t('adm.animals.identity')}</h2>
             <dl className="m-0 grid gap-x-6 gap-y-3 sm:grid-cols-2">
               {rows.map(([k, v]) => (
                 <div key={k}>
@@ -202,7 +204,7 @@ export function AnimalAdminPage() {
           </section>
 
           <section>
-            <h2 className="mb-0 font-display text-lg font-semibold">{t('sale.passportTitle')}</h2>
+            <h2 className="mb-0 font-display text-lg font-bold">{t('sale.passportTitle')}</h2>
             <PassportCard animal={a} onChange={reload} />
             {a.transfers.length > 0 && (
               <ul className="card m-0 mt-3 grid list-none divide-y divide-line p-0">
@@ -216,7 +218,7 @@ export function AnimalAdminPage() {
           </section>
 
           <section className="card p-5">
-            <h2 className="mb-3 font-display text-lg font-semibold">
+            <h2 className="mb-3 font-display text-lg font-bold">
               {t('adm.animals.openAlerts')}
             </h2>
             {a.openAlerts.length === 0 ? (
@@ -257,13 +259,13 @@ export function AnimalAdminPage() {
 
           {a.collar && (
             <section>
-              <h2 className="mb-3 font-display text-lg font-semibold">{t('adm.collars.curves')}</h2>
+              <h2 className="mb-3 font-display text-lg font-bold">{t('adm.collars.curves')}</h2>
               <HealthCharts animalId={a.id} admin />
             </section>
           )}
 
           <section>
-            <h2 className="mb-3 font-display text-lg font-semibold">{t('health.title')}</h2>
+            <h2 className="mb-3 font-display text-lg font-bold">{t('health.title')}</h2>
             <HealthLog animalId={a.id} records={a.healthRecords} onAdded={reload} />
           </section>
         </div>

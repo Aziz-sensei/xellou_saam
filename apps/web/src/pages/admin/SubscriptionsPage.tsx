@@ -97,7 +97,7 @@ export function SubscriptionsPage() {
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {kpis.map((k) => (
           <div key={k.label} className="card flex items-center gap-3 p-4">
-            <span className={`grid size-12 place-items-center rounded-2xl ${k.tone}`}>
+            <span className={`grid size-12 place-items-center rounded-lg ${k.tone}`}>
               <k.icon className="size-6" aria-hidden />
             </span>
             <div>
@@ -129,7 +129,7 @@ export function SubscriptionsPage() {
                 ? t('adm.subs.range', { min: p.minAnimals, max: p.maxAnimals })
                 : t('adm.subs.rangeMore', { min: p.minAnimals })}
             </div>
-            <div className="mt-2 font-display text-2xl font-semibold">{formatFcfa(p.pricePerAnimalMonthFcfa)}</div>
+            <div className="mt-2 font-display text-2xl font-bold">{formatFcfa(p.pricePerAnimalMonthFcfa)}</div>
             <div className="text-sm text-muted">{t('adm.subs.perAnimal')}</div>
           </div>
         ))}
@@ -138,7 +138,7 @@ export function SubscriptionsPage() {
 
       <h2 className="section-title">{t('adm.subs.list')}</h2>
       <div className="mb-3 flex flex-wrap items-center gap-3">
-        <label className="flex h-11 w-full max-w-md items-center gap-2 rounded-xl border-2 border-line bg-white px-3 focus-within:border-emerald">
+        <label className="flex h-11 w-full max-w-md items-center gap-2 rounded-xl border-2 border-field bg-surface px-3 focus-within:border-ink">
           <Search className="size-5 text-muted" aria-hidden />
           <input
             className="min-w-0 flex-1 bg-transparent outline-none"
@@ -166,8 +166,8 @@ export function SubscriptionsPage() {
         <p className="card m-0 p-6 text-center text-ink-2">{t('adm.subs.empty')}</p>
       ) : (
         <div className="card overflow-x-auto">
-          <table className="w-full min-w-[900px] border-collapse text-left text-[15px]">
-            <thead className="border-b border-line text-[13px] text-muted uppercase">
+          <table className="table-stack w-full min-w-[900px] border-collapse text-left text-sm">
+            <thead className="border-b border-line text-xs text-muted uppercase">
               <tr>
                 <th className="px-4 py-3 font-bold">{t('adm.subs.col.farm')}</th>
                 <th className="px-4 py-3 text-right font-bold">{t('adm.subs.col.animals')}</th>
@@ -239,8 +239,8 @@ export function SubscriptionsPage() {
         <p className="card m-0 p-6 text-center text-ink-2">{t('adm.subs.noPayments')}</p>
       ) : (
         <div className="card overflow-x-auto">
-          <table className="w-full min-w-[760px] border-collapse text-left text-[15px]">
-            <thead className="border-b border-line text-[13px] text-muted uppercase">
+          <table className="table-stack w-full min-w-[760px] border-collapse text-left text-sm">
+            <thead className="border-b border-line text-xs text-muted uppercase">
               <tr>
                 <th className="px-4 py-3 font-bold">{t('adm.subs.col.client')}</th>
                 <th className="px-4 py-3 text-right font-bold">{t('adm.subs.col.amount')}</th>
@@ -266,9 +266,11 @@ export function SubscriptionsPage() {
                     {p.reference && <div className="font-mono text-xs text-muted">{p.reference}</div>}
                   </td>
                   <td className="px-4 py-3">
-                    <Pill tone={p.status === 'confirmed' ? 'ok' : p.status === 'failed' ? 'alert' : p.status === 'pending' ? 'watch' : 'off'}>
-                      {t(`adm.subs.payStatus.${p.status}`)}
-                    </Pill>
+                    {p.status !== 'confirmed' && (
+                      <Pill tone={p.status === 'failed' ? 'alert' : p.status === 'pending' ? 'watch' : 'off'}>
+                        {t(`adm.subs.payStatus.${p.status}`)}
+                      </Pill>
+                    )}
                     {p.failureReason && <div className="text-xs text-muted">{p.failureReason}</div>}
                   </td>
                   <td className="px-4 py-3 text-muted tabular-nums">{formatDate(new Date(p.confirmedAt ?? p.createdAt))}</td>

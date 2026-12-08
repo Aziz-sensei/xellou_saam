@@ -5,20 +5,20 @@ type Variant = 'default' | 'primary' | 'ok' | 'danger' | 'dangerOutline' | 'wave
 type Size = 'sm' | 'md' | 'xl';
 
 const VARIANTS: Record<Variant, string> = {
-  default: 'border-line bg-surface text-ink hover:border-[#cfcec6]',
-  primary: 'border-forest bg-forest text-white',
-  ok: 'border-emerald bg-emerald text-white',
-  danger: 'border-alert bg-alert text-white',
-  dangerOutline: 'border-alert-line bg-surface text-alert',
+  default: 'border-ink bg-surface text-ink hover:bg-line-2',
+  primary: 'border-forest bg-forest text-white hover:border-forest-deep hover:bg-forest-deep',
+  ok: 'border-forest bg-forest text-white hover:border-forest-deep hover:bg-forest-deep',
+  danger: 'border-alert bg-alert text-white hover:border-alert-deep hover:bg-alert-deep',
+  dangerOutline: 'border-alert bg-surface text-alert hover:bg-alert-soft',
   wave: 'border-wave bg-wave text-white',
   om: 'border-om bg-om text-white',
 };
 
 /** Tailles KISS : 52 px minimum, 64 px pour l'action principale (docs/05 règle 7). */
 const SIZES: Record<Size, string> = {
-  sm: 'min-h-11 rounded-xl px-3.5 text-[15.5px] [&_svg]:size-5',
-  md: 'min-h-[52px] rounded-[14px] px-5 text-[17px] [&_svg]:size-6',
-  xl: 'min-h-16 rounded-2xl px-6 text-[19px] [&_svg]:size-7',
+  sm: 'min-h-11 rounded-lg px-3.5 text-sm [&_svg]:size-5',
+  md: 'min-h-[52px] rounded-lg px-5 text-base [&_svg]:size-6',
+  xl: 'min-h-16 rounded-lg px-6 text-lg [&_svg]:size-7',
 };
 
 interface StyleProps {
@@ -36,7 +36,7 @@ export function buttonClass({
   className = '',
 }: Omit<StyleProps, 'children'>) {
   return [
-    'inline-flex items-center justify-center gap-2.5 border-2 font-bold text-center leading-tight transition-colors',
+    'inline-flex items-center justify-center gap-2.5 border-2 font-bold text-center leading-tight transition-colors duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 disabled:active:translate-y-0',
     VARIANTS[variant],
     SIZES[size],
     full ? 'w-full' : '',

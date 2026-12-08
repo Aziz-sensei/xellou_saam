@@ -74,7 +74,7 @@ export function VetsPage() {
       </AdminHeader>
 
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <label className="flex h-11 w-full max-w-md items-center gap-2 rounded-xl border-2 border-line bg-white px-3 focus-within:border-emerald">
+        <label className="flex h-11 w-full max-w-md items-center gap-2 rounded-xl border-2 border-field bg-surface px-3 focus-within:border-ink">
           <Search className="size-5 text-muted" aria-hidden />
           <input
             className="min-w-0 flex-1 bg-transparent outline-none"
@@ -101,7 +101,7 @@ export function VetsPage() {
       ) : !data ? (
         <LoadError error={error} onRetry={reload} />
       ) : (
-        <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           {data.items.length === 0 ? (
             <p className="card m-0 p-6 text-center text-ink-2">{t('adm.vets.empty')}</p>
           ) : (
@@ -114,12 +114,12 @@ export function VetsPage() {
                   } ${v.isPartner ? '' : 'opacity-75'}`}
                   onClick={() => setSelected(v.id)}
                 >
-                  <span className="grid size-12 flex-none place-items-center rounded-2xl bg-info-soft font-display text-lg font-semibold text-info">
+                  <span className="grid size-12 flex-none place-items-center rounded-lg bg-info-soft font-display text-lg font-bold text-info">
                     {initials(v.fullName)}
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <h2 className="mr-1 text-[17px] font-bold">{v.fullName}</h2>
+                      <h2 className="mr-1 text-base font-bold">{v.fullName}</h2>
                       {v.isPartner ? status(v) : <Pill tone="off">{t('adm.vets.inactive')}</Pill>}
                       {v.nightDuty && v.availability.state !== 'on_duty' && (
                         <Pill tone="info">
@@ -160,14 +160,14 @@ export function VetsPage() {
             </ul>
           )}
           <section className="card p-4 xl:sticky xl:top-4">
-            <h2 className="mb-1 font-display text-lg font-semibold">{t('adm.vets.zones')}</h2>
+            <h2 className="mb-1 font-display text-lg font-bold">{t('adm.vets.zones')}</h2>
             <p className="mt-0 mb-3 text-sm text-muted">{t('adm.vets.zonesHint')}</p>
             <LazyPlacesMap
               places={places}
               selectedId={selected}
               onSelect={setSelected}
               label={t('adm.vets.zones')}
-              className="h-[460px] rounded-2xl"
+              className="h-[460px] rounded-lg"
             />
           </section>
         </div>

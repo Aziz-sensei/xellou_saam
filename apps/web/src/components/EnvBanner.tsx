@@ -24,7 +24,7 @@ export function EnvBanner() {
   return (
     <div
       role="status"
-      className="flex items-center justify-center gap-2 bg-gold-soft px-3 py-1.5 text-center text-[14px] font-bold text-[#6B4A0E] print:hidden"
+      className="flex items-center justify-center gap-2 bg-gold-soft px-3 py-1.5 text-center text-sm font-bold text-gold print:hidden"
     >
       <FlaskConical className="size-4 flex-none" aria-hidden />
       {t('envBanner')}

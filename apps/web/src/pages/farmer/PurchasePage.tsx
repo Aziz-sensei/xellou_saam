@@ -10,7 +10,6 @@ import {
   FlaskConical,
   Handshake,
   Hourglass,
-  Loader,
   RotateCcw,
   Smartphone,
   X,
@@ -57,7 +56,7 @@ export function PurchasesPage() {
       {empty && (
         <div className="card grid justify-items-center gap-3 p-8 text-center">
           <Handshake className="size-12 text-muted" aria-hidden />
-          <h2 className="font-display text-2xl font-semibold">{t('sale.none')}</h2>
+          <h2 className="font-display text-2xl font-bold">{t('sale.none')}</h2>
           <p className="m-0 text-ink-2">{t('sale.noneHint')}</p>
         </div>
       )}
@@ -96,8 +95,8 @@ function TransferRow({ tr }: { tr: Transfer }) {
       <Link to={`/eleveur/achats/${tr.id}`} className="flex items-center gap-4 p-4">
         <AnimalPhoto species={tr.animal.species} status="ok" size={56} name={tr.animal.name} photoUrl={null} />
         <div className="min-w-0 flex-1">
-          <b className="block text-[19px] leading-snug">{title}</b>
-          <span className={`mt-1 inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-bold ${tone.cls}`}>
+          <b className="block text-lg leading-snug">{title}</b>
+          <span className={`mt-1 inline-flex items-center gap-1.5 rounded-md px-3 py-0.5 font-bold ${tone.cls}`}>
             <tone.Icon className="size-4" aria-hidden />
             {t(`sale.status.${tr.status}`)}
           </span>
@@ -220,7 +219,7 @@ export function PurchasePage() {
           <AnimalPhoto species={tr.animal.species} status="ok" size={140} name={tr.animal.name} photoUrl={null} />
         </div>
         <div className="grid gap-2 text-center md:text-left">
-          <h2 className="font-display text-[30px] leading-tight font-semibold">{tr.animal.name}</h2>
+          <h2 className="font-display text-3xl leading-tight font-bold">{tr.animal.name}</h2>
           <p className="m-0 text-lg text-ink-2">
             {[t(`species.${tr.animal.species}`), tr.animal.breed, t(`sex.${tr.animal.sex}`), age].filter(Boolean).join(' · ')}
           </p>
@@ -239,10 +238,10 @@ export function PurchasePage() {
       )}
 
       {tr.status === 'completed' && (
-        <section className="mt-5 grid gap-4 rounded-3xl border-2 border-ok bg-ok-soft p-5 md:flex md:items-center">
+        <section className="mt-5 grid gap-4 rounded-lg border-2 border-ok bg-ok-soft p-5 md:flex md:items-center">
           <CircleCheck className="size-12 flex-none text-ok" aria-hidden />
           <div className="flex-1">
-            <h2 className="font-display text-2xl font-semibold">
+            <h2 className="font-display text-2xl font-bold">
               {buyer ? t('sale.doneBuyer', { name: tr.animal.name }) : t('sale.doneSeller', { name: tr.animal.name })}
             </h2>
             {buyer && <p className="m-0 text-lg text-ink-2">{t('sale.doneBuyerHint')}</p>}
@@ -267,16 +266,16 @@ export function PurchasePage() {
           {current ? (
             <section className="card grid gap-4 border-2 border-info p-5 md:p-6" aria-live="polite">
               <div className="flex flex-wrap items-center gap-4">
-                <span className="grid size-14 flex-none place-items-center rounded-2xl bg-info-soft text-info">
-                  <Loader className="size-8 animate-spin" aria-hidden />
+                <span className="grid flex-none place-items-center text-info">
+                  <Hourglass className="size-8" aria-hidden />
                 </span>
                 <div className="min-w-[12rem] flex-1">
-                  <h3 className="text-[21px] font-bold">{t('pay.validate', { provider: providerName(current.provider) })}</h3>
+                  <h3 className="text-lg font-bold">{t('pay.validate', { provider: providerName(current.provider) })}</h3>
                   <p className="m-0 text-ink-2">{t('pay.validateHint', { amount: formatFcfa(current.amountFcfa) })}</p>
                 </div>
               </div>
               {tr.sandbox && (
-                <div className="grid gap-3 rounded-2xl border-2 border-dashed border-line p-4">
+                <div className="grid gap-3 rounded-lg border-2 border-dashed border-line p-4">
                   <p className="m-0 flex items-center gap-2 font-bold text-ink-2">
                     <FlaskConical className="size-5" aria-hidden />
                     {t('pay.sandbox')}
@@ -306,7 +305,7 @@ export function PurchasePage() {
             <section className="card grid gap-4 p-5 md:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <div className="font-display text-[30px] font-semibold">{formatFcfa(tr.feeFcfa)}</div>
+                  <div className="font-display text-3xl font-bold">{formatFcfa(tr.feeFcfa)}</div>
                   <div className="text-ink-2">{t('sale.feeHint')}</div>
                 </div>
                 <ListenButton text={say} compact />
@@ -317,7 +316,7 @@ export function PurchasePage() {
                   <select
                     value={farm ?? ''}
                     onChange={(e) => setFarmId(e.target.value)}
-                    className="min-h-[52px] rounded-[14px] border-2 border-line bg-surface px-3 text-lg"
+                    className="min-h-[52px] rounded-lg border-2 border-line bg-surface px-3 text-lg"
                   >
                     {tr.buyerFarms.map((f) => (
                       <option key={f.id} value={f.id}>
@@ -337,7 +336,7 @@ export function PurchasePage() {
                   {t('pay.withOm')}
                 </Button>
               </div>
-              <p className="m-0 text-[15px] text-muted">
+              <p className="m-0 text-sm text-muted">
                 {t('sale.expires', { date: tr.expiresAt ? formatDate(new Date(tr.expiresAt)) : '' })}
               </p>
             </section>
@@ -351,8 +350,8 @@ export function PurchasePage() {
                   {t('sale.refuse')}
                 </Button>
               ) : (
-                <section className="grid gap-4 rounded-3xl border-2 border-alert bg-alert-soft p-5" role="alertdialog" aria-labelledby="refuse-title">
-                  <h2 id="refuse-title" className="font-display text-2xl font-semibold text-alert">
+                <section className="grid gap-4 rounded-lg border-2 border-alert bg-alert-soft p-5" role="alertdialog" aria-labelledby="refuse-title">
+                  <h2 id="refuse-title" className="font-display text-2xl font-bold text-alert">
                     {t('sale.refuseConfirm', { name: tr.animal.name })}
                   </h2>
                   <div className="grid gap-3 md:grid-cols-2">

@@ -39,7 +39,7 @@ export function BreedersPage() {
       </AdminHeader>
 
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <label className="flex h-11 w-full max-w-md items-center gap-2 rounded-xl border-2 border-line bg-white px-3 focus-within:border-emerald">
+        <label className="flex h-11 w-full max-w-md items-center gap-2 rounded-xl border-2 border-field bg-surface px-3 focus-within:border-ink">
           <Search className="size-5 text-muted" aria-hidden />
           <input
             className="min-w-0 flex-1 bg-transparent outline-none"
@@ -67,8 +67,8 @@ export function BreedersPage() {
         <p className="card m-0 p-6 text-center text-ink-2">{t('adm.breeders.empty')}</p>
       ) : (
         <div className="card overflow-x-auto">
-          <table className="w-full min-w-[760px] border-collapse text-left text-[15px]">
-            <thead className="border-b border-line text-[13px] text-muted uppercase">
+          <table className="table-stack w-full min-w-[760px] border-collapse text-left text-sm">
+            <thead className="border-b border-line text-xs text-muted uppercase">
               <tr>
                 <th className="px-4 py-3 font-bold">{t('adm.breeders.colName')}</th>
                 <th className="px-4 py-3 font-bold">{t('adm.breeders.colFarms')}</th>
@@ -111,9 +111,7 @@ export function BreedersPage() {
                     {LANGUAGES.find((l) => l.code === b.language)?.name}
                   </td>
                   <td className="px-4 py-3">
-                    <Pill tone={b.status === 'active' ? 'ok' : 'alert'}>
-                      {t(`adm.breeders.${b.status}`)}
-                    </Pill>
+                    {b.status !== 'active' && <Pill tone="alert">{t(`adm.breeders.${b.status}`)}</Pill>}
                   </td>
                   <td className="px-4 py-3 text-muted tabular-nums">
                     {formatDate(new Date(b.createdAt))}

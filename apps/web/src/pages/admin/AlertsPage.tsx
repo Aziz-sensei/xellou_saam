@@ -62,10 +62,10 @@ const shortId = (id: string) => `AL-${id.slice(0, 4).toUpperCase()}`;
 export function AlertIcon({ type, severity, size = 'md' }: { type: AlertType; severity: AlertSeverity; size?: 'md' | 'sm' }) {
   const Icon = ALERT_ICONS[type] ?? Siren;
   const tone = severityTone(severity);
-  const cls = tone === 'alert' ? 'bg-alert-soft text-alert' : tone === 'watch' ? 'bg-watch-soft text-watch' : 'bg-info-soft text-info';
+  const cls = tone === 'alert' ? 'text-alert' : tone === 'watch' ? 'text-watch' : 'text-info';
   return (
-    <span className={`grid flex-none place-items-center rounded-xl ${cls} ${size === 'md' ? 'size-10' : 'size-9'}`}>
-      <Icon className="size-5" aria-hidden />
+    <span className={`grid flex-none place-items-center ${cls} ${size === 'md' ? 'size-10' : 'size-9'}`}>
+      <Icon className={size === 'md' ? 'size-6' : 'size-5'} aria-hidden />
     </span>
   );
 }
@@ -77,7 +77,9 @@ export function SeverityPill({ severity }: { severity: AlertSeverity }) {
 
 function StatusPill({ status }: { status: AlertItem['status'] }) {
   const { t } = useTranslation();
-  const tone = status === 'new' ? 'alert' : status === 'in_progress' ? 'watch' : status === 'resolved' ? 'ok' : 'off';
+  // « Nouvelle » est l'état par défaut d'une alerte ouverte : seule la prise en charge ou la clôture mérite une étiquette.
+  if (status === 'new') return null;
+  const tone = status === 'in_progress' ? 'watch' : status === 'resolved' ? 'ok' : 'off';
   return <Pill tone={tone}>{t(`adm.alerts.status.${status}`)}</Pill>;
 }
 
@@ -129,7 +131,7 @@ export function AlertsPage() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            className="min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none"
+            className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none"
             placeholder={t('adm.alerts.search')}
             aria-label={t('adm.alerts.search')}
           />
@@ -145,7 +147,7 @@ export function AlertsPage() {
               key={s}
               type="button"
               onClick={() => set({ gravite: s === 'all' ? null : s, id: null })}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-full border-2 px-4 text-[15.5px] font-bold ${
+              className={`inline-flex min-h-11 items-center gap-2 rounded-lg border-2 px-4 text-sm font-bold ${
                 on ? 'border-forest bg-forest text-white' : 'border-line bg-surface text-ink hover:border-ink-2'
               }`}
               aria-pressed={on}
@@ -198,7 +200,7 @@ export function AlertsPage() {
                   >
                     <AlertIcon type={a.type} severity={a.severity} />
                     <span className="min-w-0 flex-1">
-                      <b className="block text-[15.5px]">{t(`adm.alerts.type.${a.type}`)}</b>
+                      <b className="block text-sm">{t(`adm.alerts.type.${a.type}`)}</b>
                       <span className="block truncate text-sm text-ink-2">
                         {a.animal?.name ?? '—'} · {a.farm.region} · {timeAgo(t, a.raisedAt)}
                       </span>
@@ -280,10 +282,10 @@ function AlertPanel({ id, onBack, onChanged }: { id: string; onBack: () => void;
             {shortId(a.id)} · {timeAgo(t, a.raisedAt)}
           </span>
         </div>
-        <h2 id="alert-title" className="font-display text-[26px] leading-tight font-semibold">
+        <h2 id="alert-title" className="font-display text-2xl leading-tight font-bold">
           {t(`adm.alerts.type.${a.type}`)}
         </h2>
-        <p className="m-0 text-[16px] text-ink-2">
+        <p className="m-0 text-base text-ink-2">
           {sub}
           {where && ` — ${where}`}
           {a.device && (
@@ -303,7 +305,7 @@ function AlertPanel({ id, onBack, onChanged }: { id: string; onBack: () => void;
       {map && (
         <LazyFarmMap
           label={t('nav.map')}
-          className="h-[260px] overflow-hidden rounded-2xl border border-line"
+          className="h-[260px] overflow-hidden rounded-lg border border-line"
           center={map.farm.center}
           zones={map.zones}
           animals={a.animal ? map.animals.filter((x) => x.id === a.animal!.id) : []}
@@ -313,7 +315,7 @@ function AlertPanel({ id, onBack, onChanged }: { id: string; onBack: () => void;
       )}
 
       <div>
-        <h3 className="mb-2 text-[16px] font-bold">{t('adm.alerts.history')}</h3>
+        <h3 className="mb-2 text-base font-bold">{t('adm.alerts.history')}</h3>
         <ol className="grid gap-0">
           {a.events.map((e, i) => (
             <li key={e.id} className="relative grid grid-cols-[18px_1fr] gap-3 pb-3.5">
@@ -325,12 +327,12 @@ function AlertPanel({ id, onBack, onChanged }: { id: string; onBack: () => void;
                 aria-hidden
               />
               <div>
-                <b className="block text-[15px]">
+                <b className="block text-sm">
                   {t(`adm.alerts.event.${e.kind}`, { defaultValue: e.kind })}
                   {e.actor && <span className="font-normal text-ink-2"> — {e.actor.fullName}</span>}
                 </b>
-                {e.note && <p className="m-0 text-[15px] text-ink">{e.note}</p>}
-                <span className="text-[13px] text-muted">
+                {e.note && <p className="m-0 text-sm text-ink">{e.note}</p>}
+                <span className="text-xs text-muted">
                   {formatDate(new Date(e.at))} {formatTime(new Date(e.at))}
                 </span>
               </div>

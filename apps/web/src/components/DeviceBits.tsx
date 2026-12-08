@@ -25,9 +25,11 @@ const STATE_META: Record<Device['state'], { icon: LucideIcon; tone: 'ok' | 'off'
 };
 
 /** État du collier dans le parc : icône + mot + couleur. */
-export function DeviceStateMini({ device }: { device: Pick<Device, 'state'> }) {
+export function DeviceStateMini({ device, quiet = false }: { device: Pick<Device, 'state'>; quiet?: boolean }) {
   const { t } = useTranslation();
   const { icon: Icon, tone } = STATE_META[device.state];
+  // Dans une liste, l'état normal (en service) n'a pas besoin d'étiquette : seules les exceptions en ont une.
+  if (quiet && device.state === 'active') return null;
   return (
     <Pill tone={tone}>
       <Icon className="size-3.5" aria-hidden />

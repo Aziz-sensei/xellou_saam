@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xellou Sam · Refonte · Direction B « Le registre »</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ── Jetons de la direction B ───────────────────────────── */
+:root{
+  --bg:#F4F6F7; --surface:#FFFFFF; --ink:#16212C; --ink-2:#56616B; --rule:#9AA6B0; --rule-soft:#DCE1E5;
+  --stamp:#24478F;
+  --ok:#22704A; --watch:#9A5B00; --alert:#B3261E; --off:#56616B;
+  --alert-tint:#F9E6E4;
+  --r:3px;
+  --display:'Archivo', 'Arial', sans-serif;
+  --body:'Atkinson Hyperlegible', system-ui, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#DDE2E6;color:var(--ink);font:400 17px/1.55 var(--body)}
+.i{width:24px;height:24px;flex:none}
+.d{font-family:var(--display);font-stretch:120%;font-weight:800}
+.mono{font-family:var(--mono);font-weight:500;letter-spacing:.02em}
+/* ── Présentation ────────────────────────────────────────── */
+.intro{max-width:1240px;margin:0 auto;padding:48px 24px 8px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+.intro .k{font:600 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--stamp)}
+.intro h1{font:800 50px/1 var(--display);font-stretch:125%;margin:12px 0 16px;letter-spacing:-.02em}
+.intro p{margin:0 0 10px;color:var(--ink-2);max-width:640px}
+.spec{border-top:3px double var(--ink);padding-top:14px;display:grid;gap:14px;font-size:15px}
+.spec h2{font:600 12.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw span{display:grid;gap:4px;font-size:12.5px;color:var(--ink-2)}
+.sw i{display:block;width:64px;height:40px;border-radius:var(--r);border:1px solid rgba(0,0,0,.14)}
+.board{max-width:1240px;margin:0 auto;padding:28px 24px 64px}
+.board h3{font:800 20px/1 var(--display);font-stretch:120%;text-transform:uppercase;letter-spacing:.02em;margin:34px 0 14px;display:flex;gap:12px;align-items:baseline}
+.board h3 small{font:400 15px var(--body);text-transform:none;letter-spacing:0;color:var(--ink-2)}
+.phones{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.phone{width:375px;background:var(--bg);border:10px solid #111;border-radius:40px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.phone .cap{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#111;padding:2px 0 8px;text-align:center}
+.desk{background:var(--bg);border:1px solid #8a949c;border-radius:10px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.15);min-width:1180px}
+.scroll{overflow-x:auto;padding-bottom:12px}
+
+/* ── Signature : le tampon ───────────────────────────────── */
+.stamp{display:inline-flex;align-items:center;gap:7px;padding:5px 10px 4px;border:2px solid currentColor;outline:1px solid currentColor;outline-offset:2px;border-radius:2px;font:800 14px/1 var(--display);font-stretch:118%;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;margin:3px}
+.stamp .i{width:17px;height:17px;stroke-width:2.6}
+.stamp.tilt{transform:rotate(-4deg)}
+.stamp.big{font-size:22px;padding:9px 16px 8px;border-width:3px;outline-width:1.5px;outline-offset:3px}
+.stamp.big .i{width:24px;height:24px}
+.stamp.ok{color:var(--ok)}.stamp.watch{color:var(--watch)}.stamp.alert{color:var(--alert)}.stamp.off{color:var(--off)}.stamp.blue{color:var(--stamp)}
+
+/* ── Composants ──────────────────────────────────────────── */
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--surface);border-bottom:3px double var(--ink)}
+.brand{display:flex;align-items:center;gap:8px;font:800 19px/1 var(--display);font-stretch:125%;letter-spacing:-.01em}
+.brand .mark{display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--stamp);outline:1px solid var(--stamp);outline-offset:2px;color:var(--stamp);font:800 13px var(--display);border-radius:2px}
+.top .sp{flex:1}
+.iconbtn{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--rule);border-radius:var(--r);background:var(--surface);position:relative}
+.iconbtn .dot{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;border-radius:10px;background:var(--alert);color:#fff;font:700 12px/20px var(--body);text-align:center}
+.avatar{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r);background:var(--stamp);color:#fff;font:800 16px var(--display)}
+.title{font:800 30px/1.04 var(--display);font-stretch:115%;letter-spacing:-.015em;margin:0}
+.sub{color:var(--ink-2);margin:4px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 20px;border-radius:var(--r);border:2px solid var(--ink);background:var(--surface);color:var(--ink);font:700 18px var(--body);width:100%}
+.btn.primary{background:var(--stamp);border-color:var(--stamp);color:#fff}
+.btn.danger{background:var(--alert);border-color:var(--alert);color:#fff}
+.btn.xl{min-height:64px;font-size:19px}
+.btn.sm{min-height:44px;font-size:16px;width:auto;padding:0 14px;border-width:1.5px}
+.listen{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:var(--r);background:transparent;border:1.5px solid currentColor;font:700 16px var(--body)}
+.photo{width:var(--p,60px);height:var(--p,60px);flex:none;border:1.5px solid var(--ink);border-radius:var(--r);display:grid;place-items:center;color:rgba(22,33,44,.7)}
+.photo svg{width:64%;height:64%}
+.photo.ovin{background:#ECE4D6}.photo.bovin{background:#DCE2EA}.photo.caprin{background:#E0E6D8}
+.section{display:flex;align-items:center;gap:10px;font:600 12.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:0;padding:22px 16px 8px}
+.section::after{content:"";flex:1;border-top:1px solid var(--rule)}
+.lines{background:var(--surface);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.lines>*+*{border-top:1px solid var(--rule-soft)}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:3px double var(--ink)}
+.nav a{display:grid;justify-items:center;gap:3px;padding:9px 0 11px;font:700 13px var(--body);color:var(--ink-2);text-decoration:none}
+.nav a.on{color:var(--stamp);box-shadow:inset 0 3px 0 var(--stamp)}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1.5px solid var(--rule);border-radius:var(--r);background:var(--surface);font:700 15px var(--body);white-space:nowrap}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.field{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;background:var(--surface);border:1.5px solid var(--ink-2);border-radius:var(--r);color:var(--ink-2)}
+.tab{font-variant-numeric:tabular-nums}
+
+/* Accueil */
+.need{background:var(--surface);padding:20px 16px 16px;border-bottom:1px solid var(--rule)}
+.need .title{font-size:36px}
+.need .count{color:var(--alert)}
+.todo{display:grid;gap:12px;padding:16px}
+.todo .who{display:flex;gap:14px;align-items:flex-start}
+.todo h4{margin:6px 0 2px;font:700 19px/1.25 var(--body)}
+.todo p{margin:0;color:var(--ink-2);font-size:16px}
+.tally{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface)}
+.tally div{padding:12px 8px;text-align:center;border-right:1px solid var(--rule-soft)}
+.tally div:last-child{border-right:0}
+.tally b{display:block;font:800 30px/1 var(--display);font-stretch:112%}
+.tally span{display:flex;justify-content:center;align-items:center;gap:4px;font:700 13px/1.2 var(--body);margin-top:6px}
+.tally .i{width:16px;height:16px}
+.receipt{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--surface)}
+
+/* Liste */
+.animal{display:flex;align-items:center;gap:14px;padding:12px 16px}
+.animal .nm{font:800 20px/1.1 var(--display);font-stretch:112%}
+.animal .br{color:var(--ink-2);font-size:15px}
+.animal .id{font:500 13px var(--mono);color:var(--ink-2)}
+/* Fiche / passeport */
+.ledger{margin:0;background:var(--surface)}
+.ledger div{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:11px 16px;align-items:baseline}
+.ledger div+div{border-top:1px dotted var(--rule)}
+.ledger dt{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.ledger dd{margin:0;font-weight:700}
+.ledger dd.mono{font-size:16.5px}
+.urgent{background:var(--alert);color:#fff;padding:18px 16px 24px;display:grid;gap:16px}
+.urgent .title{color:#fff;font-size:38px}
+.mapbox{border:2px solid #fff;border-radius:var(--r);overflow:hidden}
+
+/* Bureau */
+.dgrid{display:grid;grid-template-columns:232px 1fr;min-height:760px}
+.side{background:var(--ink);color:#C9D1D8;padding:16px 12px;display:grid;align-content:start;gap:2px}
+.side .brand{color:#fff;padding:4px 8px 20px}
+.side .brand .mark{border-color:#fff;outline-color:#fff;color:#fff}
+.side a{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 10px;border-radius:var(--r);font:700 15.5px var(--body);text-decoration:none;color:inherit}
+.side a .i{width:20px;height:20px}
+.side a.on{background:#fff;color:var(--ink)}
+.side a .cnt{margin-left:auto;font:600 13px var(--mono);background:var(--alert);color:#fff;border-radius:2px;padding:1px 6px}
+.main{padding:26px 32px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px double var(--ink);border-bottom:1px solid var(--ink);margin:24px 0 30px;background:var(--surface)}
+.facts div{padding:12px 16px;border-right:1px solid var(--rule-soft)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font:800 26px/1.1 var(--display);font-stretch:112%;font-variant-numeric:tabular-nums}
+.facts span{color:var(--ink-2);font-size:14.5px}
+table{width:100%;border-collapse:collapse;background:var(--surface);font-size:15px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+th{text-align:left;font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);padding:10px 14px;border-bottom:3px double var(--ink)}
+td{padding:10px 14px;border-bottom:1px solid var(--rule-soft);vertical-align:middle}
+td.mono{font-size:14.5px}
+.h2{font:800 20px/1 var(--display);font-stretch:118%;margin:0 0 12px;display:flex;align-items:center;gap:14px}
+.h2 .btn{margin-left:auto}
+/* Vérification publique */
+.verify{background:var(--surface);padding:22px 18px;display:grid;gap:16px;justify-items:start}
+@media (max-width:900px){.intro{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script src="icons.js"></script>
+
+<header class="intro">
+  <div>
+    <div class="k">Refonte · Direction B</div>
+    <h1>Le registre</h1>
+    <p>Une interface de confiance, qui ressemble à un document officiel bien tenu : le carnet de l'éleveur, le registre de la gendarmerie, le reçu du vétérinaire. Elle part de la valeur qui distingue Xellou Sam : <b>la preuve</b> (passeport, vente, vol).</p>
+    <p>Sa signature est le <b>tampon</b> : un mot en capitales dans un double cadre (EN RÈGLE, À SURVEILLER, VOLÉ). Les boîtes disparaissent au profit de lignes de registre. Les identifiants (passeport, puce, collier, reçus) sont écrits en chiffres de machine, faciles à recopier au téléphone.</p>
+    <p style="font-size:14px">Maquette statique avec les données de démonstration. En production, chaque bête montre sa vraie photo (règle KISS n°4).</p>
+  </div>
+  <div class="spec">
+    <div><h2>Palette</h2>
+      <div class="sw">
+        <span><i style="background:#F4F6F7"></i>Papier #F4F6F7</span>
+        <span><i style="background:#16212C"></i>Encre #16212C</span>
+        <span><i style="background:#24478F"></i>Tampon #24478F</span>
+        <span><i style="background:#9AA6B0"></i>Ligne #9AA6B0</span>
+      </div>
+      <div class="sw" style="margin-top:8px">
+        <span><i style="background:#22704A"></i>Va bien</span>
+        <span><i style="background:#9A5B00"></i>À surveiller</span>
+        <span><i style="background:#B3261E"></i>Urgent</span>
+        <span><i style="background:#56616B"></i>Sans signal</span>
+      </div>
+    </div>
+    <div><h2>Typographie</h2>
+      <div class="d" style="font-size:28px;line-height:1.05">Archivo large — 2 bêtes</div>
+      <div style="margin-top:6px">Atkinson Hyperlegible — le texte, lisible même pour un lecteur débutant.</div>
+      <div class="mono" style="margin-top:6px">IBM Plex Mono — EA1C BBB9 1C09</div>
+    </div>
+    <div><h2>Signature</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <span class="stamp ok"><svg class="i"><use href="#i-ok"/></svg>En règle</span>
+        <span class="stamp watch"><svg class="i"><use href="#i-watch"/></svg>À surveiller</span>
+        <span class="stamp alert tilt"><svg class="i"><use href="#i-shield"/></svg>Volé</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="board">
+  <h3>Espace éleveur <small>téléphone, 375 px</small></h3>
+  <div class="phones">
+    <!-- Accueil -->
+    <div class="phone"><div class="cap">Accueil</div>
+      <div class="top"><span class="brand"><span class="mark">XS</span>Xellou Sam</span><span class="sp"></span>
+        <span class="iconbtn"><svg class="i"><use href="#i-bell"/></svg><span class="dot">2</span></span><span class="avatar">MN</span></div>
+      <div class="need">
+        <div class="sub" style="margin:0 0 6px">Bonjour Moussa · lundi 8 décembre</div>
+        <h2 class="title"><span class="count">2 bêtes</span> ont besoin de vous</h2>
+        <button class="listen" style="color:var(--stamp);margin-top:12px"><svg class="i"><use href="#i-listen"/></svg>Écouter</button>
+      </div>
+      <div class="lines" id="b-todo" style="border-top:0"></div>
+      <h4 class="section">Mon troupeau · 14 bêtes</h4>
+      <div class="tally lines">
+        <div><b class="tab">9</b><span style="color:var(--ok)"><svg class="i"><use href="#i-ok"/></svg>Bien</span></div>
+        <div><b class="tab">2</b><span style="color:var(--watch)"><svg class="i"><use href="#i-watch"/></svg>Surveiller</span></div>
+        <div><b class="tab">2</b><span style="color:var(--alert)"><svg class="i"><use href="#i-siren"/></svg>Urgent</span></div>
+        <div><b class="tab">1</b><span style="color:var(--off)"><svg class="i"><use href="#i-off"/></svg>Muet</span></div>
+      </div>
+      <h4 class="section">Abonnement</h4>
+      <div class="receipt lines">
+        <div style="flex:1"><div class="d" style="font-size:26px;line-height:1">15 jours payés</div><div class="sub" style="margin:2px 0 0">jusqu'au 23 décembre</div></div>
+        <span class="stamp ok tilt"><svg class="i"><use href="#i-ok"/></svg>Payé</span>
+      </div>
+      <nav class="nav" data-on="0" style="margin-top:18px"></nav>
+    </div>
+
+    <!-- Mes bêtes -->
+    <div class="phone"><div class="cap">Mes bêtes</div>
+      <div class="top"><h2 class="title" style="font-size:26px">Mes bêtes</h2><span class="sp"></span>
+        <button class="listen" style="color:var(--stamp)"><svg class="i"><use href="#i-listen"/></svg>Écouter</button></div>
+      <div style="padding:14px 16px;display:grid;gap:12px;background:var(--surface)">
+        <div class="field"><svg class="i"><use href="#i-search"/></svg>Chercher une bête</div>
+        <div style="display:flex;gap:8px;overflow:hidden">
+          <span class="chip on">Toutes · 14</span>
+          <span class="chip" style="color:var(--alert)"><svg class="i" style="width:18px"><use href="#i-siren"/></svg>Urgent · 2</span>
+          <span class="chip" style="color:var(--watch)"><svg class="i" style="width:18px"><use href="#i-watch"/></svg>À surveiller</span>
+        </div>
+      </div>
+      <div class="lines" id="b-list"></div>
+      <div style="padding:16px"><button class="btn primary"><svg class="i"><use href="#i-plus"/></svg>Ajouter une bête</button></div>
+      <nav class="nav" data-on="1"></nav>
+    </div>
+
+    <!-- Fiche + passeport -->
+    <div class="phone"><div class="cap">Fiche de la bête</div>
+      <div class="top"><svg class="i"><use href="#i-back"/></svg><b>Mes bêtes</b><span class="sp"></span>
+        <button class="listen" style="color:var(--stamp)"><svg class="i"><use href="#i-listen"/></svg>Écouter</button></div>
+      <div style="padding:20px 16px 16px;background:var(--surface);display:flex;gap:16px;align-items:center">
+        <div class="photo ovin" style="--p:104px"><svg><use href="#s-ovin"/></svg></div>
+        <div><h2 class="title">Bamba</h2><div class="sub">Mouton · Ladoum · Mâle · 4 ans</div>
+          <span class="stamp alert" style="margin-top:10px"><svg class="i"><use href="#i-siren"/></svg>Urgent</span></div>
+      </div>
+      <div style="padding:14px 16px 16px;background:var(--alert-tint);border-top:3px double var(--alert);border-bottom:1px solid var(--alert);display:grid;gap:12px">
+        <div><b style="font-size:19px">La sangle de Bamba a été coupée</b><div style="color:var(--ink-2)">Hors de la zone · 1,8 km · vue il y a 1 min</div></div>
+        <button class="btn danger xl"><svg class="i"><use href="#i-pin"/></svg>Voir où est Bamba</button>
+      </div>
+      <h4 class="section">Passeport</h4>
+      <dl class="ledger lines">
+        <div><dt>N° passeport</dt><dd class="mono" style="font-size:19px;letter-spacing:.08em">EA1C BBB9 1C09</dd></div>
+        <div><dt>Puce</dt><dd class="mono">250 268 000 007 919</dd></div>
+        <div><dt>Naissance</dt><dd>02/04/2022 (4 ans)</dd></div>
+        <div><dt>Collier</dt><dd><span class="mono">XS‑0132</span> · en marche · 95 %</dd></div>
+        <div><dt>Propriétaire</dt><dd>Moussa Ndiaye</dd></div>
+      </dl>
+      <div style="padding:16px;display:grid;gap:10px">
+        <button class="btn"><svg class="i"><use href="#i-download"/></svg>Télécharger le passeport</button>
+        <button class="btn primary">Vendre Bamba</button>
+      </div>
+      <nav class="nav" data-on="1"></nav>
+    </div>
+
+    <!-- Vérification publique -->
+    <div class="phone"><div class="cap">Vérification d'un passeport</div>
+      <div class="top"><span class="brand"><span class="mark">XS</span>Xellou Sam</span><span class="sp"></span><span class="sub" style="margin:0;font-size:14px">Vérification</span></div>
+      <div class="verify">
+        <div class="sub" style="margin:0">Passeport n°</div>
+        <div class="mono" style="font-size:26px;font-weight:600;letter-spacing:.08em;margin-top:-12px">EA1C BBB9 1C09</div>
+        <span class="stamp alert big tilt" style="margin:8px 4px"><svg class="i"><use href="#i-shield"/></svg>Déclaré volé</span>
+        <p style="margin:0;font-size:18px"><b>N'achetez pas cette bête.</b> Elle a été déclarée volée le 8 décembre 2026. Prévenez la gendarmerie.</p>
+      </div>
+      <dl class="ledger lines">
+        <div><dt>Espèce</dt><dd>Mouton Ladoum, mâle</dd></div>
+        <div><dt>Né en</dt><dd>2022</dd></div>
+        <div><dt>Région</dt><dd>Thiès</dd></div>
+        <div><dt>Puce</dt><dd class="mono">250 268 •••• •••• 919</dd></div>
+      </dl>
+      <div style="padding:16px;display:grid;gap:10px">
+        <button class="btn danger xl"><svg class="i"><use href="#i-phone"/></svg>Appeler la gendarmerie</button>
+        <div class="sub" style="font-size:14px;text-align:center">Le nom du propriétaire n'est jamais affiché ici.</div>
+      </div>
+      <div style="padding:16px 16px 22px;border-top:3px double var(--ink);background:var(--surface)">
+        <div class="sub" style="margin:0 0 8px;font-size:14px">Même page, pour une bête en règle :</div>
+        <span class="stamp ok big tilt"><svg class="i"><use href="#i-ok"/></svg>En règle</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Espace équipe <small>ordinateur, 1440 px</small></h3>
+  <div class="scroll"><div class="desk"><div class="dgrid">
+    <aside class="side">
+      <span class="brand"><span class="mark">XS</span>Xellou Sam</span>
+      <a class="on"><svg class="i"><use href="#i-grid"/></svg>Tableau de bord</a>
+      <a><svg class="i"><use href="#i-siren"/></svg>Alertes<span class="cnt">5</span></a>
+      <a><svg class="i"><use href="#i-users"/></svg>Éleveurs</a>
+      <a><svg class="i"><use href="#i-paw"/></svg>Animaux</a>
+      <a><svg class="i"><use href="#i-radio"/></svg>Colliers</a>
+      <a><svg class="i"><use href="#i-vet"/></svg>Vétérinaires</a>
+      <a><svg class="i"><use href="#i-wallet"/></svg>Abonnements</a>
+      <a><svg class="i"><use href="#i-chart"/></svg>Rapports</a>
+      <a><svg class="i"><use href="#i-gear"/></svg>Paramètres</a>
+    </aside>
+    <section class="main">
+      <div style="display:flex;align-items:flex-end;gap:16px">
+        <div><div class="mono" style="font-size:13px;color:var(--ink-2);margin-bottom:6px">LUN. 08.12.2026 · 09:40</div><h2 class="title" style="font-size:36px">2 urgences à traiter</h2></div>
+        <span style="margin-left:auto;min-width:320px" class="field"><svg class="i"><use href="#i-search"/></svg>Animal, collier, éleveur…</span>
+      </div>
+      <table style="margin-top:18px">
+        <thead><tr><th>Gravité</th><th>Bête</th><th>Collier</th><th>Ce qui se passe</th><th>Ferme</th><th>Depuis</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><span class="stamp alert"><svg class="i"><use href="#i-siren"/></svg>Critique</span></td><td><b>Bamba</b></td><td class="mono">XS‑0132</td><td>Sangle sectionnée · hors zone 1,8 km</td><td>Ferme Keur Moussa · Thiès</td><td class="mono">41 min</td><td style="text-align:right"><button class="btn sm primary">Prendre en charge</button></td></tr>
+          <tr><td><span class="stamp alert"><svg class="i"><use href="#i-siren"/></svg>Critique</span></td><td><b>Teranga</b></td><td class="mono">XS‑0134</td><td>Fièvre 40,6 °C + immobilité</td><td>Ferme Keur Moussa · Thiès</td><td class="mono">1 h 04</td><td style="text-align:right"><button class="btn sm primary">Prendre en charge</button></td></tr>
+        </tbody>
+      </table>
+      <div class="facts">
+        <div><b>14</b><span>bêtes suivies, 2 fermes</span></div>
+        <div><b>93 %</b><span>colliers en ligne · 1 muet</span></div>
+        <div><b>1 / 1</b><span>abonnements à jour</span></div>
+        <div><b>25 200 FCFA</b><span>encaissés sur 30 jours</span></div>
+      </div>
+      <h2 class="h2">Colliers à surveiller <button class="btn sm">Tous les colliers</button></h2>
+      <table>
+        <thead><tr><th>Collier</th><th>Bête</th><th>État</th><th style="text-align:right">Batterie</th><th style="text-align:right">Signal</th><th>Dernier contact</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">XS‑0136</td><td>Fatou</td><td><span class="stamp off"><svg class="i"><use href="#i-off"/></svg>Muet</span></td><td class="mono" style="text-align:right">41 %</td><td class="mono" style="text-align:right">—</td><td>il y a 3 h</td></tr>
+          <tr><td class="mono">XS‑0138</td><td>Mame Diarra</td><td><span class="stamp watch"><svg class="i"><use href="#i-watch"/></svg>Batterie faible</span></td><td class="mono" style="text-align:right">12 %</td><td class="mono" style="text-align:right">−97 dBm</td><td>il y a 4 min</td></tr>
+          <tr><td class="mono">XS‑0132</td><td>Bamba</td><td><span class="stamp alert"><svg class="i"><use href="#i-scissors"/></svg>Sangle coupée</span></td><td class="mono" style="text-align:right">95 %</td><td class="mono" style="text-align:right">−88 dBm</td><td>il y a 1 min</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div></div></div>
+</main>
+
+<script>
+const ST = { ok: ['ok', 'Va bien'], watch: ['watch', 'À surveiller'], alert: ['siren', 'Urgent'], off: ['off', 'Muet'] };
+const stamp = (s) => `<span class="stamp ${s}"><svg class="i"><use href="#i-${ST[s][0]}"/></svg>${ST[s][1]}</span>`;
+const photo = (sp, p = 60) => `<span class="photo ${sp}" style="--p:${p}px"><svg><use href="#s-${sp}"/></svg></span>`;
+
+document.getElementById('b-todo').innerHTML = [
+  ['ovin', 'La sangle de Bamba a été coupée', 'À 1,8 km de la ferme. Allez voir tout de suite.', '<button class="btn danger xl"><svg class="i"><use href="#i-pin"/></svg>Voir sur la carte</button>'],
+  ['ovin', 'Teranga est très malade', 'Fièvre, et la bête ne bouge presque plus.', '<button class="btn primary xl"><svg class="i"><use href="#i-phone"/></svg>Appeler le vétérinaire</button>'],
+].map(([sp, h, p, b]) => `<div class="todo"><div class="who">${photo(sp)}<div>${stamp('alert')}<h4>${h}</h4><p>${p}</p></div></div>${b}</div>`).join('');
+
+document.getElementById('b-list').innerHTML = [
+  ['Bamba', 'ovin', 'Ladoum', 'alert', 'XS‑0132'], ['Teranga', 'ovin', 'Ladoum', 'alert', 'XS‑0134'], ['Coumba', 'bovin', 'Gobra', 'watch', 'XS‑0133'],
+  ['Mame Diarra', 'ovin', 'Ladoum', 'watch', 'XS‑0138'], ['Fatou', 'caprin', 'Chèvre du Sahel', 'off', 'XS‑0136'], ['Awa', 'caprin', 'Chèvre rousse', 'ok', 'XS‑0139'],
+].map(([n, sp, br, s, c]) => `<div class="animal">${photo(sp)}<div style="flex:1;min-width:0"><div class="nm">${n}</div><div class="br">${br}</div><div class="id">${c}</div></div>${stamp(s)}</div>`).join('');
+
+const NAV = [['home', 'Accueil'], ['paw', 'Mes bêtes'], ['map', 'Carte'], ['vet', 'Vétérinaire'], ['wallet', 'Payer']];
+document.querySelectorAll('nav.nav').forEach((n) => {
+  n.innerHTML = NAV.map(([i, l], k) => `<a class="${k == n.dataset.on ? 'on' : ''}"><svg class="i"><use href="#i-${i}"/></svg>${l}</a>`).join('');
+});
+</script>
+</body>
+</html>

@@ -9,7 +9,7 @@ import {
   FlaskConical,
   Gauge,
   Info,
-  Loader,
+  Hourglass,
   PhoneOff,
   RotateCcw,
   Smartphone,
@@ -140,11 +140,11 @@ export function PayPage() {
     <FarmerPage title={t('nav.pay')} say={say}>
       <section className="card p-5 md:p-6">
         <div className="flex flex-wrap items-center gap-4">
-          <span className={`grid size-16 flex-none place-items-center rounded-[18px] ${iconCls}`}>
+          <span className={`grid flex-none place-items-center ${iconCls.replace(/bg-\S+/g, '')}`}>
             <StateIcon className="size-9" aria-hidden />
           </span>
           <div className="min-w-[12rem] flex-1">
-            <h2 className="font-display text-[28px] leading-tight font-semibold md:text-[32px]">{headline}</h2>
+            <h2 className="font-display text-2xl leading-tight font-bold md:text-3xl">{headline}</h2>
             {data.paidUntil && (
               <p className="m-0 text-lg text-ink-2">
                 {(data.daysLeft ?? 0) >= 0
@@ -154,7 +154,7 @@ export function PayPage() {
             )}
           </div>
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-bold ${iconCls}`}
+            className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 font-bold ${iconCls}`}
           >
             {tone === 'ok' ? <CircleCheck className="size-5" aria-hidden /> : <StateIcon className="size-5" aria-hidden />}
             {t(`pay.status.${data.state ?? 'none'}`)}
@@ -164,17 +164,17 @@ export function PayPage() {
           <>
             <div className="mt-5 flex gap-1" aria-label={t('pay.barLabel', { count: left })} role="img">
               {Array.from({ length: 30 }, (_, k) => (
-                <i key={k} className={`h-3.5 flex-1 rounded-full ${k < left ? 'bg-gold' : 'bg-line'}`} />
+                <i key={k} className={`h-3.5 flex-1 rounded-sm ${k < left ? 'bg-gold' : 'bg-line'}`} />
               ))}
             </div>
-            <div className="mt-1.5 flex justify-between text-[15px] text-muted">
+            <div className="mt-1.5 flex justify-between text-sm text-muted">
               <span>{t('pay.today')}</span>
               {data.paidUntil && <span>{formatDate(new Date(data.paidUntil)).slice(0, 5)}</span>}
             </div>
           </>
         )}
         {data.reduced && (
-          <p className="mt-4 mb-0 rounded-2xl bg-watch-soft p-4 text-[17px] text-ink">
+          <p className="mt-4 mb-0 rounded-lg bg-watch-soft p-4 text-base text-ink">
             {data.state === 'suspended' ? t('pay.suspendedExplain') : t('pay.degradedExplain')}
           </p>
         )}
@@ -192,17 +192,17 @@ export function PayPage() {
       ) : current ? (
         <section className="card grid gap-4 border-2 border-info p-5 md:p-6" aria-live="polite">
           <div className="flex flex-wrap items-center gap-4">
-            <span className="grid size-14 flex-none place-items-center rounded-2xl bg-info-soft text-info">
-              <Loader className="size-8 animate-spin" aria-hidden />
+            <span className="grid flex-none place-items-center text-info">
+              <Hourglass className="size-8" aria-hidden />
             </span>
             <div className="min-w-[12rem] flex-1">
-              <h3 className="text-[21px] font-bold">{t('pay.validate', { provider: providerName(current.provider) })}</h3>
+              <h3 className="text-lg font-bold">{t('pay.validate', { provider: providerName(current.provider) })}</h3>
               <p className="m-0 text-ink-2">{t('pay.validateHint', { amount: formatFcfa(current.amountFcfa) })}</p>
             </div>
             <ListenButton text={t('pay.validate', { provider: providerName(current.provider) })} compact />
           </div>
           {data.sandbox && (
-            <div className="grid gap-3 rounded-2xl border-2 border-dashed border-line p-4">
+            <div className="grid gap-3 rounded-lg border-2 border-dashed border-line p-4">
               <p className="m-0 flex items-center gap-2 font-bold text-ink-2">
                 <FlaskConical className="size-5" aria-hidden />
                 {t('pay.sandbox')}
@@ -232,7 +232,7 @@ export function PayPage() {
         <section className="card grid gap-4 p-5 md:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div className="font-display text-[30px] font-semibold">{formatFcfa(data.quote.amountFcfa)}</div>
+              <div className="font-display text-3xl font-bold">{formatFcfa(data.quote.amountFcfa)}</div>
               <div className="text-ink-2">
                 {t('pay.forAnimals', { count: data.equippedAnimals, days: data.quote.days })}
               </div>
@@ -249,7 +249,7 @@ export function PayPage() {
               {t('pay.withOm')}
             </Button>
           </div>
-          <p className="m-0 text-[15px] text-muted">{t('pay.hint')}</p>
+          <p className="m-0 text-sm text-muted">{t('pay.hint')}</p>
         </section>
       )}
 
@@ -262,9 +262,7 @@ export function PayPage() {
               return (
                 <li key={p.id} className="flex items-center gap-4 py-3.5">
                   <span
-                    className={`grid size-12 flex-none place-items-center rounded-[14px] ${
-                      ok ? 'bg-ok-soft text-ok' : 'bg-off-soft text-off'
-                    }`}
+                    className={`grid size-8 flex-none place-items-center ${ok ? 'text-ok' : 'text-off'}`}
                   >
                     {ok ? <Check className="size-6" aria-hidden /> : p.status === 'refunded' ? <RotateCcw className="size-6" aria-hidden /> : <X className="size-6" aria-hidden />}
                   </span>
@@ -275,7 +273,7 @@ export function PayPage() {
                     </div>
                   </div>
                   <span
-                    className={`rounded-full px-3 py-1 font-bold ${ok ? 'bg-ok-soft text-ok' : 'bg-off-soft text-off'}`}
+                    className={`rounded-md px-3 py-1 font-bold ${ok ? 'bg-ok-soft text-ok' : 'bg-off-soft text-off'}`}
                   >
                     {ok ? t('pay.plusDays', { count: p.days ?? 30 }) : t(`pay.payStatus.${p.status}`)}
                   </span>

@@ -20,7 +20,7 @@ export function CodeInput({
   size?: 'lg' | 'md';
 }) {
   const ref = useRef<HTMLInputElement>(null);
-  const box = size === 'lg' ? 'h-[68px] text-[32px]' : 'h-14 text-2xl';
+  const box = size === 'lg' ? 'h-[68px] text-3xl' : 'h-14 text-2xl';
   return (
     <div className="relative" onClick={() => ref.current?.focus()}>
       <input
@@ -42,11 +42,11 @@ export function CodeInput({
           return (
             <span
               key={i}
-              className={`grid place-items-center rounded-2xl border-2 bg-surface font-bold tabular-nums ${box} ${
+              className={`grid place-items-center rounded-lg border-2 bg-surface font-bold tabular-nums ${box} ${
                 invalid
                   ? 'border-alert text-alert'
                   : active
-                    ? 'border-line peer-focus:border-emerald peer-focus:ring-4 peer-focus:ring-emerald/15'
+                    ? 'border-field peer-focus:border-ink'
                     : value[i]
                       ? 'border-ink-2'
                       : 'border-line'

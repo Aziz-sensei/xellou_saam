@@ -1,46 +1,94 @@
 @import 'tailwindcss';
 @import '@fontsource/atkinson-hyperlegible/400.css';
 @import '@fontsource/atkinson-hyperlegible/700.css';
-@import '@fontsource-variable/fraunces';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
 
-/* Design tokens — maquette retenue « Sahel Premium · KISS » (docs/05-principes-kiss.md) */
+/*
+ * Jetons — refonte « La boucle » (design/refonte/direction-a.html).
+ * Une interface de plein air : fond gris-vert, encre presque noire, vert pâturage pour les actions,
+ * et un seul accent, le jaune de la boucle d'oreille, toujours cerné d'encre.
+ * Toute décision visuelle vit ici ; les composants n'ont pas de valeur en dur.
+ */
 @theme {
   --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
-  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
 
-  --color-canvas: #f6f5f1;
+  /* Échelle de texte (corps ≥ 17 px : lecteurs débutants, plein soleil) */
+  --text-xs: 0.8125rem; /* 13 */
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9375rem; /* 15 */
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem; /* 17 */
+  --text-base--line-height: 1.55;
+  --text-lg: 1.1875rem; /* 19 */
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.375rem; /* 22 */
+  --text-xl--line-height: 1.2;
+  --text-2xl: 1.75rem; /* 28 */
+  --text-2xl--line-height: 1.1;
+  --text-3xl: 2.25rem; /* 36 */
+  --text-3xl--line-height: 1.04;
+  --text-4xl: 2.75rem; /* 44 */
+  --text-4xl--line-height: 1;
+
+  /* Neutres teintés vers le pâturage */
+  --color-canvas: #eef0eb;
   --color-surface: #ffffff;
-  --color-ink: #13201a;
-  --color-ink-2: #3e4a44;
-  --color-muted: #6b7570;
-  --color-line: #e3e2db;
-  --color-line-2: #efeee8;
+  --color-ink: #1b1f1a;
+  --color-ink-2: #3a413a;
+  --color-muted: #555c55;
+  --color-line: #d5d9d2;
+  --color-line-2: #e4e7e1;
+  --color-field: #8c938b; /* bord des champs : 3,1:1 sur blanc */
 
-  --color-forest: #0e3b2e;
-  --color-emerald: #1c7c54;
-  --color-sage: #e5eee7;
-  --color-gold: #c2913a;
-  --color-gold-soft: #f7efdf;
+  /* Marque */
+  --color-forest: #1d5b3c; /* pâturage : actions principales, menu actif */
+  --color-forest-deep: #154630;
+  --color-emerald: #1e7a46;
+  --color-sage: #e1ebe3;
+  --color-tag: #f2c230; /* la boucle d'oreille : accent rare, toujours cerné d'encre */
+  --color-gold: #7a5600; /* ocre lisible : « en attente » */
+  --color-gold-soft: #fbf1cf;
 
   /* États : toujours icône + mot + couleur */
-  --color-ok: #1c7c54;
-  --color-ok-soft: #e4f2e9;
-  --color-watch: #b45309;
-  --color-watch-ring: #e39a2d;
-  --color-watch-soft: #fdf0dc;
-  --color-alert: #b42318;
-  --color-alert-soft: #fde8e6;
-  --color-alert-line: #f1c4be;
-  --color-off: #6b7570;
-  --color-off-soft: #eeefec;
-  --color-info: #1e5aa8;
-  --color-info-soft: #e8f0fb;
+  --color-ok: #1e7a46;
+  --color-ok-soft: #e9f3ec;
+  --color-watch: #a95600;
+  --color-watch-ring: #d98a2b;
+  --color-watch-soft: #fbf1e5;
+  --color-alert: #c1271d;
+  --color-alert-deep: #9c1f17;
+  --color-alert-soft: #f8e3e1;
+  --color-alert-line: #e8b4ae;
+  --color-off: #555c55;
+  --color-off-soft: #e6e8e4;
+  --color-info: #1f5aa6;
+  --color-info-soft: #e3ecf7;
 
+  /* Fonds des silhouettes, par espèce */
+  --color-sp-ovin: #e9dfcb;
+  --color-sp-bovin: #d7dce3;
+  --color-sp-caprin: #dce3d0;
+
+  /* Opérateurs de paiement (couleurs de leurs marques) */
   --color-wave: #1a8fe3;
   --color-om: #e8590c;
 
-  --radius-card: 18px;
-  --shadow-card: 0 1px 2px rgb(16 24 20 / 0.05), 0 2px 6px rgb(16 24 20 / 0.05);
+  /* Arrondis : petits et volontaires. Seule la boucle est vraiment arrondie. */
+  --radius-xs: 2px; /* élément collé dans un cadre : 6 − bordure − marge */
+  --radius-sm: 3px;
+  --radius: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  --radius-3xl: 10px;
+  --radius-card: 6px;
+
+  /* Les surfaces se séparent par des traits ; l'ombre est réservée à ce qui flotte. */
+  --shadow-card: none;
+  --shadow-float: 0 12px 32px rgb(27 31 26 / 0.18), 0 2px 6px rgb(27 31 26 / 0.12);
 }
 
 @layer base {
@@ -51,33 +99,75 @@
     @apply bg-canvas font-sans text-ink;
   }
   :focus-visible {
-    outline: 3px solid var(--color-gold);
+    outline: 3px solid var(--color-ink);
     outline-offset: 2px;
-    border-radius: 8px;
+    box-shadow: 0 0 0 2px var(--color-tag);
   }
   h1,
   h2,
   h3 {
     @apply m-0;
   }
+  .font-display {
+    letter-spacing: 0.005em;
+  }
+  .tabular-nums,
+  td,
+  .font-display {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 @layer components {
+  /* Un objet séparé (une bête, un paiement) : trait fin, petit arrondi, sans ombre. */
   .card {
-    @apply rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-card)];
+    @apply rounded-[var(--radius-card)] border border-line bg-surface;
   }
   .section-title {
-    @apply mt-8 mb-3.5 flex items-center gap-3 font-display text-[22px] font-semibold;
+    @apply mt-8 mb-3 flex items-center gap-3 font-display text-xl font-bold tracking-[0.04em] uppercase;
+  }
+  /*
+   * Listes de l'équipe sur téléphone : chaque ligne du tableau devient un bloc empilé
+   * (première cellule en tête), au lieu d'un tableau coupé à droite.
+   */
+  @media (width < 40rem) {
+    .table-stack {
+      min-width: 0 !important;
+    }
+    .table-stack thead {
+      display: none;
+    }
+    .table-stack :is(tbody, tr, td) {
+      display: block;
+    }
+    .table-stack tr {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--color-line);
+    }
+    .table-stack td {
+      padding: 0.125rem 1rem !important;
+      border: 0 !important;
+      text-align: left !important;
+    }
+    .table-stack td:empty {
+      display: none;
+    }
+  }
+  .section-title :is(a, button) {
+    @apply font-sans tracking-normal normal-case;
   }
 }
 
-@keyframes beat {
-  50% {
-    transform: scale(1.06);
-  }
-}
-
-/* Carte : pastilles des bêtes (lot 5) — nom toujours écrit à côté de la couleur (règle KISS 2). */
+/* Carte : pastilles des bêtes — nom toujours écrit à côté de la couleur (règle KISS 2). */
 .xs-pin {
   display: inline-flex;
   align-items: center;
@@ -93,33 +183,45 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 3px solid #fff;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  border: 3px solid var(--color-surface);
+  box-shadow: 0 0 0 1.5px var(--color-ink);
   flex: none;
 }
 .xs-pin .xs-name {
-  padding: 3px 7px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.92);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  padding: 3px 6px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-ink);
+  background: var(--color-surface);
   white-space: nowrap;
 }
 .xs-pin-on .xs-dot {
   width: 24px;
   height: 24px;
-  outline: 3px solid var(--color-gold);
 }
 .xs-pin-on .xs-name {
-  background: var(--color-forest);
-  color: #fff;
+  background: var(--color-tag);
 }
 .xs-pin:focus-visible {
-  outline: 3px solid var(--color-gold);
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
 }
 
-/* Rapports (lot 9) : « Imprimer / PDF » garde le contenu seul, sur fond blanc, sans couper les cartes. */
+/* Contrôles de la carte : plats comme le reste (petit arrondi, trait d'encre, pas d'ombre). */
+.xs-map .maplibregl-ctrl-group {
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+.xs-map .maplibregl-ctrl-group button + button {
+  border-top-color: var(--color-line);
+}
+.xs-map .maplibregl-ctrl-attrib.maplibregl-compact,
+.xs-map .maplibregl-ctrl-attrib-button {
+  border-radius: var(--radius-sm);
+}
+
+/* Rapports : « Imprimer / PDF » garde le contenu seul, sur fond blanc, sans couper les cartes. */
 @media print {
   @page {
     margin: 12mm;
@@ -128,7 +230,6 @@
     background: #fff;
   }
   .card {
-    box-shadow: none;
     break-inside: avoid;
   }
 }

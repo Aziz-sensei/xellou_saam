@@ -27,8 +27,23 @@
 
 ## Typographie
 
-- Titres et phrases d'état : **Fraunces** 600.
+- Titres, chiffres et phrases d'état : **Barlow Condensed** 600/700 (refonte « La boucle », 8 décembre 2026 ; remplace Fraunces).
 - Texte : **Atkinson Hyperlegible** (conçue pour la lecture difficile : I / l / 1 et O / 0 bien distincts).
+
+## Refonte « La boucle » (8 décembre 2026)
+
+Maquette : `design/refonte/direction-a.html`. Jetons : `apps/web/src/styles.css`.
+
+- **Logo du projet** (fourni le 8 décembre 2026) : bœuf, bélier et chèvre à collier sur la carte du Sénégal (`apps/web/src/assets/logo*.webp`, fond détouré). L'icône d'onglet reste la boucle : l'illustration est illisible à 16 px.
+- **Signature : la boucle d'oreille jaune** (`#F2C230`, toujours cernée d'encre). Elle porte le numéro du collier de la bête (XS‑0132 → « 0132 ») sur la photo, la liste, la fiche et l'alerte plein écran.
+- Palette : fond `#EEF0EB`, encre `#1B1F1A`, vert pâturage `#1D5B3C` (actions et menu), états inchangés dans leur sens (va bien, à surveiller, urgent, sans signal, écouter).
+- Traits fins au lieu de cartes, arrondis de 6 px, pas d'ombre sauf ce qui flotte, pas de dégradé.
+- L'état d'une bête est dit une seule fois (étiquette icône + mot + couleur), plus en triple (anneau + pastille + étiquette).
+- **Étiquettes seulement pour les exceptions** dans l'espace équipe : pas de « En service », « Actif », « Confirmé », « Nouvelle » ou « OK » répétés sur chaque ligne. Côté éleveur, l'état de chaque bête reste affiché (règle n°2).
+- **Pas d'animation en boucle** (ni clignotement de chargement, ni roue qui tourne) ; pas d'emoji : des icônes Lucide.
+- **Arrondis concentriques** : un élément collé dans un cadre prend l'arrondi du cadre moins la bordure et l'écart (jeton `--radius-xs` = 2 px dans un cadre de 6 px).
+
+**Écart assumé avec « À éviter » ci-dessous :** le numéro sur la boucle est un code. Il est montré sans préfixe, sur la forme que l'éleveur connaît (la boucle d'oreille réelle), comme un repère visuel à reconnaître et non un texte à lire ; le nom et la photo restent premiers. À valider pendant le test terrain avec les éleveurs (points ouverts).
 
 ## À éviter dans l'Espace Éleveur
 

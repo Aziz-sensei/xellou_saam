@@ -21,12 +21,12 @@ export function PlanBanner({ state, paidUntil }: { state: string | null; paidUnt
   const red = s === 'suspended';
   return (
     <section
-      className={`mb-5 flex flex-wrap items-center gap-4 rounded-[20px] border-2 bg-surface p-4 shadow-[var(--shadow-card)] ${
+      className={`mb-5 flex flex-wrap items-center gap-4 rounded-lg border-2 bg-surface p-4 ${
         red ? 'border-alert-line' : 'border-gold'
       }`}
     >
       <span
-        className={`grid size-14 flex-none place-items-center rounded-2xl ${red ? 'bg-alert-soft text-alert' : 'bg-gold-soft text-[#8A6216]'}`}
+        className={`grid flex-none place-items-center ${red ? 'text-alert' : 'text-gold'}`}
       >
         <Icon className="size-8" aria-hidden />
       </span>

@@ -1,7 +1,20 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Box, Link2, Link2Off, Lightbulb, Pencil, Power, PowerOff, Search, Trash2, Volume2, Wrench } from 'lucide-react';
+import {
+  ArrowRight,
+  Box,
+  Lightbulb,
+  Link2,
+  Link2Off,
+  Pencil,
+  Power,
+  PowerOff,
+  Search,
+  Trash2,
+  Volume2,
+  Wrench,
+} from 'lucide-react';
 import { formatDate, formatTime } from '@xellou/shared';
 import { AdminHeader, adminInput, Modal, Pill } from '../../components/AdminUi';
 import { Button } from '../../components/Button';
@@ -126,7 +139,7 @@ export function CollarPage() {
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <section className="card grid content-start gap-4 p-5">
-          <h2 className="font-display text-lg font-semibold">{t('adm.collars.colAnimal')}</h2>
+          <h2 className="font-display text-lg font-bold">{t('adm.collars.colAnimal')}</h2>
           {d.animal ? (
             <div className="flex flex-wrap items-center gap-3">
               <div>
@@ -190,7 +203,7 @@ export function CollarPage() {
         </section>
 
         <section className="card p-5">
-          <h2 className="mb-3 font-display text-lg font-semibold">{t('adm.collars.service')}</h2>
+          <h2 className="mb-3 font-display text-lg font-bold">{t('adm.collars.service')}</h2>
           <dl className="m-0 grid gap-x-6 gap-y-3 sm:grid-cols-2">
             {service.map(([k, v]) => (
               <div key={k}>
@@ -202,7 +215,7 @@ export function CollarPage() {
         </section>
 
         <section className="card p-5">
-          <h2 className="mb-3 font-display text-lg font-semibold">{t('adm.collars.identity')}</h2>
+          <h2 className="mb-3 font-display text-lg font-bold">{t('adm.collars.identity')}</h2>
           <dl className="m-0 grid gap-x-6 gap-y-3 sm:grid-cols-2">
             {facts.map(([k, v]) => (
               <div key={k}>
@@ -214,13 +227,13 @@ export function CollarPage() {
         </section>
 
         <section className="card p-5">
-          <h2 className="mb-3 font-display text-lg font-semibold">{t('adm.collars.commands')}</h2>
+          <h2 className="mb-3 font-display text-lg font-bold">{t('adm.collars.commands')}</h2>
           {d.commands.length === 0 ? (
             <p className="m-0 text-ink-2">{t('adm.collars.noCommands')}</p>
           ) : (
             <ul className="m-0 grid list-none gap-2 p-0">
               {d.commands.map((c) => (
-                <li key={c.id} className="flex flex-wrap items-center gap-2 text-[15px]">
+                <li key={c.id} className="flex flex-wrap items-center gap-2 text-sm">
                   <b>{t(`collar.cmd.${c.type}`)}</b>
                   <Pill tone={c.status === 'acknowledged' ? 'ok' : c.status === 'expired' || c.status === 'failed' ? 'alert' : 'info'}>
                     {t(`collar.status.${c.status}`)}
@@ -233,19 +246,19 @@ export function CollarPage() {
         </section>
 
         <section className="card p-5">
-          <h2 className="mb-3 font-display text-lg font-semibold">{t('adm.collars.history')}</h2>
+          <h2 className="mb-3 font-display text-lg font-bold">{t('adm.collars.history')}</h2>
           {d.history.length === 0 ? (
             <p className="m-0 text-ink-2">{t('adm.collars.noHistory')}</p>
           ) : (
             <ul className="m-0 grid list-none gap-2 p-0">
               {d.history.map((h) => (
-                <li key={h.id} className="flex flex-wrap items-baseline gap-2 text-[15px]">
+                <li key={h.id} className="flex flex-wrap items-baseline gap-2 text-sm">
                   <Link to={`/admin/animaux/${h.animalId}`} className="font-bold hover:underline">
                     {h.animalName}
                   </Link>
                   <span className="text-muted">{h.farmName}</span>
                   <span className="ml-auto text-sm tabular-nums text-ink-2">
-                    {formatDate(new Date(h.startedAt))} → {h.endedAt ? formatDate(new Date(h.endedAt)) : t('adm.collars.present')}
+                    {formatDate(new Date(h.startedAt))} <ArrowRight className="inline size-4 align-[-2px]" aria-hidden /><span className="sr-only">→</span> {h.endedAt ? formatDate(new Date(h.endedAt)) : t('adm.collars.present')}
                   </span>
                 </li>
               ))}
@@ -254,12 +267,12 @@ export function CollarPage() {
         </section>
 
         <section className="card overflow-x-auto p-5 lg:col-span-2">
-          <h2 className="mb-3 font-display text-lg font-semibold">{t('adm.collars.messages')}</h2>
+          <h2 className="mb-3 font-display text-lg font-bold">{t('adm.collars.messages')}</h2>
           {d.messages.length === 0 ? (
             <p className="m-0 text-ink-2">{t('adm.collars.noMessages')}</p>
           ) : (
             <table className="w-full min-w-[640px] border-collapse text-left text-sm whitespace-nowrap tabular-nums">
-              <thead className="text-[12px] text-muted uppercase">
+              <thead className="text-xs text-muted uppercase">
                 <tr>
                   <th className="py-1.5 pr-3 font-bold">{t('adm.collars.colTime')}</th>
                   <th className="py-1.5 pr-3 font-bold">{t('adm.collars.colTemp')}</th>
@@ -277,7 +290,7 @@ export function CollarPage() {
                     <td className="py-1.5 pr-3">{m.activity ?? '—'}</td>
                     <td className="py-1.5 pr-3">{m.batteryPct !== null ? `${m.batteryPct} %` : '—'}</td>
                     <td className="py-1.5 pr-3">{m.rssi !== null ? `${m.rssi} dBm` : '—'}</td>
-                    <td className="py-1.5 font-mono text-[12.5px]">
+                    <td className="py-1.5 font-mono text-xs">
                       {m.lat !== null && m.lng !== null ? `${m.lat.toFixed(5)}, ${m.lng.toFixed(5)}` : '—'}
                     </td>
                   </tr>
@@ -377,7 +390,7 @@ function AssignPicker({ busy, onPick }: { busy: boolean; onPick: (animalId: stri
   const { data } = useApi<Page<AnimalSummary>>(`/animals?${qs}`);
   return (
     <div className="grid gap-3">
-      <label className="flex h-11 items-center gap-2 rounded-xl border-2 border-line bg-white px-3 focus-within:border-emerald">
+      <label className="flex h-11 items-center gap-2 rounded-xl border-2 border-field bg-surface px-3 focus-within:border-ink">
         <Search className="size-5 text-muted" aria-hidden />
         <input
           className={`${adminInput} h-auto border-0 p-0 focus:ring-0`}

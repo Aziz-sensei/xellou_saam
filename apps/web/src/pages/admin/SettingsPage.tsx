@@ -2,6 +2,7 @@ import { type FormEvent, type ReactNode, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
+  ArrowRight,
   Check,
   Download,
   Globe,
@@ -13,7 +14,6 @@ import {
   Plus,
   Radio,
   RotateCcw,
-  ShieldCheck,
   SlidersHorizontal,
   Users,
   Wallet,
@@ -151,7 +151,7 @@ function ThresholdsTab({ editable }: { editable: boolean }) {
       <div className="grid gap-4 xl:grid-cols-3">
         {GROUPS.map((g) => (
           <section key={g} className="card p-4">
-            <h2 className="mb-1 font-display text-lg font-semibold">{t(`adm.settings.group.${g}`)}</h2>
+            <h2 className="mb-1 font-display text-lg font-bold">{t(`adm.settings.group.${g}`)}</h2>
             <p className="mt-0 mb-4 text-sm text-muted">{t(`adm.settings.groupHint.${g}`)}</p>
             <div className="grid gap-5">
               {SETTING_KEYS.filter((k) => SETTINGS[k].group === g).map((k) => (
@@ -239,7 +239,7 @@ function SettingRow<K extends SettingKey>({
             onChange={(e) => onChange((e.target.value === '' ? Number.NaN : Number(e.target.value)) as Settings[K])}
           />
           <span className="text-ink-2">{meta.unit}</span>
-          <span className="text-[13px] text-muted">
+          <span className="text-xs text-muted">
             {t('adm.settings.bounds', { min: meta.min, max: meta.max })}
           </span>
         </div>
@@ -247,7 +247,7 @@ function SettingRow<K extends SettingKey>({
         <DaysEditor id={id} days={value as number[]} disabled={disabled} min={meta.min} max={meta.max} maxItems={meta.maxItems} onChange={(d) => onChange(d as Settings[K])} />
       )}
       {error && <span className="text-sm font-bold text-alert">{error}</span>}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
         <span>
           {t('adm.settings.spec', { value: defText, ref: meta.ref })}
         </span>
@@ -275,10 +275,10 @@ function DaysEditor({ id, days, disabled, min, max, maxItems, onChange }: { id: 
     <div className="grid gap-2">
       <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label={t('adm.settings.key.reminderDaysLeft')}>
         {days.map((d) => (
-          <li key={d} className="inline-flex items-center gap-1 rounded-full bg-info-soft py-1 pr-1 pl-3 font-bold text-info tabular-nums">
+          <li key={d} className="inline-flex items-center gap-1 rounded-md bg-info-soft py-1 pr-1 pl-3 font-bold text-info tabular-nums">
             {reminderLabel(d)}
             {!disabled && (
-              <button type="button" className="grid size-6 place-items-center rounded-full hover:bg-info/15" aria-label={t('adm.settings.removeDay', { day: reminderLabel(d) })} onClick={() => onChange(days.filter((x) => x !== d))}>
+              <button type="button" className="grid size-6 place-items-center rounded-sm hover:bg-info/15" aria-label={t('adm.settings.removeDay', { day: reminderLabel(d) })} onClick={() => onChange(days.filter((x) => x !== d))}>
                 <X className="size-3.5" aria-hidden />
               </button>
             )}
@@ -302,7 +302,7 @@ function DaysEditor({ id, days, disabled, min, max, maxItems, onChange }: { id: 
             <Plus aria-hidden />
             {t('adm.settings.addDay')}
           </Button>
-          <span id={`${id}-hint`} className="text-[13px] text-muted">
+          <span id={`${id}-hint`} className="text-xs text-muted">
             {t('adm.settings.daysHint')}
           </span>
         </div>
@@ -357,8 +357,8 @@ function TeamTab({ manager, selfId }: { manager: boolean; selfId: string }) {
         users.loading ? <Skeleton rows={4} /> : <LoadError error={users.error} onRetry={users.reload} />
       ) : (
         <div className="card overflow-x-auto">
-          <table className="w-full min-w-[860px] border-collapse text-left text-[15px]">
-            <thead className="border-b border-line text-[13px] text-muted uppercase">
+          <table className="w-full min-w-[860px] border-collapse text-left text-sm">
+            <thead className="border-b border-line text-xs text-muted uppercase">
               <tr>
                 <th className="px-4 py-3 font-bold">{t('adm.team.col.person')}</th>
                 <th className="px-4 py-3 font-bold">{t('adm.team.col.role')}</th>
@@ -403,13 +403,8 @@ function TeamTab({ manager, selfId }: { manager: boolean; selfId: string }) {
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex flex-wrap gap-1">
-                        {u.status === 'active' ? <Pill tone="ok">{t('adm.team.active')}</Pill> : <Pill tone="alert">{t('adm.team.suspended')}</Pill>}
-                        {u.mfaEnabled ? (
-                          <Pill tone="ok">
-                            <ShieldCheck className="size-3.5" aria-hidden />
-                            {t('adm.team.mfaOn')}
-                          </Pill>
-                        ) : (
+                        {u.status !== 'active' && <Pill tone="alert">{t('adm.team.suspended')}</Pill>}
+                        {u.mfaEnabled ? null : (
                           <Pill tone="watch">
                             <KeyRound className="size-3.5" aria-hidden />
                             {t('adm.team.mfaOff')}
@@ -441,8 +436,8 @@ function TeamTab({ manager, selfId }: { manager: boolean; selfId: string }) {
 
       <h2 className="section-title">{t('adm.team.matrix')}</h2>
       <div className="card overflow-x-auto">
-        <table className="w-full min-w-[720px] border-collapse text-left text-[15px]">
-          <thead className="border-b border-line text-[13px] text-muted uppercase">
+        <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+          <thead className="border-b border-line text-xs text-muted uppercase">
             <tr>
               <th className="px-4 py-3 font-bold">{t('adm.team.col.permission')}</th>
               {STAFF_ROLES.map((r) => (
@@ -505,11 +500,11 @@ function LanguagesTab() {
                   {ready ? <Pill tone="ok">{t('adm.langs.ready')}</Pill> : <Pill tone="watch">{t('adm.langs.waiting')}</Pill>}
                 </span>
               </div>
-              <div className="mt-3 h-2.5 rounded-full bg-line-2" aria-hidden>
-                <div className="h-full rounded-full bg-emerald" style={{ width: `${pct}%` }} />
+              <div className="mt-3 h-2.5 rounded-sm bg-line-2" aria-hidden>
+                <div className="h-full rounded-sm bg-emerald" style={{ width: `${pct}%` }} />
               </div>
               <div className="mt-1.5 text-sm text-ink-2 tabular-nums">{t('adm.langs.progress', { done, total, pct })}</div>
-              {!ready && <p className="mt-2 mb-0 text-[13px] text-muted">{t('adm.langs.fallback')}</p>}
+              {!ready && <p className="mt-2 mb-0 text-xs text-muted">{t('adm.langs.fallback')}</p>}
             </div>
           );
         })}
@@ -547,7 +542,7 @@ function IntegrationsTab() {
           const live = r.data![key].live;
           return (
             <div key={key} className="card flex gap-3 p-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sage text-forest">
+              <span className="grid flex-none place-items-center text-forest">
                 <Icon className="size-6" aria-hidden />
               </span>
               <div className="min-w-0 flex-1">
@@ -673,8 +668,8 @@ function AuditTab() {
         <p className="card m-0 p-6 text-center text-ink-2">{t('adm.audit.empty')}</p>
       ) : (
         <div className="card overflow-x-auto">
-          <table className="w-full min-w-[860px] border-collapse text-left text-[15px]">
-            <thead className="border-b border-line text-[13px] text-muted uppercase">
+          <table className="w-full min-w-[860px] border-collapse text-left text-sm">
+            <thead className="border-b border-line text-xs text-muted uppercase">
               <tr>
                 <th className="px-4 py-3 font-bold">{t('adm.reports.col.date')}</th>
                 <th className="px-4 py-3 font-bold">{t('adm.audit.actor')}</th>
@@ -700,7 +695,7 @@ function AuditTab() {
                     <b>{label(`adm.audit.actions.${a.action.replace(/\./g, '_')}`, a.action)}</b>
                     <div className="text-muted">
                       {label(`adm.audit.entities.${a.entity}`, a.entity)}
-                      {a.entityId && <span className="font-mono text-[13px]"> · {a.entityId.slice(0, 8)}</span>}
+                      {a.entityId && <span className="font-mono text-xs"> · {a.entityId.slice(0, 8)}</span>}
                     </div>
                   </td>
                   <td className="max-w-[28rem] px-4 py-2.5">
@@ -745,7 +740,7 @@ function AuditData({ data }: { data: unknown }) {
   const show = (v: unknown) => (Array.isArray(v) ? v.join(', ') : typeof v === 'object' && v !== null ? JSON.stringify(v) : String(v));
   const entries = Object.entries(data as Record<string, unknown>).slice(0, 6);
   return (
-    <ul className="m-0 grid list-none gap-0.5 p-0 text-[13.5px]">
+    <ul className="m-0 grid list-none gap-0.5 p-0 text-xs">
       {entries.map(([k, v]) => {
         const change = v && typeof v === 'object' && 'from' in v && 'to' in v ? (v as { from: unknown; to: unknown }) : null;
         return (
@@ -753,7 +748,7 @@ function AuditData({ data }: { data: unknown }) {
             <span className="text-muted">{t(`adm.settings.key.${k}`, { defaultValue: k })} : </span>
             {change ? (
               <>
-                {show(change.from)} → <b>{show(change.to)}</b>
+                {show(change.from)} <ArrowRight className="inline size-4 align-[-2px]" aria-hidden /><span className="sr-only">→</span> <b>{show(change.to)}</b>
               </>
             ) : (
               show(v)

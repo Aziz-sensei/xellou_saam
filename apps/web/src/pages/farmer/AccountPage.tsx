@@ -22,11 +22,11 @@ export function AccountPage() {
     <FarmerPage title={t('account.title')}>
       <div className="mx-auto grid max-w-[560px] gap-4">
         <div className="card flex items-center gap-4 p-5">
-          <span className="grid size-16 flex-none place-items-center rounded-[18px] bg-sage font-display text-2xl font-semibold text-forest">
+          <span className="grid size-16 flex-none place-items-center rounded-lg bg-sage font-display text-2xl font-bold text-forest">
             {initials}
           </span>
           <div>
-            <h2 className="font-display text-[26px] leading-tight font-semibold">
+            <h2 className="font-display text-2xl leading-tight font-bold">
               {user.fullName}
             </h2>
             <span className="text-ink-2">{t(`roles.${user.role}`)}</span>
@@ -35,7 +35,7 @@ export function AccountPage() {
         <div className="card grid gap-3 p-5">
           {user.phone && (
             <div className="flex items-center gap-4">
-              <span className="grid size-12 flex-none place-items-center rounded-[14px] bg-info-soft text-info">
+              <span className="grid flex-none place-items-center text-info">
                 <Phone className="size-6" aria-hidden />
               </span>
               <div>
@@ -46,7 +46,7 @@ export function AccountPage() {
           )}
           {user.farms.map((f) => (
             <div key={f.id} className="flex items-center gap-4">
-              <span className="grid size-12 flex-none place-items-center rounded-[14px] bg-ok-soft text-ok">
+              <span className="grid flex-none place-items-center text-ok">
                 <Home className="size-6" aria-hidden />
               </span>
               <div>

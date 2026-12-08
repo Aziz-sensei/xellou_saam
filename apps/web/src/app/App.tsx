@@ -33,6 +33,7 @@ import { SubscriptionsPage } from '../pages/admin/SubscriptionsPage';
 import { ReportsPage } from '../pages/admin/ReportsPage';
 import { SettingsPage } from '../pages/admin/SettingsPage';
 import { EnvBanner } from '../components/EnvBanner';
+import { NotFoundPage } from '../pages/NotFoundPage';
 import { VerifyPage } from '../pages/VerifyPage';
 import { PurchasePage, PurchasesPage } from '../pages/farmer/PurchasePage';
 import { RedirectIfSignedIn, RequireBreeder, RequireStaff } from '../auth/guards';
@@ -115,7 +116,7 @@ export function App() {
             <Route path="rapports" element={<ReportsPage />} />
             <Route path="parametres" element={<SettingsPage />} />
           </Route>
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
         </RealtimeProvider>
       </AuthProvider>

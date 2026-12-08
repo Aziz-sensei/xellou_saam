@@ -26,7 +26,7 @@ export const HEALTH_ICON: Record<HealthRecordType, LucideIcon> = {
 };
 
 const input =
-  'h-14 w-full rounded-2xl border-2 border-line bg-white px-4 text-lg outline-none focus:border-emerald focus:ring-4 focus:ring-emerald/15';
+  'h-14 w-full rounded-lg border-2 border-field bg-surface px-4 text-lg outline-none focus:border-ink';
 
 /** Carnet de santé : soins faits et à prévoir, ajout d'un soin en 3 choix. */
 export function HealthLog({
@@ -87,11 +87,11 @@ export function HealthLog({
             return (
               <li key={r.id} className="flex items-center gap-4 p-4">
                 <span
-                  className={`grid size-12 flex-none place-items-center rounded-[14px] ${
+                  className={`grid size-12 flex-none place-items-center rounded-lg ${
                     due
                       ? late
                         ? 'bg-alert-soft text-alert'
-                        : 'bg-gold-soft text-[#8A6216]'
+                        : 'bg-gold-soft text-gold'
                       : 'bg-ok-soft text-ok'
                   }`}
                 >
@@ -109,8 +109,8 @@ export function HealthLog({
                 </div>
                 {due ? (
                   <span
-                    className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-bold ${
-                      late ? 'bg-alert-soft text-alert' : 'bg-gold-soft text-[#6B4A0E]'
+                    className={`ml-auto inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-sm font-bold ${
+                      late ? 'bg-alert-soft text-alert' : 'bg-gold-soft text-gold'
                     }`}
                   >
                     <CalendarClock className="size-4" aria-hidden />
@@ -147,7 +147,7 @@ export function HealthLog({
                     type="button"
                     aria-pressed={on}
                     onClick={() => setType(ty)}
-                    className={`grid min-h-20 justify-items-center gap-1 rounded-2xl border-2 p-2.5 text-base font-bold ${
+                    className={`grid min-h-20 justify-items-center gap-1 rounded-lg border-2 p-2.5 text-base font-bold ${
                       on
                         ? 'border-emerald bg-ok-soft text-forest'
                         : 'border-line bg-surface text-ink-2'
@@ -182,7 +182,7 @@ export function HealthLog({
                     setPlanned(p);
                     if (!p && date > today) setDate(today);
                   }}
-                  className={`min-h-14 rounded-2xl border-2 px-3 text-lg font-bold ${
+                  className={`min-h-14 rounded-lg border-2 px-3 text-lg font-bold ${
                     planned === p
                       ? 'border-emerald bg-ok-soft text-forest'
                       : 'border-line bg-surface text-ink-2'

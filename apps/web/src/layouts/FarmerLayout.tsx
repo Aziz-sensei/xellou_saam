@@ -22,6 +22,7 @@ import { HerdProvider, useHerd } from '../farmer/HerdContext';
 import { UrgentAlert } from '../components/UrgentAlert';
 import { useLive } from '../lib/realtime';
 import { beep, type LiveAlert } from '../lib/alerts';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 /** Règle KISS n°5 : 5 menus, pas plus, toujours au même endroit. */
 const NAV: { to: string; icon: LucideIcon; key: string }[] = [
@@ -59,12 +60,12 @@ function FarmerShell() {
   const closeUrgent = useCallback(() => setUrgentId(null), []);
 
   return (
-    <div className="min-h-dvh text-[17px] md:grid md:grid-cols-[248px_1fr]">
+    <div className="min-h-dvh text-base md:grid md:grid-cols-[248px_1fr]">
       <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-surface px-4 py-[22px] md:flex">
         <div className="flex items-center gap-3 px-1.5 pb-6">
-          <Logo />
+          <Logo size={52} label="" />
           <div>
-            <b className="block font-display text-[21px] leading-none font-semibold">
+            <b className="block font-display text-xl leading-none font-bold tracking-[0.06em] uppercase">
               {t('app.name')}
             </b>
             <small className="mt-1 block text-sm text-muted">{farmName}</small>
@@ -77,7 +78,7 @@ function FarmerShell() {
               to={to}
               end={to === '/eleveur'}
               className={({ isActive }) =>
-                `flex min-h-[58px] items-center gap-3.5 rounded-[14px] px-4 text-lg font-bold ${
+                `flex min-h-[58px] items-center gap-3.5 rounded-lg px-4 text-lg font-bold ${
                   isActive ? 'bg-forest text-white' : 'text-ink-2 hover:bg-line-2'
                 }`
               }
@@ -86,7 +87,7 @@ function FarmerShell() {
               <span>{t(key)}</span>
               {to === '/eleveur' && urgent && (
                 <span
-                  className="ml-auto size-3 rounded-full bg-alert ring-3 ring-white"
+                  className="ml-auto size-3 rounded-full bg-alert ring-3 ring-surface"
                   aria-label={t('nav.alerts')}
                 />
               )}
@@ -132,15 +133,25 @@ function FarmerShell() {
             to={to}
             end={to === '/eleveur'}
             className={({ isActive }) =>
-              `relative grid justify-items-center gap-0.5 rounded-xl px-0.5 py-1.5 text-[13px] font-bold ${
-                isActive ? 'bg-sage text-forest' : 'text-ink-2'
+              `relative grid justify-items-center gap-0.5 px-0.5 py-1.5 text-xs font-bold ${
+                isActive ? 'text-ink' : 'text-muted hover:text-ink'
               }`
             }
           >
-            <Icon className="size-7" aria-hidden />
-            <span>{t(key)}</span>
-            {to === '/eleveur' && urgent && (
-              <span className="absolute top-1 right-[calc(50%-20px)] size-[11px] rounded-full border-2 border-white bg-alert" />
+            {({ isActive }) => (
+              <>
+                {isActive && (
+                  <span
+                    className="absolute inset-x-[20%] -top-[7px] h-[7px] rounded-b-sm border-[1.5px] border-t-0 border-ink bg-tag"
+                    aria-hidden
+                  />
+                )}
+                <Icon className="size-7" aria-hidden />
+                <span>{t(key)}</span>
+                {to === '/eleveur' && urgent && (
+                  <span className="absolute top-1 right-[calc(50%-20px)] size-[11px] rounded-full border-2 border-surface bg-alert" />
+                )}
+              </>
             )}
           </NavLink>
         ))}
@@ -162,6 +173,7 @@ export function FarmerPage({
   const { t } = useTranslation();
   const { user } = useAuth();
   const { unread } = useHerd();
+  useDocumentTitle(title);
   const initials = (user?.fullName ?? '')
     .split(' ')
     .map((w) => w[0])
@@ -169,37 +181,37 @@ export function FarmerPage({
     .join('');
   return (
     <>
-      <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-line bg-canvas/90 px-3.5 py-2.5 backdrop-blur md:px-7 md:py-3.5">
+      <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-line bg-surface px-3.5 py-2.5 md:px-7 md:py-3.5">
         <span className="md:hidden">
           <Logo size={40} />
         </span>
-        <h1 className="min-w-0 truncate font-display text-[21px] leading-tight font-semibold md:text-[26px]">
+        <h1 className="min-w-0 truncate font-display text-2xl leading-tight font-bold md:text-3xl">
           {title}
         </h1>
         <div className="ml-auto flex items-center gap-2.5">
           {say && <ListenButton text={say} compact />}
           <Link
             to="/langue"
-            className="hidden size-[52px] place-items-center rounded-[14px] border-2 border-line bg-surface md:grid"
+            className="hidden size-[52px] place-items-center rounded-lg border-2 border-field bg-surface hover:border-ink md:grid"
             aria-label={t('nav.language')}
           >
             <Languages className="size-6" aria-hidden />
           </Link>
           <Link
             to="/eleveur/messages"
-            className="relative grid size-[52px] place-items-center rounded-[14px] border-2 border-line bg-surface"
+            className="relative grid size-[52px] place-items-center rounded-lg border-2 border-field bg-surface hover:border-ink"
             aria-label={unread ? t('messages.bellUnread', { count: unread }) : t('messages.title')}
           >
             <Bell className="size-6" aria-hidden />
             {unread > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 grid h-6 min-w-6 place-items-center rounded-full border-2 border-white bg-alert px-1 text-[13px] leading-none font-bold text-white">
+              <span className="absolute -top-1.5 -right-1.5 grid h-6 min-w-6 place-items-center rounded-full border-2 border-surface bg-alert px-1 text-xs leading-none font-bold text-white">
                 {unread > 9 ? '9+' : unread}
               </span>
             )}
           </Link>
           <Link
             to="/eleveur/compte"
-            className="grid size-[52px] place-items-center rounded-[14px] bg-sage font-display text-lg font-semibold text-forest"
+            className="grid size-[52px] place-items-center rounded-lg bg-forest font-display text-xl font-bold text-white"
             aria-label={t('nav.account')}
           >
             {initials || '?'}

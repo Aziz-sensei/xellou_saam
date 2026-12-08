@@ -87,3 +87,8 @@ Changements par rapport à la v1 :
 À valider avant de figer : test avec 5 à 8 éleveurs (dont au moins 2 qui ne lisent pas), enregistrement des voix Wolof / Pulaar / Sérère, vraies photos d'animaux.
 
 **Aucune implémentation (backend, base de données, API, paiements, IoT) ne démarre sans votre validation explicite.**
+
+## Refonte (8 décembre 2026)
+
+Après l'audit de `REDESIGN.md` (rendu jugé trop « généré » : cartes partout, carrés d'icônes teintés, tuiles de chiffres, dégradés, police Fraunces sur fond crème), deux directions ont été proposées (`design/refonte/`). **Retenue : A « La boucle »**. Le principe KISS et les fonctions ne changent pas ; seule l'apparence change. Détails : `docs/05-principes-kiss.md`, section « Refonte ».
+

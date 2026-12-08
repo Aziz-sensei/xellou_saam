@@ -1,7 +1,13 @@
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { MapPin, Plus, Save, Trash2 } from 'lucide-react';
+import {
+  ArrowRight,
+  MapPin,
+  Plus,
+  Save,
+  Trash2,
+} from 'lucide-react';
 import { formatSenegalPhone, VET_RULES, type LatLng, type VetSlot } from '@xellou/shared';
 import { AdminField, AdminHeader, adminInput, Pill } from '../../components/AdminUi';
 import { Button } from '../../components/Button';
@@ -178,7 +184,7 @@ function VetForm({ vet }: { vet?: Vet & { contacts: number } }) {
               </AdminField>
 
               <div className="grid gap-1.5 sm:col-span-2">
-                <span className="text-[15px] font-bold">{t('adm.vets.languages')}</span>
+                <span className="text-sm font-bold">{t('adm.vets.languages')}</span>
                 <div className="flex flex-wrap gap-2">
                   {LANGS.map((l) => (
                     <label key={l} className="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-line px-3 font-bold has-checked:border-emerald has-checked:bg-ok-soft">
@@ -207,7 +213,7 @@ function VetForm({ vet }: { vet?: Vet & { contacts: number } }) {
             </section>
 
             <section className="card grid gap-3 p-5">
-              <h2 className="font-display text-lg font-semibold">{t('adm.vets.hours')}</h2>
+              <h2 className="font-display text-lg font-bold">{t('adm.vets.hours')}</h2>
               <p className="m-0 text-sm text-muted">{t('adm.vets.hoursHint')}</p>
               <ul className="grid gap-2">
                 {slots
@@ -229,7 +235,7 @@ function VetForm({ vet }: { vet?: Vet & { contacts: number } }) {
                           ))}
                         </select>
                         <input type="time" className={`${inline} w-full`} value={s.opens} onChange={(e) => setSlot(i, { opens: e.target.value })} aria-label={t('adm.vets.opens')} />
-                        <span aria-hidden className="hidden sm:inline">→</span>
+                        <ArrowRight aria-hidden className="hidden size-5 flex-none text-muted sm:block" />
                         <input type="time" className={`${inline} w-full`} value={s.closes} onChange={(e) => setSlot(i, { closes: e.target.value })} aria-label={t('adm.vets.closes')} aria-invalid={!!slotError(i)} />
                         <Button size="sm" variant="dangerOutline" onClick={() => setSlots((x) => x.filter((_, j) => j !== i))} aria-label={t('adm.vets.removeSlot')}>
                           <Trash2 aria-hidden />
@@ -257,7 +263,7 @@ function VetForm({ vet }: { vet?: Vet & { contacts: number } }) {
           </div>
 
           <section className="card grid gap-3 p-5 xl:sticky xl:top-4">
-            <h2 className="font-display text-lg font-semibold">{t('adm.vets.place')}</h2>
+            <h2 className="font-display text-lg font-bold">{t('adm.vets.place')}</h2>
             <p className="m-0 flex items-center gap-2 text-sm text-muted">
               <MapPin className="size-4" aria-hidden />
               {location ? t('adm.vets.placeSet') : t('adm.vets.placeHint')}
@@ -266,7 +272,7 @@ function VetForm({ vet }: { vet?: Vet & { contacts: number } }) {
               places={places}
               onMapClick={editor ? setLocation : undefined}
               label={t('adm.vets.place')}
-              className="h-[400px] rounded-2xl"
+              className="h-[400px] rounded-lg"
             />
             {errors.location && <span className="text-sm text-alert">{errors.location}</span>}
             <AdminField label={t('adm.vets.coverage')} error={errors.coverageKm}>

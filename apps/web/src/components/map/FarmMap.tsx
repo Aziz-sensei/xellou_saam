@@ -7,6 +7,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { circleRing, GEOFENCE_RULES, type LatLng, ringCenter, transformRing } from '@xellou/shared';
 import type { MapAnimal, Zone } from '../../lib/geo';
+import { token } from '../../lib/tokens';
 
 /**
  * Carte d'une ferme (MapLibre + fond OpenStreetMap, sans clé ni compte).
@@ -17,10 +18,10 @@ import type { MapAnimal, Zone } from '../../lib/geo';
 maplibregl.setWorkerUrl(workerUrl);
 
 const STATUS_COLOR: Record<string, string> = {
-  ok: '#1C7C54',
-  watch: '#D98512',
-  alert: '#B42318',
-  off: '#8C948F',
+  ok: token('ok'),
+  watch: token('watch-ring'),
+  alert: token('alert'),
+  off: token('field'),
 };
 
 export const OSM_STYLE: maplibregl.StyleSpecification = {
@@ -154,7 +155,7 @@ export default function FarmMap({
         type: 'fill',
         source: 'zones',
         paint: {
-          'fill-color': ['match', ['get', 'kind'], 'forbidden', '#B42318', '#1C7C54'],
+          'fill-color': ['match', ['get', 'kind'], 'forbidden', token('alert'), token('ok')],
           'fill-opacity': ['match', ['get', 'kind'], 'forbidden', 0.14, 0.12],
         },
       });
@@ -163,47 +164,47 @@ export default function FarmMap({
         type: 'line',
         source: 'zones',
         filter: ['==', ['get', 'kind'], 'allowed'],
-        paint: { 'line-color': '#1C7C54', 'line-width': 3 },
+        paint: { 'line-color': token('ok'), 'line-width': 3 },
       });
       m.addLayer({
         id: 'zones-forbidden-line',
         type: 'line',
         source: 'zones',
         filter: ['==', ['get', 'kind'], 'forbidden'],
-        paint: { 'line-color': '#B42318', 'line-width': 2.5, 'line-dasharray': [1, 1.5] },
+        paint: { 'line-color': token('alert'), 'line-width': 2.5, 'line-dasharray': [1, 1.5] },
       });
       m.addLayer({
         id: 'band',
         type: 'line',
         source: 'band',
-        paint: { 'line-color': '#C2913A', 'line-width': 2, 'line-dasharray': [3, 2] },
+        paint: { 'line-color': token('gold'), 'line-width': 2, 'line-dasharray': [3, 2] },
       });
       m.addLayer({
         id: 'track',
         type: 'line',
         source: 'track',
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': '#B42318', 'line-width': 3, 'line-dasharray': [2, 1.5] },
+        paint: { 'line-color': token('alert'), 'line-width': 3, 'line-dasharray': [2, 1.5] },
       });
       m.addLayer({
         id: 'draft-fill',
         type: 'fill',
         source: 'draft',
         filter: ['==', ['geometry-type'], 'Polygon'],
-        paint: { 'fill-color': ['match', ['get', 'kind'], 'forbidden', '#B42318', '#C2913A'], 'fill-opacity': 0.18 },
+        paint: { 'fill-color': ['match', ['get', 'kind'], 'forbidden', token('alert'), token('gold')], 'fill-opacity': 0.18 },
       });
       m.addLayer({
         id: 'draft-line',
         type: 'line',
         source: 'draft',
-        paint: { 'line-color': '#8A6216', 'line-width': 3, 'line-dasharray': [2, 1] },
+        paint: { 'line-color': token('gold'), 'line-width': 3, 'line-dasharray': [2, 1] },
       });
       m.addLayer({
         id: 'draft-points',
         type: 'circle',
         source: 'draft',
         filter: ['==', ['geometry-type'], 'Point'],
-        paint: { 'circle-radius': 6, 'circle-color': '#fff', 'circle-stroke-color': '#8A6216', 'circle-stroke-width': 3 },
+        paint: { 'circle-radius': 6, 'circle-color': token('surface'), 'circle-stroke-color': token('gold'), 'circle-stroke-width': 3 },
       });
       ready.current = true;
       for (const fn of waiting.current.splice(0)) fn(m);
@@ -324,7 +325,7 @@ export default function FarmMap({
       ref={box}
       role="application"
       aria-label={label}
-      className={`xs-map relative w-full overflow-hidden rounded-3xl border border-line ${className} ${
+      className={`xs-map relative w-full overflow-hidden rounded-lg border border-line ${className} ${
         onMapClick ? '[&_canvas]:cursor-crosshair' : ''
       }`}
     />

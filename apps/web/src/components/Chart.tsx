@@ -41,7 +41,7 @@ function Tooltip({ x, width, children }: { x: number; width: number; children: R
   const left = Math.min(Math.max(x, 70), width - 70);
   return (
     <div
-      className="pointer-events-none absolute top-0 -translate-x-1/2 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-center text-[13px] leading-tight whitespace-nowrap text-ink shadow-md"
+      className="pointer-events-none absolute top-0 -translate-x-1/2 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-center text-xs leading-tight whitespace-nowrap text-ink shadow-[var(--shadow-float)]"
       style={{ left }}
     >
       {children}
@@ -59,7 +59,7 @@ export function LineChart({
   from,
   to,
   height = 180,
-  color = 'var(--color-emerald)',
+  color = 'var(--color-forest)',
   domain,
   threshold,
   format,
@@ -208,7 +208,7 @@ export function LineChart({
       )}
       {h && (
         <Tooltip x={x(h.t)} width={width}>
-          <b className="block text-[14px]">{format(h.v!)}</b>
+          <b className="block text-sm">{format(h.v!)}</b>
           <span className="text-muted">{timeLabel(h.t)}</span>
         </Tooltip>
       )}
@@ -228,7 +228,7 @@ export interface Bar {
 export function BarChart({
   bars,
   height = 180,
-  color = 'var(--color-emerald)',
+  color = 'var(--color-forest)',
   reference,
   format,
   label,
@@ -320,7 +320,7 @@ export function BarChart({
       )}
       {h && (
         <Tooltip x={cx(hover!)} width={width}>
-          <b className="block text-[14px]">{h.v === null ? '—' : format(h.v)}</b>
+          <b className="block text-sm">{h.v === null ? '—' : format(h.v)}</b>
           <span className="text-muted">{h.tip}</span>
         </Tooltip>
       )}

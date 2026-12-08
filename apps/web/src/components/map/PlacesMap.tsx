@@ -5,6 +5,7 @@ import type { Feature, FeatureCollection } from 'geojson';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { circleRing, type LatLng } from '@xellou/shared';
 import { OSM_STYLE } from './FarmMap';
+import { token } from '../../lib/tokens';
 
 export interface MapPlace {
   id: string;
@@ -16,7 +17,7 @@ export interface MapPlace {
   radiusKm?: number;
 }
 
-const COLOR = { vet: '#2B5D9E', off: '#8C948F', farm: '#0E3B2E', draft: '#C2913A' } as const;
+const COLOR = { vet: token('info'), off: token('field'), farm: token('forest'), draft: token('gold') } as const;
 
 const fc = (features: Feature[]): FeatureCollection => ({ type: 'FeatureCollection', features });
 

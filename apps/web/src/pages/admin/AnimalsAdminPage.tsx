@@ -62,7 +62,7 @@ export function AnimalsAdminPage() {
       </AdminHeader>
 
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <label className="flex h-11 w-full max-w-md items-center gap-2 rounded-xl border-2 border-line bg-white px-3 focus-within:border-emerald">
+        <label className="flex h-11 w-full max-w-md items-center gap-2 rounded-xl border-2 border-field bg-surface px-3 focus-within:border-ink">
           <Search className="size-5 text-muted" aria-hidden />
           <input
             className="min-w-0 flex-1 bg-transparent outline-none"
@@ -115,8 +115,8 @@ export function AnimalsAdminPage() {
         <p className="card m-0 p-6 text-center text-ink-2">{t('adm.animals.empty')}</p>
       ) : (
         <div className="card overflow-x-auto">
-          <table className="w-full min-w-[820px] border-collapse text-left text-[15px]">
-            <thead className="border-b border-line text-[13px] text-muted uppercase">
+          <table className="table-stack w-full min-w-[820px] border-collapse text-left text-sm">
+            <thead className="border-b border-line text-xs text-muted uppercase">
               <tr>
                 <th className="px-4 py-3 font-bold">{t('adm.animals.colAnimal')}</th>
                 <th className="px-4 py-3 font-bold">{t('adm.animals.colFarm')}</th>
@@ -140,6 +140,7 @@ export function AnimalsAdminPage() {
                         size={44}
                         name={a.name}
                         photoUrl={a.photoUrl}
+                        collar={a.collar?.serial}
                         stolen={a.lifeStatus === 'stolen'}
                       />
                       <div>
@@ -161,20 +162,12 @@ export function AnimalsAdminPage() {
                     <StateMini status={a.status} noCollar={!a.collar} />
                   </td>
                   <td className="px-4 py-2.5">
-                    <Pill
-                      tone={
-                        a.lifeStatus === 'active'
-                          ? 'ok'
-                          : a.lifeStatus === 'stolen'
-                            ? 'alert'
-                            : 'off'
-                      }
-                    >
-                      {a.lifeStatus === 'stolen' && (
-                        <ShieldAlert className="size-3.5" aria-hidden />
-                      )}
-                      {t(`life.${a.lifeStatus}`, { context: a.sex })}
-                    </Pill>
+                    {a.lifeStatus !== 'active' && (
+                      <Pill tone={a.lifeStatus === 'stolen' ? 'alert' : 'off'}>
+                        {a.lifeStatus === 'stolen' && <ShieldAlert className="size-3.5" aria-hidden />}
+                        {t(`life.${a.lifeStatus}`, { context: a.sex })}
+                      </Pill>
+                    )}
                   </td>
                   <td className="px-4 py-2.5 tabular-nums">
                     {a.collar ? (

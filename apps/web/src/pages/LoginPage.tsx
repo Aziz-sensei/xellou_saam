@@ -10,6 +10,7 @@ import { CodeInput } from '../components/CodeInput';
 import { Notice } from '../components/Notice';
 import { api, ApiError, type SessionResponse } from '../lib/api';
 import { useAuth } from '../auth/AuthProvider';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 interface OtpRequestResponse {
   sent: boolean;
@@ -38,6 +39,7 @@ function useCountdown() {
 /** Connexion éleveur : numéro de téléphone puis code reçu par SMS. Deux écrans, une action chacun. */
 export function LoginPage() {
   const { t } = useTranslation();
+  useDocumentTitle(t('auth.title'));
   const { signIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -161,12 +163,12 @@ export function LoginPage() {
   }
 
   return (
-    <div className="grid min-h-dvh place-items-center bg-[radial-gradient(ellipse_at_top,#E5EEE7,var(--color-canvas)_60%)] px-[18px] py-7 text-[17px]">
+    <div className="grid min-h-dvh place-items-center px-[18px] py-7 text-base">
       <div className="grid w-full max-w-[520px] gap-5">
         <div className="flex items-center gap-3">
-          <Logo size={52} />
+          <Logo size={64} label="" />
           <div>
-            <b className="block font-display text-2xl leading-none font-semibold">
+            <b className="block font-display text-2xl leading-none font-bold">
               {t('app.name')}
             </b>
             <span className="text-muted">{t('auth.title')}</span>
@@ -182,14 +184,14 @@ export function LoginPage() {
               <div className="grid gap-2">
                 <label
                   htmlFor="phone"
-                  className="font-display text-[26px] leading-tight font-semibold"
+                  className="font-display text-2xl leading-tight font-bold"
                 >
                   {t('auth.phoneLabel')}
                 </label>
                 <p className="m-0 text-ink-2">{t('auth.phoneHint')}</p>
               </div>
               <div
-                className={`flex h-[72px] items-stretch overflow-hidden rounded-2xl border-2 bg-surface focus-within:border-emerald focus-within:ring-4 focus-within:ring-emerald/15 ${
+                className={`flex h-[72px] items-stretch overflow-hidden rounded-lg border-2 bg-surface focus-within:border-ink ${
                   error ? 'border-alert' : 'border-line'
                 }`}
               >
@@ -209,7 +211,7 @@ export function LoginPage() {
                   placeholder="77 000 00 01"
                   autoFocus
                   aria-invalid={!!error}
-                  className="min-w-0 flex-1 bg-transparent px-4 text-[28px] font-bold tracking-wide tabular-nums outline-none placeholder:font-normal placeholder:text-[#B5BAB6]"
+                  className="min-w-0 flex-1 bg-transparent px-3 text-xl font-bold sm:px-4 sm:text-2xl tracking-wide tabular-nums outline-none placeholder:font-normal placeholder:text-field"
                 />
               </div>
               {anyLogin && (
@@ -234,7 +236,7 @@ export function LoginPage() {
               noValidate
             >
               <div className="grid gap-2">
-                <h1 className="font-display text-[26px] leading-tight font-semibold">
+                <h1 className="font-display text-2xl leading-tight font-bold">
                   {t('auth.codeTitle')}
                 </h1>
                 <p className="m-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-2">
@@ -263,7 +265,7 @@ export function LoginPage() {
                       type="button"
                       className={buttonClass({
                         size: 'sm',
-                        className: 'border-[#E5CF9E] bg-white',
+                        className: 'border-gold bg-surface',
                       })}
                       onClick={() => void submitCode('000000')}
                     >
@@ -284,7 +286,7 @@ export function LoginPage() {
                         type="button"
                         className={buttonClass({
                           size: 'sm',
-                          className: 'border-[#E5CF9E] bg-white',
+                          className: 'border-gold bg-surface',
                         })}
                         onClick={() => {
                           setCode(devCode);
@@ -330,7 +332,7 @@ export function LoginPage() {
               >
                 {resendLeft > 0 ? t('auth.resendIn', { s: resendLeft }) : t('auth.resend')}
               </Button>
-              <p className="m-0 text-center text-[15.5px] text-muted">
+              <p className="m-0 text-center text-sm text-muted">
                 {t('auth.nothingReceived')}
               </p>
             </form>

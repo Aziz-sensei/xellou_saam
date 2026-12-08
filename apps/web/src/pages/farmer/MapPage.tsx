@@ -33,21 +33,21 @@ const STEP = 1.15;
 function Legend() {
   const { t } = useTranslation();
   const chip =
-    'inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[13px] font-bold shadow md:px-3 md:py-1.5 md:text-[14px]';
+    'inline-flex items-center gap-1.5 rounded-sm border border-ink bg-surface px-2.5 py-1 text-xs font-bold md:px-3 md:py-1.5 md:text-sm';
   return (
     <div className="pointer-events-none absolute bottom-2 left-2 z-10 flex max-w-[calc(100%-16px)] flex-wrap gap-1 md:bottom-3 md:left-3 md:gap-1.5">
       {(['ok', 'watch', 'alert'] as const).map((s) => (
         <span key={s} className={chip}>
-          <span className={`size-3 rounded-full ${s === 'ok' ? 'bg-ok' : s === 'watch' ? 'bg-[#d98512]' : 'bg-alert'}`} />
+          <span className={`size-3 rounded-full ${s === 'ok' ? 'bg-ok' : s === 'watch' ? 'bg-watch-ring' : 'bg-alert'}`} />
           {t(`status.${s}`)}
         </span>
       ))}
       <span className={chip}>
-        <span className="size-3 rounded-[3px] border-2 border-emerald" />
+        <span className="size-3 rounded-sm border-2 border-emerald" />
         {t('map.legend.pasture')}
       </span>
       <span className={chip}>
-        <span className="size-3 rounded-[3px] border-2 border-dotted border-alert" />
+        <span className="size-3 rounded-sm border-2 border-dotted border-alert" />
         {t('map.legend.forbidden')}
       </span>
     </div>
@@ -155,16 +155,14 @@ export function MapPage() {
   return (
     <FarmerPage title={t('nav.map')}>
       <section
-        className={`mb-4 flex flex-wrap items-center gap-4 rounded-3xl p-5 text-white ${
-          away.length ? 'bg-[linear-gradient(120deg,#8E1C13,#B42318)]' : 'bg-[linear-gradient(120deg,#0E3B2E,#1C6A4E)]'
+        className={`-mx-3.5 -mt-4 mb-4 flex flex-wrap items-center gap-4 px-4 py-5 text-white md:mx-0 md:mt-0 md:rounded-lg md:p-6 ${
+          away.length ? 'bg-alert' : 'bg-forest'
         }`}
       >
-        <span className="grid size-[60px] flex-none place-items-center rounded-[20px] bg-white/15">
-          {away.length ? <MapPinOff className="size-9" aria-hidden /> : <CircleCheck className="size-9" aria-hidden />}
-        </span>
+        {away.length ? <MapPinOff className="size-9 flex-none" aria-hidden /> : <CircleCheck className="size-9 flex-none" aria-hidden />}
         <div className="min-w-0 flex-1">
-          <h2 className="font-display text-2xl leading-tight font-semibold md:text-[28px]">{headline}</h2>
-          {sub && <p className="mt-1 text-lg opacity-90">{sub}</p>}
+          <h2 className="font-display text-3xl font-bold">{headline}</h2>
+          {sub && <p className="mt-1 text-lg">{sub}</p>}
         </div>
         <ListenButton text={[headline, sub].filter(Boolean).join('. ')} onDark />
       </section>
@@ -202,10 +200,11 @@ export function MapPage() {
               size={72}
               name={selected.name}
               photoUrl={selected.photoUrl}
+              collar={selected.collar?.serial}
               stolen={selected.lifeStatus === 'stolen'}
             />
             <div className="min-w-0">
-              <h3 className="font-display text-2xl font-semibold">{selected.name}</h3>
+              <h3 className="font-display text-2xl font-bold">{selected.name}</h3>
               <p className={`m-0 text-lg font-bold ${isAway(selected.place) ? 'text-alert' : 'text-ok'}`}>
                 {placeText(t, selected.place)}
               </p>
@@ -228,8 +227,8 @@ export function MapPage() {
       )}
 
       {editing ? (
-        <section className="mt-4 grid gap-4 rounded-3xl border-2 border-gold bg-gold-soft p-5">
-          <h2 className="font-display text-2xl font-semibold">{t('map.editTitle')}</h2>
+        <section className="mt-4 grid gap-4 rounded-lg border-2 border-gold bg-gold-soft p-5">
+          <h2 className="font-display text-2xl font-bold">{t('map.editTitle')}</h2>
           <p className="m-0 text-lg">{t('map.editHelp')}</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <Button size="xl" onClick={() => setEditing({ ...editing, scale: Math.min(5, editing.scale * STEP) })}>

@@ -8,6 +8,7 @@ import { CodeInput } from '../../components/CodeInput';
 import { Notice } from '../../components/Notice';
 import { api, ApiError, type SessionResponse } from '../../lib/api';
 import { useAuth } from '../../auth/AuthProvider';
+import { useDocumentTitle } from '../../lib/useDocumentTitle';
 
 type LoginStep =
   | { kind: 'credentials' }
@@ -20,11 +21,12 @@ type StaffLoginResponse =
   | { mfa: 'enroll'; challengeId: string; secret: string; otpauthUrl: string; qrDataUrl: string };
 
 const field =
-  'h-12 w-full rounded-xl border-2 border-line bg-white px-3.5 text-[15.5px] outline-none focus:border-emerald focus:ring-4 focus:ring-emerald/15';
+  'h-12 w-full rounded-xl border-2 border-field bg-surface px-3.5 text-sm outline-none focus:border-ink';
 
 /** Connexion de l'équipe Xellou Sam : e-mail + mot de passe, puis double authentification obligatoire. */
 export function AdminLoginPage() {
   const { t } = useTranslation();
+  useDocumentTitle(t('app.admin'));
   const { signIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -156,14 +158,14 @@ export function AdminLoginPage() {
   );
 
   return (
-    <div className="grid min-h-dvh place-items-center bg-canvas px-4 py-8 text-[15px]">
+    <div className="grid min-h-dvh place-items-center bg-canvas px-4 py-8 text-sm">
       <div
         className={`grid w-full gap-5 ${step.kind === 'enroll' ? 'max-w-[560px]' : 'max-w-[420px]'}`}
       >
         <div className="flex items-center gap-3">
-          <Logo size={44} />
+          <Logo size={56} label="" />
           <div>
-            <b className="block font-display text-[21px] leading-none font-semibold">
+            <b className="block font-display text-lg leading-none font-bold">
               {t('app.name')}
             </b>
             <span className="text-sm text-muted">{t('staff.subtitle')}</span>
@@ -173,7 +175,7 @@ export function AdminLoginPage() {
         <div className="card grid gap-5 p-6">
           {step.kind === 'credentials' && (
             <form onSubmit={submitCredentials} className="grid gap-4">
-              <h1 className="flex items-center gap-2 font-display text-2xl font-semibold">
+              <h1 className="flex items-center gap-2 font-display text-2xl font-bold">
                 <LockKeyhole className="size-6 text-forest" aria-hidden />
                 {t('staff.title')}
               </h1>
@@ -230,7 +232,7 @@ export function AdminLoginPage() {
           {step.kind === 'totp' && (
             <div className="grid gap-4">
               {back}
-              <h1 className="font-display text-2xl font-semibold">{t('staff.mfaTitle')}</h1>
+              <h1 className="font-display text-2xl font-bold">{t('staff.mfaTitle')}</h1>
               <p className="m-0 text-ink-2">{t('staff.mfaHint')}</p>
               {codeForm}
             </div>
@@ -240,18 +242,18 @@ export function AdminLoginPage() {
             <div className="grid gap-4">
               {back}
               <div>
-                <h1 className="font-display text-2xl font-semibold">{t('staff.enrollTitle')}</h1>
+                <h1 className="font-display text-2xl font-bold">{t('staff.enrollTitle')}</h1>
                 <p className="m-0 mt-1 text-ink-2">{t('staff.enrollIntro')}</p>
               </div>
               <ol className="m-0 grid list-none gap-4 p-0">
                 <li className="flex gap-3">
-                  <span className="grid size-7 flex-none place-items-center rounded-full bg-forest text-sm font-bold text-white">
+                  <span className="grid size-7 flex-none place-items-center rounded-md bg-forest text-sm font-bold text-white">
                     1
                   </span>
                   <span className="pt-0.5">{t('staff.enrollStep1')}</span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="grid size-7 flex-none place-items-center rounded-full bg-forest text-sm font-bold text-white">
+                  <span className="grid size-7 flex-none place-items-center rounded-md bg-forest text-sm font-bold text-white">
                     2
                   </span>
                   <div className="grid flex-1 gap-3 pt-0.5">
@@ -266,7 +268,7 @@ export function AdminLoginPage() {
                       />
                       <div className="grid min-w-0 flex-1 gap-2 text-sm">
                         <span className="text-muted">{t('staff.enrollManual')}</span>
-                        <code className="rounded-lg bg-line-2 px-2.5 py-2 font-mono text-[13px] break-all">
+                        <code className="rounded-lg bg-line-2 px-2.5 py-2 font-mono text-xs break-all">
                           {step.secret.match(/.{1,4}/g)?.join(' ')}
                         </code>
                         <Button
@@ -284,7 +286,7 @@ export function AdminLoginPage() {
                   </div>
                 </li>
                 <li className="flex gap-3">
-                  <span className="grid size-7 flex-none place-items-center rounded-full bg-forest text-sm font-bold text-white">
+                  <span className="grid size-7 flex-none place-items-center rounded-md bg-forest text-sm font-bold text-white">
                     3
                   </span>
                   <div className="grid flex-1 gap-3 pt-0.5">

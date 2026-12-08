@@ -207,7 +207,7 @@ async function tick(collars: Collar[]) {
         body: JSON.stringify(body),
       });
       if (!res.ok) {
-        console.error(`✗ ${c.serial} (${c.animal}) : ${res.status} ${await res.text()}`);
+        console.error(`[ÉCHEC] ${c.serial} (${c.animal}) : ${res.status} ${await res.text()}`);
         continue;
       }
       const out = (await res.json()) as {
@@ -217,15 +217,15 @@ async function tick(collars: Collar[]) {
       };
       sent++;
       c.acks = [];
-      if (c.pendingEvent) console.log(`⚠ ${c.serial} (${c.animal}) : événement ${c.pendingEvent} envoyé`);
+      if (c.pendingEvent) console.log(`[ÉVÉNEMENT] ${c.serial} (${c.animal}) : événement ${c.pendingEvent} envoyé`);
       c.pendingEvent = undefined;
-      for (const a of out.raised) console.log(`🔔 ${c.serial} (${c.animal}) : alerte ${a} levée`);
+      for (const a of out.raised) console.log(`[ALERTE] ${c.serial} (${c.animal}) : alerte ${a} levée`);
       for (const cmd of out.commands) {
-        console.log(`💡 ${c.serial} (${c.animal}) ${ICON[cmd.type] ?? cmd.type}`);
+        console.log(`[COMMANDE] ${c.serial} (${c.animal}) ${ICON[cmd.type] ?? cmd.type}`);
         c.acks.push(cmd.id); // acquitté au prochain envoi
       }
     } catch (e) {
-      console.error(`✗ API injoignable (${API}) : ${(e as Error).message}`);
+      console.error(`[ÉCHEC] API injoignable (${API}) : ${(e as Error).message}`);
       return;
     }
   }
