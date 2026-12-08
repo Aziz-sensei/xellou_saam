@@ -109,7 +109,7 @@ export function VetsPage() {
               {data.items.map((v) => (
                 <li
                   key={v.id}
-                  className={`card flex cursor-pointer items-start gap-4 p-4 hover:bg-canvas ${
+                  className={`card flex flex-wrap cursor-pointer items-start gap-4 p-4 hover:bg-canvas ${
                     selected === v.id ? 'ring-2 ring-info' : ''
                   } ${v.isPartner ? '' : 'opacity-75'}`}
                   onClick={() => setSelected(v.id)}
@@ -117,7 +117,7 @@ export function VetsPage() {
                   <span className="grid size-12 flex-none place-items-center rounded-lg bg-info-soft font-display text-lg font-bold text-info">
                     {initials(v.fullName)}
                   </span>
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 basis-48">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <h2 className="mr-1 text-base font-bold">{v.fullName}</h2>
                       {v.isPartner ? status(v) : <Pill tone="off">{t('adm.vets.inactive')}</Pill>}
