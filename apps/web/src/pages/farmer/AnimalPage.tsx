@@ -41,7 +41,7 @@ import { ageText, alertText, errorMessage, type AnimalDetail } from '../../lib/h
 function Row({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }) {
   return (
     <div className="flex min-w-0 items-center gap-3.5 p-4">
-      <span className="grid flex-none place-items-center text-forest">
+      <span className="grid flex-none place-items-center text-nuit">
         <Icon className="size-[22px]" aria-hidden />
       </span>
       <div className="min-w-0">
@@ -223,7 +223,7 @@ export function AnimalPage() {
           </h2>
           <div className="card grid gap-4 p-4 md:p-5">
             <div className="flex flex-wrap items-center gap-3">
-              <MapPin className={`size-7 flex-none ${isAway(a.place) ? 'text-alert' : 'text-forest'}`} aria-hidden />
+              <MapPin className={`size-7 flex-none ${isAway(a.place) ? 'text-alert' : 'text-nuit'}`} aria-hidden />
               <div className="min-w-0 flex-1">
                 <b className={`block text-xl ${isAway(a.place) ? 'text-alert' : ''}`}>{placeText(t, a.place)}</b>
                 {a.position && (

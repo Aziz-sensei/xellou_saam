@@ -134,7 +134,7 @@ export function HomePage() {
       {animals.length > 0 && (
         <section
           className={`-mx-3.5 -mt-4 grid gap-4 px-4 pt-6 pb-5 text-white md:mx-0 md:mt-0 md:grid-cols-[1fr_auto] md:items-end md:rounded-lg md:p-7 ${
-            todo.length ? 'bg-alert' : 'bg-forest'
+            todo.length ? 'bg-alert' : 'bg-nuit'
           }`}
         >
           <div>
@@ -222,7 +222,7 @@ export function HomePage() {
               to="/eleveur/payer"
               className="flex min-h-16 items-center gap-4 border-y border-line py-3 hover:bg-line-2/60"
             >
-              <CalendarCheck className="size-8 flex-none text-forest" aria-hidden />
+              <CalendarCheck className="size-8 flex-none text-nuit" aria-hidden />
               <div className="min-w-0 flex-1">
                 <b className="block font-display text-4xl leading-none">
                   {days === null ? '—' : t('home.paidDays', { count: days })}

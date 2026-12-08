@@ -148,7 +148,7 @@ export function AlertsPage() {
               type="button"
               onClick={() => set({ gravite: s === 'all' ? null : s, id: null })}
               className={`inline-flex min-h-11 items-center gap-2 rounded-lg border-2 px-4 text-sm font-bold ${
-                on ? 'border-forest bg-forest text-white' : 'border-line bg-surface text-ink hover:border-ink-2'
+                on ? 'border-nuit bg-nuit text-white' : 'border-line bg-surface text-ink hover:border-ink-2'
               }`}
               aria-pressed={on}
             >
@@ -194,7 +194,7 @@ export function AlertsPage() {
                     type="button"
                     onClick={() => set({ id: a.id })}
                     className={`flex w-full items-start gap-3 px-4 py-3.5 text-left ${
-                      on ? 'bg-sage shadow-[inset_4px_0_0_var(--color-forest)]' : 'hover:bg-line-2'
+                      on ? 'bg-sage shadow-[inset_4px_0_0_var(--color-nuit)]' : 'hover:bg-line-2'
                     }`}
                     aria-current={on}
                   >
@@ -291,7 +291,7 @@ function AlertPanel({ id, onBack, onChanged }: { id: string; onBack: () => void;
           {a.device && (
             <>
               {' · '}
-              <Link to={`/admin/colliers/${a.device.id}`} className="font-bold text-forest underline-offset-2 hover:underline">
+              <Link to={`/admin/colliers/${a.device.id}`} className="font-bold text-nuit underline-offset-2 hover:underline">
                 {a.device.serial}
               </Link>
             </>

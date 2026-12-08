@@ -156,7 +156,7 @@ export function MapPage() {
     <FarmerPage title={t('nav.map')}>
       <section
         className={`-mx-3.5 -mt-4 mb-4 flex flex-wrap items-center gap-4 px-4 py-5 text-white md:mx-0 md:mt-0 md:rounded-lg md:p-6 ${
-          away.length ? 'bg-alert' : 'bg-forest'
+          away.length ? 'bg-alert' : 'bg-nuit'
         }`}
       >
         {away.length ? <MapPinOff className="size-9 flex-none" aria-hidden /> : <CircleCheck className="size-9 flex-none" aria-hidden />}

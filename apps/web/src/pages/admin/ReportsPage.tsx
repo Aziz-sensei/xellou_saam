@@ -104,7 +104,7 @@ export function ReportsPage() {
               type="button"
               aria-pressed={p === period}
               onClick={() => set('periode', p)}
-              className={`min-h-10 rounded-xs px-3 text-sm font-bold ${p === period ? 'bg-forest text-white' : 'text-ink-2 hover:text-ink'}`}
+              className={`min-h-10 rounded-xs px-3 text-sm font-bold ${p === period ? 'bg-nuit text-white' : 'text-ink-2 hover:text-ink'}`}
             >
               {t(`adm.reports.periods.${p}`)}
             </button>
@@ -178,7 +178,7 @@ function Kpis({ children }: { children: ReactNode }) {
 function Panel({ title, children, className = '' }: { title: string; children: ReactNode; className?: string }) {
   return (
     <section className={`break-inside-avoid border-t-2 border-ink pt-3 ${className}`}>
-      <h2 className="mb-3 font-display text-xl font-bold tracking-[0.04em] uppercase">{title}</h2>
+      <h2 className="mb-3 font-display text-xl font-bold tracking-[0.04em] text-terre uppercase">{title}</h2>
       {children}
     </section>
   );
@@ -271,7 +271,7 @@ function FinanceTab({ period }: { period: ReportPeriod }) {
       <Kpis>
         <Kpi icon={Wallet} tone="bg-ok-soft text-ok" label={t('adm.reports.fin.collected')} value={formatFcfa(kpis.collectedFcfa)} hint={[t('adm.reports.fin.payments', { count: kpis.confirmedCount }), kpis.transferFeesFcfa ? t('adm.reports.fin.transferFees', { amount: formatFcfa(kpis.transferFeesFcfa) }) : ''].filter(Boolean).join(' · ')} />
         <Kpi icon={RotateCcw} tone="bg-watch-soft text-watch" label={t('adm.reports.fin.refunded')} value={formatFcfa(kpis.refundedFcfa)} hint={t('adm.reports.fin.net', { amount: formatFcfa(kpis.netFcfa) })} />
-        <Kpi icon={TrendingUp} tone="bg-sage text-forest" label={t('adm.reports.fin.mrr')} value={formatFcfa(kpis.mrrFcfa)} hint={t('adm.reports.fin.mrrHint')} />
+        <Kpi icon={TrendingUp} tone="bg-sage text-nuit" label={t('adm.reports.fin.mrr')} value={formatFcfa(kpis.mrrFcfa)} hint={t('adm.reports.fin.mrrHint')} />
         <Kpi icon={ShieldAlert} tone="bg-info-soft text-info" label={t('adm.reports.fin.success')} value={pct(kpis.successRatePct)} hint={t('adm.reports.fin.failed', { count: kpis.failedCount })} />
       </Kpis>
 
@@ -368,7 +368,7 @@ function HealthTab({ period }: { period: ReportPeriod }) {
 
       <div className="mt-8 grid gap-x-10 gap-y-8 xl:grid-cols-[2fr_1fr]">
         <Panel title={t(`adm.reports.health.chart.${period}`)}>
-          <BarChart bars={bars} color="var(--color-forest)" format={String} label={t(`adm.reports.health.chart.${period}`)} height={220} />
+          <BarChart bars={bars} color="var(--color-nuit)" format={String} label={t(`adm.reports.health.chart.${period}`)} height={220} />
         </Panel>
         <Panel title={t('adm.reports.health.bySeverity')}>
           <HBars
@@ -450,7 +450,7 @@ function EquipmentTab({ period }: { period: ReportPeriod }) {
   return (
     <>
       <Kpis>
-        <Kpi icon={Radio} tone="bg-sage text-forest" label={t('adm.reports.eq.active')} value={kpis.active} hint={t('adm.reports.eq.total', { count: kpis.devices, assigned: kpis.assigned })} />
+        <Kpi icon={Radio} tone="bg-sage text-nuit" label={t('adm.reports.eq.active')} value={kpis.active} hint={t('adm.reports.eq.total', { count: kpis.devices, assigned: kpis.assigned })} />
         <Kpi icon={Wifi} tone="bg-ok-soft text-ok" label={t('adm.reports.eq.online')} value={pct(kpis.onlinePct)} hint={t('adm.reports.eq.onlineHint', { count: kpis.online })} />
         <Kpi icon={BatteryLow} tone="bg-watch-soft text-watch" label={t('adm.reports.eq.battery')} value={pct(kpis.avgBatteryPct)} hint={t('adm.reports.eq.lowThreshold', { pct: kpis.lowBatteryPct })} />
         <Kpi icon={ShieldAlert} tone="bg-info-soft text-info" label={t('adm.reports.eq.ack')} value={pct(kpis.commandAckPct)} hint={t('adm.reports.eq.ackHint')} />

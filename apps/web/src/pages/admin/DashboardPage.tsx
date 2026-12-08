@@ -57,7 +57,7 @@ function Fact({ value, label, sub, to }: { value: string; label: string; sub: st
 }
 
 /** Barres horizontales étiquetées (une seule couleur : la longueur porte la valeur). */
-function Bars({ rows, color = 'bg-forest' }: { rows: { key: string; label: React.ReactNode; v: number }[]; color?: string }) {
+function Bars({ rows, color = 'bg-nuit' }: { rows: { key: string; label: React.ReactNode; v: number }[]; color?: string }) {
   const max = Math.max(1, ...rows.map((r) => r.v));
   return (
     <ul className="grid gap-2.5">
@@ -164,7 +164,7 @@ export function DashboardPage() {
 
       <div className="mb-10 grid items-start gap-x-10 gap-y-10 lg:grid-cols-[1.6fr_1fr]">
         <section className="border-t-2 border-ink pt-3">
-          <h2 className="mb-3 font-display text-xl font-bold tracking-[0.04em] uppercase">
+          <h2 className="mb-3 font-display text-xl font-bold tracking-[0.04em] text-terre uppercase">
             {t('adm.dash.equipped')} <span className="font-normal text-muted">· {t('adm.dash.last12')}</span>
           </h2>
           <LineChart
@@ -180,7 +180,7 @@ export function DashboardPage() {
           />
         </section>
         <section className="border-t-2 border-ink pt-3">
-          <h2 className="mb-1 font-display text-xl font-bold tracking-[0.04em] uppercase">{t('adm.dash.subscriptions')}</h2>
+          <h2 className="mb-1 font-display text-xl font-bold tracking-[0.04em] text-terre uppercase">{t('adm.dash.subscriptions')}</h2>
           <p className="mb-4 text-sm text-muted">
             {subsTotal ? t('adm.dash.upToDate', { pct: upToDate }) : t('adm.dash.subscriptionsSoon')}
           </p>
@@ -204,7 +204,7 @@ export function DashboardPage() {
 
       <div className="grid items-start gap-x-10 gap-y-10 lg:grid-cols-2">
         <section className="border-t-2 border-ink pt-3">
-          <h2 className="mb-4 font-display text-xl font-bold tracking-[0.04em] uppercase">{t('adm.dash.regions')}</h2>
+          <h2 className="mb-4 font-display text-xl font-bold tracking-[0.04em] text-terre uppercase">{t('adm.dash.regions')}</h2>
           {d.regions.length ? (
             <Bars rows={d.regions.map((r) => ({ key: r.region, label: r.region, v: r.animals }))} />
           ) : (
@@ -213,7 +213,7 @@ export function DashboardPage() {
         </section>
         <section className="border-t-2 border-ink pt-3">
           <div className="mb-2 flex items-center">
-            <h2 className="font-display text-xl font-bold tracking-[0.04em] uppercase">{t('adm.dash.collars')}</h2>
+            <h2 className="font-display text-xl font-bold tracking-[0.04em] text-terre uppercase">{t('adm.dash.collars')}</h2>
             <Link to="/admin/colliers" className={buttonClass({ size: 'sm', className: 'ml-auto' })}>
               {t('adm.dash.see')}
               <ChevronRight aria-hidden />

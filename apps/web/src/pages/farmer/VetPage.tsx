@@ -177,7 +177,7 @@ export function VetPage() {
         target="_blank"
         rel="noreferrer"
         onClick={() => contact(v, 'directions')}
-        className="inline-flex min-h-11 w-fit items-center gap-2 font-bold text-forest underline-offset-4 hover:underline"
+        className="inline-flex min-h-11 w-fit items-center gap-2 font-bold text-nuit underline-offset-4 hover:underline"
       >
         <Navigation className="size-5" aria-hidden />
         {t('vets.route')}

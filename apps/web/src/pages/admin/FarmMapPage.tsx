@@ -198,7 +198,7 @@ export function FarmMapPage() {
                       aria-pressed={mode.shape === s}
                       onClick={() => setMode({ ...mode, shape: s, center: null, points: [] })}
                       className={`inline-flex h-10 items-center gap-2 rounded-xl border-2 px-3 font-bold ${
-                        mode.shape === s ? 'border-forest bg-forest text-white' : 'border-line bg-surface'
+                        mode.shape === s ? 'border-nuit bg-nuit text-white' : 'border-line bg-surface'
                       }`}
                     >
                       {s === 'circle' ? <Circle className="size-4" aria-hidden /> : <Pentagon className="size-4" aria-hidden />}
@@ -218,7 +218,7 @@ export function FarmMapPage() {
                         aria-pressed={mode.radiusM === r}
                         onClick={() => setMode({ ...mode, radiusM: r })}
                         className={`h-10 rounded-xl border-2 px-3 font-bold tabular-nums ${
-                          mode.radiusM === r ? 'border-forest bg-forest text-white' : 'border-line bg-surface'
+                          mode.radiusM === r ? 'border-nuit bg-nuit text-white' : 'border-line bg-surface'
                         }`}
                       >
                         {distanceText(r)}

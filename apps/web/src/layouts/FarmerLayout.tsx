@@ -79,7 +79,7 @@ function FarmerShell() {
               end={to === '/eleveur'}
               className={({ isActive }) =>
                 `flex min-h-[58px] items-center gap-3.5 rounded-lg px-4 text-lg font-bold ${
-                  isActive ? 'bg-forest text-white' : 'text-ink-2 hover:bg-line-2'
+                  isActive ? 'bg-nuit text-white' : 'text-ink-2 hover:bg-line-2'
                 }`
               }
             >
@@ -211,7 +211,7 @@ export function FarmerPage({
           </Link>
           <Link
             to="/eleveur/compte"
-            className="grid size-[52px] place-items-center rounded-lg bg-forest font-display text-xl font-bold text-white"
+            className="grid size-[52px] place-items-center rounded-lg bg-nuit font-display text-xl font-bold text-white"
             aria-label={t('nav.account')}
           >
             {initials || '?'}

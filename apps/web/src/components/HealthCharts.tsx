@@ -122,7 +122,7 @@ export function HealthCharts({ animalId, admin = false }: { animalId: string; ad
               aria-pressed={range === r}
               onClick={() => setRange(r)}
               className={`h-10 rounded-xl border-2 px-3.5 text-sm font-bold ${
-                range === r ? 'border-forest bg-forest text-white' : 'border-line bg-surface text-ink-2'
+                range === r ? 'border-nuit bg-nuit text-white' : 'border-line bg-surface text-ink-2'
               }`}
             >
               {t(`vitals.range.${r}`)}
@@ -195,7 +195,7 @@ export function HealthCharts({ animalId, admin = false }: { animalId: string; ad
             from={from}
             to={to}
             domain={[0, 100]}
-            color="var(--color-forest)"
+            color="var(--color-nuit)"
             format={(v) => String(Math.round(v))}
             timeLabel={timeLabel}
             maxGapMs={maxGapMs}
