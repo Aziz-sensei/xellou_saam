@@ -5,6 +5,7 @@ import { LANGUAGES, type LanguageCode } from '@xellou/shared';
 import { Logo } from '../components/Logo';
 import { setLanguage, TRANSLATED } from '../i18n';
 import { speak } from '../lib/speak';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 const SUBTITLE: Record<LanguageCode, string> = {
   wo: 'Wolof',
@@ -16,6 +17,7 @@ const SUBTITLE: Record<LanguageCode, string> = {
 /** Premier écran : choix de la langue, utilisable sans savoir lire (haut-parleur sur chaque choix). */
 export function LanguagePage() {
   const { t, i18n } = useTranslation();
+  useDocumentTitle(t('language.title'));
   const navigate = useNavigate();
   const pending = !TRANSLATED.includes(i18n.language as LanguageCode);
 

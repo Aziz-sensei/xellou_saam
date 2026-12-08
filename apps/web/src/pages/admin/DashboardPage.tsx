@@ -19,6 +19,7 @@ import { useSettings } from '../../lib/settings';
 import { timeAgo } from '../../lib/fleet';
 import type { AlertCounts, AlertItem } from '../../lib/alerts';
 import { AlertIcon, SeverityPill } from './AlertsPage';
+import { useDocumentTitle } from '../../lib/useDocumentTitle';
 
 interface Dashboard {
   urgent: AlertItem[];
@@ -76,6 +77,7 @@ function Bars({ rows, color = 'bg-forest' }: { rows: { key: string; label: React
 /** Tableau de bord de l'équipe (A1, maquette retenue) : urgences d'abord, puis indicateurs et tendances. */
 export function DashboardPage() {
   const { t } = useTranslation();
+  useDocumentTitle(t('admin.dashboard'));
   const settings = useSettings();
   const { data: d, error, loading, reload } = useApi<Dashboard>('/admin/dashboard');
   useLiveReload(['alert', 'reconnect'], reload, 1500);

@@ -8,6 +8,7 @@ import { Button } from '../components/Button';
 import { ListenButton } from '../components/ListenButton';
 import { api } from '../lib/api';
 import type { PassportCheck } from '../lib/transfers';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 type State = { kind: 'idle' } | { kind: 'loading' } | { kind: 'found'; p: PassportCheck } | { kind: 'unknown' } | { kind: 'error' };
 
@@ -18,6 +19,7 @@ type State = { kind: 'idle' } | { kind: 'loading' } | { kind: 'found'; p: Passpo
 export function VerifyPage() {
   const { code = '' } = useParams();
   const { t } = useTranslation();
+  useDocumentTitle(t('verify.title'));
   const navigate = useNavigate();
   const [typed, setTyped] = useState(code ? formatPassportCode(code) : '');
   const [state, setState] = useState<State>({ kind: 'idle' });

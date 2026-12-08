@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowLeft, X } from 'lucide-react';
 import type { AnimalStatus } from '@xellou/shared';
 import { STATUS_META } from './Status';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 /** Liste déroulante de filtre (largeur du contenu). */
 export const adminSelect =
@@ -22,6 +23,7 @@ export function AdminHeader({
   back?: { to: string; label: string };
   children?: ReactNode;
 }) {
+  useDocumentTitle(title);
   return (
     <div className="mb-5 grid gap-2">
       {back && (

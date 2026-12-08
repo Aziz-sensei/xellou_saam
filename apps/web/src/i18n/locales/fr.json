@@ -1446,5 +1446,10 @@
     "privacy": "Pour protéger l’éleveur, seules ses initiales sont affichées.",
     "typeCode": "Code du passeport (12 caractères)",
     "check": "Vérifier"
+  },
+  "notFound": {
+    "title": "Cette page n’existe pas",
+    "body": "Le lien est peut-être ancien ou mal recopié. Rien n’a été perdu.",
+    "home": "Retour à l’accueil"
   }
 }

@@ -8,6 +8,7 @@ import { CodeInput } from '../../components/CodeInput';
 import { Notice } from '../../components/Notice';
 import { api, ApiError, type SessionResponse } from '../../lib/api';
 import { useAuth } from '../../auth/AuthProvider';
+import { useDocumentTitle } from '../../lib/useDocumentTitle';
 
 type LoginStep =
   | { kind: 'credentials' }
@@ -25,6 +26,7 @@ const field =
 /** Connexion de l'équipe Xellou Sam : e-mail + mot de passe, puis double authentification obligatoire. */
 export function AdminLoginPage() {
   const { t } = useTranslation();
+  useDocumentTitle(t('app.admin'));
   const { signIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

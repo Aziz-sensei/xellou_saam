@@ -22,6 +22,7 @@ import { HerdProvider, useHerd } from '../farmer/HerdContext';
 import { UrgentAlert } from '../components/UrgentAlert';
 import { useLive } from '../lib/realtime';
 import { beep, type LiveAlert } from '../lib/alerts';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 /** Règle KISS n°5 : 5 menus, pas plus, toujours au même endroit. */
 const NAV: { to: string; icon: LucideIcon; key: string }[] = [
@@ -172,6 +173,7 @@ export function FarmerPage({
   const { t } = useTranslation();
   const { user } = useAuth();
   const { unread } = useHerd();
+  useDocumentTitle(title);
   const initials = (user?.fullName ?? '')
     .split(' ')
     .map((w) => w[0])

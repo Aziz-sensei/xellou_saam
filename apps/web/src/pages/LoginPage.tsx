@@ -10,6 +10,7 @@ import { CodeInput } from '../components/CodeInput';
 import { Notice } from '../components/Notice';
 import { api, ApiError, type SessionResponse } from '../lib/api';
 import { useAuth } from '../auth/AuthProvider';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 interface OtpRequestResponse {
   sent: boolean;
@@ -38,6 +39,7 @@ function useCountdown() {
 /** Connexion éleveur : numéro de téléphone puis code reçu par SMS. Deux écrans, une action chacun. */
 export function LoginPage() {
   const { t } = useTranslation();
+  useDocumentTitle(t('auth.title'));
   const { signIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
