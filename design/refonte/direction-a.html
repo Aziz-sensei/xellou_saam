@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xellou Sam · Refonte · Direction A « La boucle »</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── Jetons de la direction A ───────────────────────────── */
+:root{
+  --bg:#EEF0EB; --surface:#FFFFFF; --ink:#1B1F1A; --ink-2:#555C55; --rule:#D5D9D2; --rule-strong:#1B1F1A;
+  --pasture:#1D5B3C; --tag:#F2C230;
+  --ok:#1E7A46; --watch:#A95600; --alert:#C1271D; --off:#555C55; --listen:#1F5AA6;
+  --ok-tint:#E3EFE7; --watch-tint:#F7EBDC; --alert-tint:#F8E3E1; --off-tint:#E6E8E4;
+  --r-s:4px; --r-m:6px;
+  --display:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --body:'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#D9DCD5;color:var(--ink);font:400 17px/1.55 var(--body)}
+.i{width:24px;height:24px;flex:none}
+/* ── Présentation de la maquette ─────────────────────────── */
+.intro{max-width:1240px;margin:0 auto;padding:48px 24px 8px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+.intro .k{font:700 14px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--pasture)}
+.intro h1{font:700 54px/1 var(--display);margin:10px 0 14px;letter-spacing:-.01em}
+.intro p{margin:0 0 10px;color:var(--ink-2);max-width:640px}
+.spec{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:14px;font-size:15px}
+.spec h2{font:700 15px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw span{display:grid;gap:4px;font-size:12.5px;color:var(--ink-2)}
+.sw i{display:block;width:64px;height:40px;border-radius:var(--r-s);border:1px solid rgba(0,0,0,.12)}
+.board{max-width:1240px;margin:0 auto;padding:28px 24px 64px}
+.board h3{font:700 22px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;margin:34px 0 14px;display:flex;gap:12px;align-items:baseline}
+.board h3 small{font:400 15px var(--body);letter-spacing:0;text-transform:none;color:var(--ink-2)}
+.phones{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.phone{width:375px;background:var(--bg);border:10px solid #111;border-radius:40px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.phone .cap{font:600 14px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#111;padding:2px 0 8px;text-align:center}
+.desk{background:var(--bg);border:1px solid #9aa09a;border-radius:10px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.15);min-width:1180px}
+.scroll{overflow-x:auto;padding-bottom:12px}
+
+/* ── Signature : la boucle d'oreille ─────────────────────── */
+.tag{position:relative;display:inline-grid;place-items:center;width:var(--w,40px);height:calc(var(--w,40px) * 1.18);flex:none}
+.tag svg{position:absolute;inset:0;width:100%;height:100%}
+.tag b{position:relative;margin-top:28%;font:700 calc(var(--w,40px) * .36)/1 var(--display);letter-spacing:.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ── Composants de l'application ─────────────────────────── */
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:8px;font:700 22px/1 var(--display);letter-spacing:.04em;text-transform:uppercase}
+.top .sp{flex:1}
+.iconbtn{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--rule);border-radius:var(--r-m);background:var(--surface);position:relative}
+.iconbtn .dot{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--alert);color:#fff;font:700 12px/20px var(--body);text-align:center}
+.avatar{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-m);background:var(--pasture);color:#fff;font:700 18px var(--display)}
+.title{font:700 34px/1.02 var(--display);letter-spacing:-.005em;margin:0}
+.sub{color:var(--ink-2);margin:4px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 20px;border-radius:var(--r-m);border:2px solid var(--ink);background:var(--surface);color:var(--ink);font:700 18px var(--body);width:100%}
+.btn.primary{background:var(--pasture);border-color:var(--pasture);color:#fff}
+.btn.danger{background:var(--alert);border-color:var(--alert);color:#fff}
+.btn.xl{min-height:64px;font-size:19px}
+.btn.sm{min-height:44px;font-size:16px;width:auto;padding:0 14px;border-width:1.5px}
+.listen{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:var(--r-m);background:transparent;border:1.5px solid currentColor;font:700 16px var(--body)}
+.status{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.status .i{width:20px;height:20px}
+.status.ok{color:var(--ok)}.status.watch{color:var(--watch)}.status.alert{color:var(--alert)}.status.off{color:var(--off)}
+.photo{position:relative;width:var(--p,64px);height:var(--p,64px);flex:none;border-radius:var(--r-m);display:grid;place-items:center;color:rgba(27,31,26,.72)}
+.photo svg.sp{width:62%;height:62%}
+.photo.ovin{background:#E9DFCB}.photo.bovin{background:#D7DCE3}.photo.caprin{background:#DCE3D0}
+.photo .tag{position:absolute;right:-10px;bottom:-12px}
+.section{font:700 15px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0;padding:22px 16px 10px}
+.rows>*+*{border-top:1px solid var(--rule)}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--rule)}
+.nav a{display:grid;justify-items:center;gap:3px;padding:9px 0 11px;font:700 13px var(--body);color:var(--ink-2);text-decoration:none;position:relative}
+.nav a.on{color:var(--ink)}
+.nav a.on::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:4px;background:var(--tag);border:1px solid var(--ink);border-top:0;border-radius:0 0 3px 3px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1.5px solid var(--rule);border-radius:var(--r-m);background:var(--surface);font:700 15px var(--body);white-space:nowrap}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip .n{font:700 16px var(--display);font-variant-numeric:tabular-nums}
+.field{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;background:var(--surface);border:1.5px solid #8C938B;border-radius:var(--r-m);color:var(--ink-2)}
+.num{font-family:var(--display);font-variant-numeric:tabular-nums}
+
+/* Accueil */
+.need{background:var(--alert);color:#fff;padding:20px 16px 18px}
+.need .title{font-size:40px;color:#fff}
+.need p{margin:6px 0 14px;opacity:.92}
+.todo{display:grid;gap:12px;padding:16px;background:var(--surface)}
+.todo .who{display:flex;gap:16px;align-items:center}
+.todo h4{margin:0;font:700 19px/1.25 var(--body)}
+.todo p{margin:2px 0 0;color:var(--ink-2);font-size:16px}
+.herd{padding:4px 16px 18px;background:var(--surface)}
+.bar{display:flex;height:22px;border:1.5px solid var(--ink);border-radius:var(--r-s);overflow:hidden;margin:10px 0 12px}
+.bar i{display:block;height:100%}
+.bar i+i{border-left:2px solid var(--surface)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:16px}
+.legend .num{font-size:22px;color:var(--ink);margin-right:2px}
+.paid{display:flex;align-items:center;gap:14px;padding:16px;background:var(--surface)}
+.paid .big{font:700 40px/1 var(--display)}
+.ticks{display:flex;gap:2px;margin-top:8px}.ticks i{flex:1;height:10px;border-radius:1px;background:var(--rule)}.ticks i.on{background:var(--pasture)}
+
+/* Liste */
+.animal{display:flex;align-items:center;gap:20px;padding:14px 16px;background:var(--surface)}
+.animal .nm{font:700 24px/1.05 var(--display)}
+.animal .br{color:var(--ink-2);font-size:15px}
+/* Fiche */
+.ledger{background:var(--surface)}
+.ledger div{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:12px 16px}
+.ledger dt{color:var(--ink-2);font-size:15px}.ledger dd{margin:0;font-weight:700}
+.ledger div+div{border-top:1px solid var(--rule)}
+/* Alerte plein écran */
+.urgent{background:var(--alert);color:#fff;padding:18px 16px 24px;display:grid;gap:16px}
+.urgent .title{color:#fff;font-size:44px}
+.mapbox{border:2px solid #fff;border-radius:var(--r-m);overflow:hidden;background:#EFEDE4}
+
+/* Bureau */
+.dgrid{display:grid;grid-template-columns:232px 1fr;min-height:760px}
+.side{background:var(--surface);border-right:1px solid var(--rule);padding:16px 12px;display:grid;align-content:start;gap:2px}
+.side .brand{padding:4px 8px 18px}
+.side a{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 10px;border-radius:var(--r-m);color:var(--ink-2);font:700 15.5px var(--body);text-decoration:none}
+.side a .i{width:20px;height:20px}
+.side a.on{background:var(--ink);color:#fff}
+.side a .cnt{margin-left:auto;font:700 14px var(--display);background:var(--alert);color:#fff;border-radius:var(--r-s);padding:1px 7px}
+.main{padding:26px 32px}
+.facts{display:flex;flex-wrap:wrap;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:22px 0 30px}
+.facts div{padding:12px 28px 12px 0;margin-right:28px;border-right:1px solid var(--rule)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font:700 30px/1.05 var(--display);font-variant-numeric:tabular-nums}
+.facts span{color:var(--ink-2);font-size:14.5px}
+table{width:100%;border-collapse:collapse;background:var(--surface);font-size:15px}
+th{text-align:left;font:700 13px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);padding:10px 14px;border-bottom:2px solid var(--ink)}
+td{padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:middle}
+td.n{font-family:var(--display);font-size:17px;font-variant-numeric:tabular-nums}
+tr.hot td:first-child{box-shadow:inset 3px 0 0 var(--alert)}
+.h2{font:700 24px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;margin:0 0 12px;display:flex;align-items:center;gap:14px}
+.h2 .btn{margin-left:auto}
+@media (max-width:900px){.intro{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script src="icons.js"></script>
+
+<header class="intro">
+  <div>
+    <div class="k">Refonte · Direction A</div>
+    <h1>La boucle</h1>
+    <p>Une interface de plein air, nette et franche, pensée pour le soleil et pour l'éleveur qui ne lit pas. Elle part d'un objet que tout éleveur connaît : <b>la boucle d'oreille jaune</b>.</p>
+    <p>La boucle est le seul élément arrondi et coloré. Elle porte le numéro de la bête partout : liste, fiche, carte, passeport, alertes. Le reste est sobre : traits fins à la place des cartes, petits arrondis, aucune ombre, aucun dégradé.</p>
+    <p style="font-size:14px">Maquette statique avec les données de démonstration. En production, chaque bête montre sa vraie photo (règle KISS n°4).</p>
+  </div>
+  <div class="spec">
+    <div><h2>Palette</h2>
+      <div class="sw">
+        <span><i style="background:#EEF0EB"></i>Fond #EEF0EB</span>
+        <span><i style="background:#1B1F1A"></i>Encre #1B1F1A</span>
+        <span><i style="background:#1D5B3C"></i>Pâturage #1D5B3C</span>
+        <span><i style="background:#F2C230"></i>Boucle #F2C230</span>
+      </div>
+      <div class="sw" style="margin-top:8px">
+        <span><i style="background:#1E7A46"></i>Va bien</span>
+        <span><i style="background:#A95600"></i>À surveiller</span>
+        <span><i style="background:#C1271D"></i>Urgent</span>
+        <span><i style="background:#1F5AA6"></i>Écouter</span>
+      </div>
+    </div>
+    <div><h2>Typographie</h2>
+      <div style="font:700 34px/1 var(--display)">Barlow Condensed — 2 bêtes, 15 jours</div>
+      <div style="margin-top:6px">Atkinson Hyperlegible — le texte, lisible même pour un lecteur débutant.</div>
+    </div>
+    <div><h2>Signature</h2><div style="display:flex;gap:16px;align-items:center" id="tagdemo"></div></div>
+  </div>
+</header>
+
+<main class="board">
+  <h3>Espace éleveur <small>téléphone, 375 px</small></h3>
+  <div class="phones">
+    <!-- Accueil -->
+    <div class="phone"><div class="cap">Accueil</div>
+      <div class="top"><span class="brand" data-tag="mini">Xellou Sam</span><span class="sp"></span>
+        <span class="iconbtn"><svg class="i"><use href="#i-bell"/></svg><span class="dot">2</span></span><span class="avatar">MN</span></div>
+      <div class="need">
+        <h2 class="title">2 bêtes ont besoin de vous</h2>
+        <p>Les autres : 9 vont bien, 3 à surveiller.</p>
+        <button class="listen" style="color:#fff"><svg class="i"><use href="#i-listen"/></svg>Écouter</button>
+      </div>
+      <div class="rows" id="a-todo"></div>
+      <h4 class="section">Mon troupeau · 14 bêtes</h4>
+      <div class="herd">
+        <div class="bar"><i style="flex:9;background:var(--ok)"></i><i style="flex:2;background:var(--watch)"></i><i style="flex:2;background:var(--alert)"></i><i style="flex:1;background:var(--off)"></i></div>
+        <div class="legend">
+          <span class="status ok"><svg class="i"><use href="#i-ok"/></svg><span class="num">9</span> vont bien</span>
+          <span class="status watch"><svg class="i"><use href="#i-watch"/></svg><span class="num">2</span> à surveiller</span>
+          <span class="status alert"><svg class="i"><use href="#i-siren"/></svg><span class="num">2</span> urgentes</span>
+          <span class="status off"><svg class="i"><use href="#i-off"/></svg><span class="num">1</span> sans signal</span>
+        </div>
+      </div>
+      <div class="paid" style="border-top:1px solid var(--rule)">
+        <div style="flex:1"><div class="big">15 jours</div><div class="sub" style="margin:0">payés, jusqu'au 23 décembre</div>
+          <div class="ticks" id="a-ticks"></div></div>
+      </div>
+      <nav class="nav" data-on="0"></nav>
+    </div>
+
+    <!-- Mes bêtes -->
+    <div class="phone"><div class="cap">Mes bêtes</div>
+      <div class="top"><h2 class="title" style="font-size:28px">Mes bêtes</h2><span class="sp"></span>
+        <button class="listen" style="color:var(--listen)"><svg class="i"><use href="#i-listen"/></svg>Écouter</button></div>
+      <div style="padding:14px 16px;display:grid;gap:12px;background:var(--surface);border-bottom:1px solid var(--rule)">
+        <div class="field"><svg class="i"><use href="#i-search"/></svg>Chercher une bête</div>
+        <div style="display:flex;gap:8px;overflow:hidden">
+          <span class="chip on">Toutes <span class="n">14</span></span>
+          <span class="chip" style="color:var(--alert)"><svg class="i" style="width:18px"><use href="#i-siren"/></svg>Urgent <span class="n">2</span></span>
+          <span class="chip" style="color:var(--watch)"><svg class="i" style="width:18px"><use href="#i-watch"/></svg>À surveiller</span>
+        </div>
+      </div>
+      <div class="rows" id="a-list"></div>
+      <div style="padding:16px;background:var(--surface);border-top:1px solid var(--rule)"><button class="btn primary"><svg class="i"><use href="#i-plus"/></svg>Ajouter une bête</button></div>
+      <nav class="nav" data-on="1"></nav>
+    </div>
+
+    <!-- Fiche -->
+    <div class="phone"><div class="cap">Fiche de la bête</div>
+      <div class="top"><svg class="i"><use href="#i-back"/></svg><b>Mes bêtes</b><span class="sp"></span>
+        <button class="listen" style="color:var(--listen)"><svg class="i"><use href="#i-listen"/></svg>Écouter</button></div>
+      <div style="padding:20px 16px 16px;background:var(--surface);display:flex;gap:22px;align-items:center">
+        <div class="photo ovin" style="--p:112px"><svg class="sp"><use href="#s-ovin"/></svg><span data-tag="0132" data-w="54"></span></div>
+        <div><h2 class="title">Bamba</h2><div class="sub">Mouton · Ladoum · Mâle · 4 ans</div>
+          <div class="status alert" style="margin-top:8px"><svg class="i"><use href="#i-siren"/></svg>Urgent</div></div>
+      </div>
+      <div style="padding:14px 16px 16px;background:var(--alert-tint);border-top:2px solid var(--alert);display:grid;gap:12px">
+        <div><b style="font-size:19px">La sangle de Bamba a été coupée</b><div style="color:var(--ink-2)">Hors de la zone · 1,8 km · vue il y a 1 min</div></div>
+        <button class="btn danger xl"><svg class="i"><use href="#i-pin"/></svg>Voir où est Bamba</button>
+      </div>
+      <h4 class="section">Passeport</h4>
+      <dl class="ledger" style="margin:0">
+        <div><dt>N° passeport</dt><dd class="num" style="font-size:19px;letter-spacing:.06em">EA1C BBB9 1C09</dd></div>
+        <div><dt>Puce</dt><dd class="num" style="font-size:19px">250268000007919</dd></div>
+        <div><dt>Naissance</dt><dd>02/04/2022 (4 ans)</dd></div>
+        <div><dt>Collier</dt><dd>XS‑0132 · en marche · 95 %</dd></div>
+        <div><dt>Propriétaire</dt><dd>Moussa Ndiaye</dd></div>
+      </dl>
+      <div style="padding:16px;display:grid;gap:10px;background:var(--surface);border-top:1px solid var(--rule)">
+        <button class="btn"><svg class="i"><use href="#i-download"/></svg>Télécharger le passeport</button>
+        <button class="btn primary">Vendre Bamba</button>
+      </div>
+      <nav class="nav" data-on="1"></nav>
+    </div>
+
+    <!-- Alerte -->
+    <div class="phone"><div class="cap">Alerte en direct</div>
+      <div class="urgent">
+        <div style="display:flex;align-items:center;gap:14px"><svg class="i" style="width:52px;height:52px"><use href="#i-scissors"/></svg><span data-tag="0132" data-w="52"></span></div>
+        <h2 class="title">La sangle de Bamba a été coupée</h2>
+        <div style="font-size:18px">Il y a 40 min · Hors de la zone · 1,8 km</div>
+        <button class="listen" style="color:#fff;width:fit-content"><svg class="i"><use href="#i-listen"/></svg>Écouter le message</button>
+        <div class="mapbox"><svg viewBox="0 0 340 190" width="100%" style="display:block">
+          <rect width="340" height="190" fill="#EFEDE4"/><path d="M0 150 C80 120 150 160 340 110" stroke="#fff" stroke-width="9" fill="none"/>
+          <path d="M20 40 h120 v90 h-120z" fill="#DCE8D6" stroke="#1D5B3C" stroke-width="2" stroke-dasharray="7 5"/>
+          <path d="M140 92 C190 92 210 70 250 64" stroke="#C1271D" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+          <circle cx="252" cy="62" r="10" fill="#C1271D" stroke="#fff" stroke-width="3"/>
+          <rect x="268" y="50" width="60" height="24" rx="3" fill="#1B1F1A"/><text x="298" y="67" fill="#fff" font-family="Atkinson Hyperlegible" font-weight="700" font-size="14" text-anchor="middle">Bamba</text>
+          <text x="30" y="60" fill="#1D5B3C" font-family="Atkinson Hyperlegible" font-weight="700" font-size="13">Pâturage</text></svg></div>
+        <button class="btn xl" style="border-color:#fff;color:var(--alert)"><svg class="i"><use href="#i-pin"/></svg>Voir où est Bamba</button>
+        <button class="btn" style="background:transparent;border-color:#fff;color:#fff"><svg class="i"><use href="#i-shield"/></svg>Déclarer le vol de Bamba</button>
+        <div style="text-align:center;font-weight:700;text-decoration:underline">C'est moi qui ai retiré le collier</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Espace équipe <small>ordinateur, 1440 px</small></h3>
+  <div class="scroll"><div class="desk"><div class="dgrid">
+    <aside class="side">
+      <span class="brand" data-tag="mini">Xellou Sam</span>
+      <a class="on"><svg class="i"><use href="#i-grid"/></svg>Tableau de bord</a>
+      <a><svg class="i"><use href="#i-siren"/></svg>Alertes<span class="cnt">5</span></a>
+      <a><svg class="i"><use href="#i-users"/></svg>Éleveurs</a>
+      <a><svg class="i"><use href="#i-paw"/></svg>Animaux</a>
+      <a><svg class="i"><use href="#i-radio"/></svg>Colliers</a>
+      <a><svg class="i"><use href="#i-vet"/></svg>Vétérinaires</a>
+      <a><svg class="i"><use href="#i-wallet"/></svg>Abonnements</a>
+      <a><svg class="i"><use href="#i-chart"/></svg>Rapports</a>
+      <a><svg class="i"><use href="#i-gear"/></svg>Paramètres</a>
+    </aside>
+    <section class="main">
+      <div style="display:flex;align-items:flex-end;gap:16px">
+        <div><div class="sub" style="margin:0 0 4px">Lundi 8 décembre · 09:40</div><h2 class="title" style="font-size:40px">2 urgences à traiter</h2></div>
+        <span style="margin-left:auto" class="field">Animal, collier, éleveur…</span>
+      </div>
+      <table style="margin-top:18px">
+        <thead><tr><th>Gravité</th><th>Bête</th><th>Ce qui se passe</th><th>Ferme</th><th>Depuis</th><th></th></tr></thead>
+        <tbody>
+          <tr class="hot"><td><span class="status alert"><svg class="i"><use href="#i-siren"/></svg>Critique</span></td><td><span style="display:flex;align-items:center;gap:10px"><span data-tag="0132" data-w="30"></span><b>Bamba</b></span></td><td>Sangle sectionnée · hors zone 1,8 km</td><td>Ferme Keur Moussa · Thiès</td><td class="n">41 min</td><td style="text-align:right"><button class="btn sm primary">Prendre en charge</button></td></tr>
+          <tr class="hot"><td><span class="status alert"><svg class="i"><use href="#i-siren"/></svg>Critique</span></td><td><span style="display:flex;align-items:center;gap:10px"><span data-tag="0134" data-w="30"></span><b>Teranga</b></span></td><td>Fièvre 40,6 °C + immobilité</td><td>Ferme Keur Moussa · Thiès</td><td class="n">1 h 04</td><td style="text-align:right"><button class="btn sm primary">Prendre en charge</button></td></tr>
+        </tbody>
+      </table>
+      <div class="facts">
+        <div><b>14</b><span>bêtes suivies, 2 fermes</span></div>
+        <div><b>93 %</b><span>colliers en ligne · 1 muet</span></div>
+        <div><b>1 / 1</b><span>abonnements à jour</span></div>
+        <div><b>25 200 FCFA</b><span>encaissés sur 30 jours</span></div>
+      </div>
+      <h2 class="h2">Colliers à surveiller <button class="btn sm">Tous les colliers</button></h2>
+      <table>
+        <thead><tr><th>Collier</th><th>Bête</th><th>État</th><th style="text-align:right">Batterie</th><th style="text-align:right">Signal</th><th>Dernier contact</th></tr></thead>
+        <tbody>
+          <tr><td class="n">XS‑0136</td><td>Fatou</td><td><span class="status off"><svg class="i"><use href="#i-off"/></svg>Sans signal</span></td><td class="n" style="text-align:right">41 %</td><td class="n" style="text-align:right">—</td><td>il y a 3 h</td></tr>
+          <tr><td class="n">XS‑0138</td><td>Mame Diarra</td><td><span class="status watch"><svg class="i"><use href="#i-watch"/></svg>Batterie faible</span></td><td class="n" style="text-align:right">12 %</td><td class="n" style="text-align:right">−97 dBm</td><td>il y a 4 min</td></tr>
+          <tr><td class="n">XS‑0132</td><td>Bamba</td><td><span class="status alert"><svg class="i"><use href="#i-scissors"/></svg>Sangle coupée</span></td><td class="n" style="text-align:right">95 %</td><td class="n" style="text-align:right">−88 dBm</td><td>il y a 1 min</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div></div></div>
+</main>
+
+<script>
+// La boucle d'oreille (signature)
+const tagSvg = '<svg viewBox="0 0 50 59" aria-hidden="true"><path d="M17 2h16a7 7 0 0 1 7 7v8l7 6v28a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6V23l7-6V9a7 7 0 0 1 7-7z" fill="#F2C230" stroke="#1B1F1A" stroke-width="2.5"/><circle cx="25" cy="10" r="3.6" fill="#EEF0EB" stroke="#1B1F1A" stroke-width="2"/></svg>';
+const tag = (n, w = 40) => `<span class="tag" style="--w:${w}px">${tagSvg}<b>${n}</b></span>`;
+document.querySelectorAll('[data-tag]').forEach((el) => {
+  const n = el.dataset.tag;
+  if (n === 'mini') el.insertAdjacentHTML('afterbegin', tag('', 26));
+  else el.outerHTML = tag(n, +(el.dataset.w || 40));
+});
+document.getElementById('tagdemo').innerHTML = tag('0132', 64) + tag('0134', 48) + '<span style="font-size:14px;color:var(--ink-2)">Le numéro du collier, sur la forme que l\'éleveur connaît.</span>';
+
+const ST = { ok: ['ok', 'Va bien'], watch: ['watch', 'À surveiller'], alert: ['siren', 'Urgent'], off: ['off', 'Pas de signal'] };
+const status = (s) => `<span class="status ${s}"><svg class="i"><use href="#i-${ST[s][0]}"/></svg>${ST[s][1]}</span>`;
+const photo = (sp, n, p = 64, w = 34) => `<span class="photo ${sp}" style="--p:${p}px"><svg class="sp"><use href="#s-${sp}"/></svg>${tag(n, w)}</span>`;
+
+document.getElementById('a-todo').innerHTML = [
+  ['Bamba', 'ovin', '0132', 'La sangle de Bamba a été coupée', 'La bête est à 1,8 km de la ferme. Allez voir tout de suite.', '<button class="btn danger xl"><svg class="i"><use href="#i-pin"/></svg>Voir sur la carte</button>'],
+  ['Teranga', 'ovin', '0134', 'Teranga est très malade', 'Fièvre, et la bête ne bouge presque plus.', '<button class="btn primary xl"><svg class="i"><use href="#i-phone"/></svg>Appeler le vétérinaire</button>'],
+].map(([n, sp, t, h, p, b]) => `<div class="todo"><div class="who">${photo(sp, t)}<div><h4>${h}</h4><p>${p}</p></div></div>${b}</div>`).join('');
+
+document.getElementById('a-ticks').innerHTML = Array.from({ length: 30 }, (_, i) => `<i class="${i < 15 ? 'on' : ''}"></i>`).join('');
+
+document.getElementById('a-list').innerHTML = [
+  ['Bamba', 'ovin', 'Ladoum', 'alert', '0132'], ['Teranga', 'ovin', 'Ladoum', 'alert', '0134'], ['Coumba', 'bovin', 'Gobra', 'watch', '0133'],
+  ['Mame Diarra', 'ovin', 'Ladoum', 'watch', '0138'], ['Fatou', 'caprin', 'Chèvre du Sahel', 'off', '0136'], ['Awa', 'caprin', 'Chèvre rousse', 'ok', '0139'],
+].map(([n, sp, br, s, t]) => `<div class="animal">${photo(sp, t)}<div style="flex:1;min-width:0"><div class="nm">${n}</div><div class="br">${br}</div>${status(s)}</div><svg class="i" style="color:var(--ink-2)"><use href="#i-chevron"/></svg></div>`).join('');
+
+const NAV = [['home', 'Accueil'], ['paw', 'Mes bêtes'], ['map', 'Carte'], ['vet', 'Vétérinaire'], ['wallet', 'Payer']];
+document.querySelectorAll('nav.nav').forEach((n) => {
+  n.innerHTML = NAV.map(([i, l], k) => `<a class="${k == n.dataset.on ? 'on' : ''}"><svg class="i"><use href="#i-${i}"/></svg>${l}</a>`).join('');
+});
+</script>
+</body>
+</html>

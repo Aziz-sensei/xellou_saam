@@ -25,6 +25,7 @@ import { speak } from '../lib/speak';
 import { ListenButton } from './ListenButton';
 import { EarTag, tagNumber } from './EarTag';
 import { LazyFarmMap } from './map/LazyFarmMap';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 const ICONS: Partial<Record<AlertType, LucideIcon>> = {
   strap_cut: Scissors,
@@ -62,6 +63,7 @@ export function UrgentAlert({ id, onClose }: { id: string; onClose: () => void }
 
   const name = a?.animal?.name ?? t('messages.anAnimal');
   const text = a ? alertText(t, name, { ...a, details: a.details }) : null;
+  useDocumentTitle(text?.title);
   const ago = a ? timeAgo(t, a.raisedAt) : '';
   const when = ago.charAt(0).toUpperCase() + ago.slice(1);
   const where = a?.place && a.place.kind !== 'nozone' ? placeText(t, a.place) : null;

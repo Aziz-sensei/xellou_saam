@@ -23,12 +23,14 @@ import { api } from '../../lib/api';
 import { useApi } from '../../lib/useApi';
 import { PassportCard } from '../../components/PassportCard';
 import { ageText, alertText, errorMessage, type AnimalDetail } from '../../lib/herd';
+import { useDocumentTitle } from '../../lib/useDocumentTitle';
 
 /** Équipe : passeport d'un animal, alertes, carnet, déclaration de vol. */
 export function AnimalAdminPage() {
   const { id = '' } = useParams();
   const { t } = useTranslation();
   const { data: a, error, loading, reload, setData } = useApi<AnimalDetail>(`/animals/${id}`);
+  useDocumentTitle(a?.name);
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);

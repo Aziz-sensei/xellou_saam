@@ -101,7 +101,7 @@ export function VetsPage() {
       ) : !data ? (
         <LoadError error={error} onRetry={reload} />
       ) : (
-        <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           {data.items.length === 0 ? (
             <p className="card m-0 p-6 text-center text-ink-2">{t('adm.vets.empty')}</p>
           ) : (
