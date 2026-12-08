@@ -134,6 +134,33 @@
   .section-title {
     @apply mt-8 mb-3 flex items-center gap-3 font-display text-xl font-bold tracking-[0.04em] uppercase;
   }
+  /*
+   * Listes de l'équipe sur téléphone : chaque ligne du tableau devient un bloc empilé
+   * (première cellule en tête), au lieu d'un tableau coupé à droite.
+   */
+  @media (width < 40rem) {
+    .table-stack {
+      min-width: 0 !important;
+    }
+    .table-stack thead {
+      display: none;
+    }
+    .table-stack :is(tbody, tr, td) {
+      display: block;
+    }
+    .table-stack tr {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--color-line);
+    }
+    .table-stack td {
+      padding: 0.125rem 1rem !important;
+      border: 0 !important;
+      text-align: left !important;
+    }
+    .table-stack td:empty {
+      display: none;
+    }
+  }
   .section-title :is(a, button) {
     @apply font-sans tracking-normal normal-case;
   }

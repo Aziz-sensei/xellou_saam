@@ -160,29 +160,25 @@ export function ReportsPage() {
 
 // ───────────── Éléments communs ─────────────
 
-function Kpi({ icon: Icon, label, value, hint, tone }: { icon: LucideIcon; label: string; value: ReactNode; hint?: ReactNode; tone: string }) {
+/** Un chiffre de la bande d'indicateurs (l'icône n'est plus dessinée : le libellé suffit). */
+function Kpi({ label, value, hint }: { icon: LucideIcon; label: string; value: ReactNode; hint?: ReactNode; tone: string }) {
   return (
-    <div className="card flex items-center gap-3 p-4">
-      <span className={`grid size-12 shrink-0 place-items-center rounded-lg ${tone}`}>
-        <Icon className="size-6" aria-hidden />
-      </span>
-      <div className="min-w-0">
-        <b className="block font-display text-2xl tabular-nums">{value}</b>
-        <div className="text-sm text-ink-2">{label}</div>
-        {hint && <div className="text-xs text-muted">{hint}</div>}
-      </div>
+    <div className="min-w-0 py-4 xl:border-r xl:border-line xl:px-5 xl:first:pl-0 xl:last:border-r-0">
+      <b className="block font-display text-3xl leading-none tabular-nums">{value}</b>
+      <div className="mt-1 text-sm font-bold">{label}</div>
+      {hint && <div className="text-sm text-muted">{hint}</div>}
     </div>
   );
 }
 
 function Kpis({ children }: { children: ReactNode }) {
-  return <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{children}</div>;
+  return <div className="grid grid-cols-2 gap-x-4 border-y border-line xl:grid-cols-4">{children}</div>;
 }
 
 function Panel({ title, children, className = '' }: { title: string; children: ReactNode; className?: string }) {
   return (
-    <section className={`card p-4 ${className}`}>
-      <h2 className="mb-3 font-display text-lg font-bold">{title}</h2>
+    <section className={`break-inside-avoid border-t-2 border-ink pt-3 ${className}`}>
+      <h2 className="mb-3 font-display text-xl font-bold tracking-[0.04em] uppercase">{title}</h2>
       {children}
     </section>
   );
@@ -279,7 +275,7 @@ function FinanceTab({ period }: { period: ReportPeriod }) {
         <Kpi icon={ShieldAlert} tone="bg-info-soft text-info" label={t('adm.reports.fin.success')} value={pct(kpis.successRatePct)} hint={t('adm.reports.fin.failed', { count: kpis.failedCount })} />
       </Kpis>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-[2fr_1fr]">
+      <div className="mt-8 grid gap-x-10 gap-y-8 xl:grid-cols-[2fr_1fr]">
         <Panel title={t(`adm.reports.fin.chart.${period}`)}>
           <BarChart bars={bars} format={(v) => (v >= 1000 ? `${Math.round(v / 1000)} k` : String(v))} label={t(`adm.reports.fin.chart.${period}`)} height={220} />
         </Panel>
@@ -370,7 +366,7 @@ function HealthTab({ period }: { period: ReportPeriod }) {
         <Kpi icon={Syringe} tone="bg-gold-soft text-gold" label={t('adm.reports.health.overdueCare')} value={kpis.overdueCare} hint={t('adm.reports.health.overdueCareHint')} />
       </Kpis>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-[2fr_1fr]">
+      <div className="mt-8 grid gap-x-10 gap-y-8 xl:grid-cols-[2fr_1fr]">
         <Panel title={t(`adm.reports.health.chart.${period}`)}>
           <BarChart bars={bars} color="var(--color-forest)" format={String} label={t(`adm.reports.health.chart.${period}`)} height={220} />
         </Panel>
@@ -460,7 +456,7 @@ function EquipmentTab({ period }: { period: ReportPeriod }) {
         <Kpi icon={ShieldAlert} tone="bg-info-soft text-info" label={t('adm.reports.eq.ack')} value={pct(kpis.commandAckPct)} hint={t('adm.reports.eq.ackHint')} />
       </Kpis>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+      <div className="mt-8 grid gap-x-10 gap-y-8 lg:grid-cols-3">
         <Panel title={t('adm.reports.eq.byState')}>
           <HBars rows={DEVICE_STATES.map((s) => ({ key: s, label: t(`adm.collars.state.${s}`), value: byState[s] }))} />
         </Panel>
