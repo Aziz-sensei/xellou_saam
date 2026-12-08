@@ -341,7 +341,7 @@ export function AnimalPage() {
             </Button>
           ) : (
             <section
-              className="grid gap-4 rounded-3xl border-2 border-alert bg-alert-soft p-5"
+              className="grid gap-4 rounded-lg border-2 border-alert bg-alert-soft p-5"
               role="alertdialog"
               aria-labelledby="stolen-title"
               ref={(el) => {

@@ -161,7 +161,7 @@ export function LoginPage() {
   }
 
   return (
-    <div className="grid min-h-dvh place-items-center bg-[radial-gradient(ellipse_at_top,#E5EEE7,var(--color-canvas)_60%)] px-[18px] py-7 text-base">
+    <div className="grid min-h-dvh place-items-center px-[18px] py-7 text-base">
       <div className="grid w-full max-w-[520px] gap-5">
         <div className="flex items-center gap-3">
           <Logo size={52} />
@@ -189,7 +189,7 @@ export function LoginPage() {
                 <p className="m-0 text-ink-2">{t('auth.phoneHint')}</p>
               </div>
               <div
-                className={`flex h-[72px] items-stretch overflow-hidden rounded-2xl border-2 bg-surface focus-within:border-ink ${
+                className={`flex h-[72px] items-stretch overflow-hidden rounded-lg border-2 bg-surface focus-within:border-ink ${
                   error ? 'border-alert' : 'border-line'
                 }`}
               >
@@ -209,7 +209,7 @@ export function LoginPage() {
                   placeholder="77 000 00 01"
                   autoFocus
                   aria-invalid={!!error}
-                  className="min-w-0 flex-1 bg-transparent px-4 text-2xl font-bold tracking-wide tabular-nums outline-none placeholder:font-normal placeholder:text-[#B5BAB6]"
+                  className="min-w-0 flex-1 bg-transparent px-3 text-xl font-bold sm:px-4 sm:text-2xl tracking-wide tabular-nums outline-none placeholder:font-normal placeholder:text-field"
                 />
               </div>
               {anyLogin && (
@@ -263,7 +263,7 @@ export function LoginPage() {
                       type="button"
                       className={buttonClass({
                         size: 'sm',
-                        className: 'border-[#E5CF9E] bg-white',
+                        className: 'border-gold bg-surface',
                       })}
                       onClick={() => void submitCode('000000')}
                     >
@@ -284,7 +284,7 @@ export function LoginPage() {
                         type="button"
                         className={buttonClass({
                           size: 'sm',
-                          className: 'border-[#E5CF9E] bg-white',
+                          className: 'border-gold bg-surface',
                         })}
                         onClick={() => {
                           setCode(devCode);

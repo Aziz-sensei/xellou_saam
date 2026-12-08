@@ -20,7 +20,7 @@ export function LanguagePage() {
   const pending = !TRANSLATED.includes(i18n.language as LanguageCode);
 
   return (
-    <div className="grid min-h-dvh place-items-center bg-[radial-gradient(ellipse_at_top,#E5EEE7,var(--color-canvas)_60%)] px-[18px] py-7 text-base">
+    <div className="grid min-h-dvh place-items-center px-[18px] py-7 text-base">
       <div className="grid w-full max-w-[640px] gap-3.5 text-center">
         <span className="mx-auto">
           <Logo size={64} />
@@ -31,12 +31,12 @@ export function LanguagePage() {
           <div
             key={l.code}
             className={`flex min-h-[84px] items-center gap-4 rounded-lg border-2 bg-surface px-[22px] ${
-              i18n.language === l.code ? 'border-emerald' : 'border-line hover:border-emerald'
+              i18n.language === l.code ? 'border-ink' : 'border-line hover:border-ink'
             }`}
           >
             <button
               type="button"
-              className="flex-1 py-4 text-left text-2xl font-bold"
+              className="flex-1 py-4 text-left font-display text-3xl font-bold"
               onClick={() => {
                 setLanguage(l.code);
                 void navigate('/eleveur');
@@ -56,7 +56,7 @@ export function LanguagePage() {
           </div>
         ))}
         {pending && (
-          <div className="flex items-start gap-3 rounded-2xl bg-gold-soft p-4 text-left text-sm text-gold">
+          <div className="flex items-start gap-3 rounded-lg bg-gold-soft p-4 text-left text-sm text-gold">
             <Info className="size-[22px] flex-none" aria-hidden />
             {t('language.pending')}
           </div>

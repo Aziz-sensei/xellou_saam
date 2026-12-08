@@ -115,7 +115,7 @@ export function VetPage() {
   const card = (v: NearbyVet) => (
     <li key={v.id} className="card grid gap-4 p-4 md:p-5">
       <div className="flex items-start gap-4">
-        <span className="grid size-14 flex-none place-items-center rounded-2xl bg-info-soft font-display text-xl font-bold text-info md:size-16 md:text-2xl">
+        <span className="grid size-14 flex-none place-items-center rounded-lg bg-info-soft font-display text-xl font-bold text-info md:size-16 md:text-2xl">
           {initials(v.fullName)}
         </span>
         <div className="min-w-0">

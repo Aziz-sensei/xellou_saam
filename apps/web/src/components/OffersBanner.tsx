@@ -19,7 +19,7 @@ export function OffersBanner() {
         <Link
           key={o.id}
           to={`/eleveur/achats/${o.id}`}
-          className="flex items-center gap-4 rounded-3xl border-2 border-gold bg-gold-soft p-4 md:p-5"
+          className="flex items-center gap-4 rounded-lg border-2 border-gold bg-gold-soft p-4 md:p-5"
         >
           <span className="grid flex-none place-items-center text-gold">
             <Handshake className="size-8" aria-hidden />

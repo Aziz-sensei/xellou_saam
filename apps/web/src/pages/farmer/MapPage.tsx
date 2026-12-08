@@ -33,7 +33,7 @@ const STEP = 1.15;
 function Legend() {
   const { t } = useTranslation();
   const chip =
-    'inline-flex items-center gap-1.5 rounded-md bg-white/95 px-2.5 py-1 text-xs font-bold shadow md:px-3 md:py-1.5 md:text-sm';
+    'inline-flex items-center gap-1.5 rounded-sm border border-ink bg-surface px-2.5 py-1 text-xs font-bold md:px-3 md:py-1.5 md:text-sm';
   return (
     <div className="pointer-events-none absolute bottom-2 left-2 z-10 flex max-w-[calc(100%-16px)] flex-wrap gap-1 md:bottom-3 md:left-3 md:gap-1.5">
       {(['ok', 'watch', 'alert'] as const).map((s) => (
@@ -155,16 +155,14 @@ export function MapPage() {
   return (
     <FarmerPage title={t('nav.map')}>
       <section
-        className={`mb-4 flex flex-wrap items-center gap-4 rounded-3xl p-5 text-white ${
-          away.length ? 'bg-[linear-gradient(120deg,#8E1C13,#B42318)]' : 'bg-[linear-gradient(120deg,#0E3B2E,#1C6A4E)]'
+        className={`-mx-3.5 -mt-4 mb-4 flex flex-wrap items-center gap-4 px-4 py-5 text-white md:mx-0 md:mt-0 md:rounded-lg md:p-6 ${
+          away.length ? 'bg-alert' : 'bg-forest'
         }`}
       >
-        <span className="grid size-[60px] flex-none place-items-center rounded-lg bg-white/15">
-          {away.length ? <MapPinOff className="size-9" aria-hidden /> : <CircleCheck className="size-9" aria-hidden />}
-        </span>
+        {away.length ? <MapPinOff className="size-9 flex-none" aria-hidden /> : <CircleCheck className="size-9 flex-none" aria-hidden />}
         <div className="min-w-0 flex-1">
-          <h2 className="font-display text-2xl leading-tight font-bold md:text-2xl">{headline}</h2>
-          {sub && <p className="mt-1 text-lg opacity-90">{sub}</p>}
+          <h2 className="font-display text-3xl font-bold">{headline}</h2>
+          {sub && <p className="mt-1 text-lg">{sub}</p>}
         </div>
         <ListenButton text={[headline, sub].filter(Boolean).join('. ')} onDark />
       </section>
@@ -229,7 +227,7 @@ export function MapPage() {
       )}
 
       {editing ? (
-        <section className="mt-4 grid gap-4 rounded-3xl border-2 border-gold bg-gold-soft p-5">
+        <section className="mt-4 grid gap-4 rounded-lg border-2 border-gold bg-gold-soft p-5">
           <h2 className="font-display text-2xl font-bold">{t('map.editTitle')}</h2>
           <p className="m-0 text-lg">{t('map.editHelp')}</p>
           <div className="grid gap-3 sm:grid-cols-2">

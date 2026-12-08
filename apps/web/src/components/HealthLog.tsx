@@ -26,7 +26,7 @@ export const HEALTH_ICON: Record<HealthRecordType, LucideIcon> = {
 };
 
 const input =
-  'h-14 w-full rounded-2xl border-2 border-field bg-surface px-4 text-lg outline-none focus:border-ink';
+  'h-14 w-full rounded-lg border-2 border-field bg-surface px-4 text-lg outline-none focus:border-ink';
 
 /** Carnet de santé : soins faits et à prévoir, ajout d'un soin en 3 choix. */
 export function HealthLog({
@@ -147,7 +147,7 @@ export function HealthLog({
                     type="button"
                     aria-pressed={on}
                     onClick={() => setType(ty)}
-                    className={`grid min-h-20 justify-items-center gap-1 rounded-2xl border-2 p-2.5 text-base font-bold ${
+                    className={`grid min-h-20 justify-items-center gap-1 rounded-lg border-2 p-2.5 text-base font-bold ${
                       on
                         ? 'border-emerald bg-ok-soft text-forest'
                         : 'border-line bg-surface text-ink-2'
@@ -182,7 +182,7 @@ export function HealthLog({
                     setPlanned(p);
                     if (!p && date > today) setDate(today);
                   }}
-                  className={`min-h-14 rounded-2xl border-2 px-3 text-lg font-bold ${
+                  className={`min-h-14 rounded-lg border-2 px-3 text-lg font-bold ${
                     planned === p
                       ? 'border-emerald bg-ok-soft text-forest'
                       : 'border-line bg-surface text-ink-2'

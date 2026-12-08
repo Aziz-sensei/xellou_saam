@@ -23,6 +23,7 @@ import { placeText, type FarmMapData, type Track } from '../lib/geo';
 import { isOpen, type AlertDetail } from '../lib/alerts';
 import { speak } from '../lib/speak';
 import { ListenButton } from './ListenButton';
+import { EarTag, tagNumber } from './EarTag';
 import { LazyFarmMap } from './map/LazyFarmMap';
 
 const ICONS: Partial<Record<AlertType, LucideIcon>> = {
@@ -109,29 +110,30 @@ export function UrgentAlert({ id, onClose }: { id: string; onClose: () => void }
       role="alertdialog"
       aria-modal="true"
       aria-labelledby="urgent-title"
-      className="fixed inset-0 z-50 overflow-y-auto bg-[linear-gradient(180deg,#8E1C13,#C0392B)] text-white"
+      className="fixed inset-0 z-50 overflow-y-auto bg-alert text-white"
     >
       <button
         type="button"
         onClick={() => void seen()}
-        className="fixed top-3 right-3 z-10 grid size-12 place-items-center rounded-full bg-white/15"
+        className="fixed top-3 right-3 z-10 grid size-12 place-items-center rounded-lg border-2 border-white/80 hover:bg-white/10"
         aria-label={t('urgent.seen')}
       >
         <X className="size-7" aria-hidden />
       </button>
       <div className="mx-auto grid max-w-[600px] justify-items-center gap-5 px-4 pt-14 pb-10 text-center md:pt-16">
-        <span className="grid size-24 place-items-center rounded-lg bg-white/15 md:size-[120px]">
-          <Icon className="size-12 md:size-14" aria-hidden />
+        <span className="flex items-center gap-4">
+          <Icon className="size-14 md:size-16" aria-hidden />
+          {a?.device && <EarTag number={tagNumber(a.device.serial)} width={60} />}
         </span>
         {!a && !error && <p className="text-xl">{t('common.loading')}</p>}
         {error != null && !a && <p className="text-xl">{errorMessage(t, error)}</p>}
         {a && text && (
           <>
-            <h2 id="urgent-title" className="font-display text-2xl leading-tight font-bold md:text-3xl">
+            <h2 id="urgent-title" className="font-display text-4xl font-bold md:text-[3.25rem]">
               {text.title}
             </h2>
             <p className="m-0 text-lg opacity-95">{sentence}</p>
-            {!isOpen(a.status) && <p className="m-0 rounded-md bg-white/15 px-4 py-1.5 font-bold">{t('urgent.closed')}</p>}
+            {!isOpen(a.status) && <p className="m-0 rounded-md border-2 border-white px-4 py-1.5 font-bold">{t('urgent.closed')}</p>}
             <ListenButton text={spoken} label={t('urgent.listen')} onDark />
 
             {map && a.animal && (
@@ -164,7 +166,7 @@ export function UrgentAlert({ id, onClose }: { id: string; onClose: () => void }
               {tamper && a.animal && isOpen(a.status) && (
                 <button
                   type="button"
-                  className={`${big} border-white/60 bg-white/15 text-white`}
+                  className={`${big} border-white bg-transparent text-white hover:bg-white/10`}
                   onClick={() => go(`/eleveur/betes/${a.animal!.id}?vol=1`)}
                 >
                   <ShieldAlert className="size-7" aria-hidden />
@@ -172,7 +174,7 @@ export function UrgentAlert({ id, onClose }: { id: string; onClose: () => void }
                 </button>
               )}
               {!tamper && a.animal && (
-                <Link to={`/eleveur/betes/${a.animal.id}`} onClick={() => void seen()} className={`${big} border-white/60 bg-white/15 text-white`}>
+                <Link to={`/eleveur/betes/${a.animal.id}`} onClick={() => void seen()} className={`${big} border-white bg-transparent text-white hover:bg-white/10`}>
                   <FileText className="size-7" aria-hidden />
                   {t('actions.check')}
                 </Link>

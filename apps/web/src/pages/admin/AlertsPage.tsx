@@ -303,7 +303,7 @@ function AlertPanel({ id, onBack, onChanged }: { id: string; onBack: () => void;
       {map && (
         <LazyFarmMap
           label={t('nav.map')}
-          className="h-[260px] overflow-hidden rounded-2xl border border-line"
+          className="h-[260px] overflow-hidden rounded-lg border border-line"
           center={map.farm.center}
           zones={map.zones}
           animals={a.animal ? map.animals.filter((x) => x.id === a.animal!.id) : []}

@@ -26,7 +26,7 @@ export function PlanBanner({ state, paidUntil }: { state: string | null; paidUnt
       }`}
     >
       <span
-        className={`grid size-14 flex-none place-items-center rounded-2xl ${red ? 'bg-alert-soft text-alert' : 'bg-gold-soft text-gold'}`}
+        className={`grid flex-none place-items-center ${red ? 'text-alert' : 'text-gold'}`}
       >
         <Icon className="size-8" aria-hidden />
       </span>

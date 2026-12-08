@@ -114,7 +114,7 @@ export function VetsPage() {
                   } ${v.isPartner ? '' : 'opacity-75'}`}
                   onClick={() => setSelected(v.id)}
                 >
-                  <span className="grid size-12 flex-none place-items-center rounded-2xl bg-info-soft font-display text-lg font-bold text-info">
+                  <span className="grid size-12 flex-none place-items-center rounded-lg bg-info-soft font-display text-lg font-bold text-info">
                     {initials(v.fullName)}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -167,7 +167,7 @@ export function VetsPage() {
               selectedId={selected}
               onSelect={setSelected}
               label={t('adm.vets.zones')}
-              className="h-[460px] rounded-2xl"
+              className="h-[460px] rounded-lg"
             />
           </section>
         </div>

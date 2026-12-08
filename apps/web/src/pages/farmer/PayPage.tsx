@@ -140,7 +140,7 @@ export function PayPage() {
     <FarmerPage title={t('nav.pay')} say={say}>
       <section className="card p-5 md:p-6">
         <div className="flex flex-wrap items-center gap-4">
-          <span className={`grid size-16 flex-none place-items-center rounded-lg ${iconCls}`}>
+          <span className={`grid flex-none place-items-center ${iconCls.replace(/bg-\S+/g, '')}`}>
             <StateIcon className="size-9" aria-hidden />
           </span>
           <div className="min-w-[12rem] flex-1">
@@ -174,7 +174,7 @@ export function PayPage() {
           </>
         )}
         {data.reduced && (
-          <p className="mt-4 mb-0 rounded-2xl bg-watch-soft p-4 text-base text-ink">
+          <p className="mt-4 mb-0 rounded-lg bg-watch-soft p-4 text-base text-ink">
             {data.state === 'suspended' ? t('pay.suspendedExplain') : t('pay.degradedExplain')}
           </p>
         )}
@@ -202,7 +202,7 @@ export function PayPage() {
             <ListenButton text={t('pay.validate', { provider: providerName(current.provider) })} compact />
           </div>
           {data.sandbox && (
-            <div className="grid gap-3 rounded-2xl border-2 border-dashed border-line p-4">
+            <div className="grid gap-3 rounded-lg border-2 border-dashed border-line p-4">
               <p className="m-0 flex items-center gap-2 font-bold text-ink-2">
                 <FlaskConical className="size-5" aria-hidden />
                 {t('pay.sandbox')}
@@ -262,9 +262,7 @@ export function PayPage() {
               return (
                 <li key={p.id} className="flex items-center gap-4 py-3.5">
                   <span
-                    className={`grid size-12 flex-none place-items-center rounded-lg ${
-                      ok ? 'bg-ok-soft text-ok' : 'bg-off-soft text-off'
-                    }`}
+                    className={`grid size-8 flex-none place-items-center ${ok ? 'text-ok' : 'text-off'}`}
                   >
                     {ok ? <Check className="size-6" aria-hidden /> : p.status === 'refunded' ? <RotateCcw className="size-6" aria-hidden /> : <X className="size-6" aria-hidden />}
                   </span>

@@ -97,7 +97,7 @@ export function PassportCard({ animal: a, onChange }: { animal: AnimalDetail; on
       </div>
 
       {pending ? (
-        <section className="grid gap-3 rounded-2xl border-2 border-gold bg-gold-soft p-4" aria-live="polite">
+        <section className="grid gap-3 rounded-lg border-2 border-gold bg-gold-soft p-4" aria-live="polite">
           <div className="flex items-start gap-3">
             <Hourglass className="mt-0.5 size-7 flex-none text-gold" aria-hidden />
             <div className="min-w-0 flex-1">
@@ -126,11 +126,11 @@ export function PassportCard({ animal: a, onChange }: { animal: AnimalDetail; on
           {t('sale.sell', { name: a.name })}
         </Button>
       ) : a.canSell ? (
-        <form onSubmit={(e) => void sell(e)} className="grid gap-4 rounded-2xl border-2 border-line p-4" noValidate>
+        <form onSubmit={(e) => void sell(e)} className="grid gap-4 rounded-lg border-2 border-line p-4" noValidate>
           <label htmlFor="buyer-phone" className="font-display text-2xl leading-tight font-bold">
             {t('sale.buyerPhone')}
           </label>
-          <div className="flex h-[64px] items-stretch overflow-hidden rounded-2xl border-2 border-field bg-surface focus-within:border-ink">
+          <div className="flex h-[64px] items-stretch overflow-hidden rounded-lg border-2 border-field bg-surface focus-within:border-ink">
             <span className="grid place-items-center border-r-2 border-line bg-line-2 px-4 text-xl font-bold text-ink-2">
               +221
             </span>
@@ -146,7 +146,7 @@ export function PassportCard({ animal: a, onChange }: { animal: AnimalDetail; on
               autoComplete="off"
               placeholder="78 000 00 02"
               autoFocus
-              className="min-w-0 flex-1 bg-transparent px-4 text-2xl font-bold tracking-wide tabular-nums outline-none placeholder:font-normal placeholder:text-[#B5BAB6]"
+              className="min-w-0 flex-1 bg-transparent px-4 text-2xl font-bold tracking-wide tabular-nums outline-none placeholder:font-normal placeholder:text-field"
             />
           </div>
           <p className="m-0 text-base text-ink-2">{t('sale.howItWorks', { amount: formatFcfa(transferFeeFcfa) })}</p>

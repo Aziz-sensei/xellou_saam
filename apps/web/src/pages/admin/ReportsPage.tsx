@@ -163,7 +163,7 @@ export function ReportsPage() {
 function Kpi({ icon: Icon, label, value, hint, tone }: { icon: LucideIcon; label: string; value: ReactNode; hint?: ReactNode; tone: string }) {
   return (
     <div className="card flex items-center gap-3 p-4">
-      <span className={`grid size-12 shrink-0 place-items-center rounded-2xl ${tone}`}>
+      <span className={`grid size-12 shrink-0 place-items-center rounded-lg ${tone}`}>
         <Icon className="size-6" aria-hidden />
       </span>
       <div className="min-w-0">

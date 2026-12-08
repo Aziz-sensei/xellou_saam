@@ -67,7 +67,7 @@ export function VerifyPage() {
   }
 
   return (
-    <div className="grid min-h-dvh justify-items-center bg-[radial-gradient(ellipse_at_top,#E5EEE7,var(--color-canvas)_60%)] px-[18px] py-7 text-base">
+    <div className="grid min-h-dvh justify-items-center px-[18px] py-7 text-base">
       <div className="grid w-full max-w-[560px] content-start gap-5">
         <div className="flex items-center gap-3">
           <Logo size={48} />
@@ -80,7 +80,7 @@ export function VerifyPage() {
         {state.kind === 'loading' && <div className="card h-48 animate-pulse" aria-busy />}
 
         {verdict && (
-          <section className={`grid justify-items-center gap-3 rounded-3xl border-2 p-6 text-center ${verdict.cls}`} aria-live="polite">
+          <section className={`grid justify-items-center gap-3 rounded-lg border-2 p-6 text-center ${verdict.cls}`} aria-live="polite">
             <verdict.Icon className="size-20" aria-hidden />
             <h1 className="font-display text-3xl leading-tight font-bold">{verdict.title}</h1>
             {verdict.detail && <p className="m-0 text-lg text-ink">{verdict.detail}</p>}
@@ -130,7 +130,7 @@ export function VerifyPage() {
             onChange={(e) => setTyped(e.target.value.toUpperCase().slice(0, 16))}
             placeholder="3F9A C21B 7D04"
             autoComplete="off"
-            className="min-h-[60px] rounded-2xl border-2 border-field bg-surface px-4 text-2xl font-bold tracking-wider tabular-nums outline-none focus:border-ink"
+            className="min-h-[60px] w-full min-w-0 rounded-lg border-2 border-field bg-surface px-4 text-2xl font-bold tracking-wider tabular-nums outline-none focus:border-ink"
           />
           <Button type="submit" variant="ok" size="xl" full>
             <Search aria-hidden />

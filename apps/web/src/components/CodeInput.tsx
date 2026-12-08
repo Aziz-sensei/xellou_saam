@@ -42,7 +42,7 @@ export function CodeInput({
           return (
             <span
               key={i}
-              className={`grid place-items-center rounded-2xl border-2 bg-surface font-bold tabular-nums ${box} ${
+              className={`grid place-items-center rounded-lg border-2 bg-surface font-bold tabular-nums ${box} ${
                 invalid
                   ? 'border-alert text-alert'
                   : active

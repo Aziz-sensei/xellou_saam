@@ -97,7 +97,7 @@ export function SubscriptionsPage() {
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {kpis.map((k) => (
           <div key={k.label} className="card flex items-center gap-3 p-4">
-            <span className={`grid size-12 place-items-center rounded-2xl ${k.tone}`}>
+            <span className={`grid size-12 place-items-center rounded-lg ${k.tone}`}>
               <k.icon className="size-6" aria-hidden />
             </span>
             <div>

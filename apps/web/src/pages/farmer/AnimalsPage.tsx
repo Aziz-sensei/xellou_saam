@@ -65,7 +65,7 @@ export function AnimalsPage() {
           {t('animals.add')}
         </ButtonLink>
         {animals.length > 6 && (
-          <label className="flex h-16 min-w-0 flex-1 items-center gap-3 rounded-2xl border-2 border-field bg-surface px-4 focus-within:border-ink">
+          <label className="flex h-16 min-w-0 flex-1 items-center gap-3 rounded-lg border-2 border-field bg-surface px-4 focus-within:border-ink">
             <Search className="size-6 flex-none text-muted" aria-hidden />
             <input
               value={q}

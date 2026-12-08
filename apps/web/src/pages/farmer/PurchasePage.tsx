@@ -239,7 +239,7 @@ export function PurchasePage() {
       )}
 
       {tr.status === 'completed' && (
-        <section className="mt-5 grid gap-4 rounded-3xl border-2 border-ok bg-ok-soft p-5 md:flex md:items-center">
+        <section className="mt-5 grid gap-4 rounded-lg border-2 border-ok bg-ok-soft p-5 md:flex md:items-center">
           <CircleCheck className="size-12 flex-none text-ok" aria-hidden />
           <div className="flex-1">
             <h2 className="font-display text-2xl font-bold">
@@ -276,7 +276,7 @@ export function PurchasePage() {
                 </div>
               </div>
               {tr.sandbox && (
-                <div className="grid gap-3 rounded-2xl border-2 border-dashed border-line p-4">
+                <div className="grid gap-3 rounded-lg border-2 border-dashed border-line p-4">
                   <p className="m-0 flex items-center gap-2 font-bold text-ink-2">
                     <FlaskConical className="size-5" aria-hidden />
                     {t('pay.sandbox')}
@@ -351,7 +351,7 @@ export function PurchasePage() {
                   {t('sale.refuse')}
                 </Button>
               ) : (
-                <section className="grid gap-4 rounded-3xl border-2 border-alert bg-alert-soft p-5" role="alertdialog" aria-labelledby="refuse-title">
+                <section className="grid gap-4 rounded-lg border-2 border-alert bg-alert-soft p-5" role="alertdialog" aria-labelledby="refuse-title">
                   <h2 id="refuse-title" className="font-display text-2xl font-bold text-alert">
                     {t('sale.refuseConfirm', { name: tr.animal.name })}
                   </h2>

@@ -266,7 +266,7 @@ function VetForm({ vet }: { vet?: Vet & { contacts: number } }) {
               places={places}
               onMapClick={editor ? setLocation : undefined}
               label={t('adm.vets.place')}
-              className="h-[400px] rounded-2xl"
+              className="h-[400px] rounded-lg"
             />
             {errors.location && <span className="text-sm text-alert">{errors.location}</span>}
             <AdminField label={t('adm.vets.coverage')} error={errors.coverageKm}>
