@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Plus, Search, ShieldAlert, type LucideIcon } from 'lucide-react';
+import { ChevronRight, Plus, Search, ShieldAlert, type LucideIcon } from 'lucide-react';
 import type { AnimalStatus } from '@xellou/shared';
 import { FarmerPage } from '../../layouts/FarmerLayout';
 import { AnimalPhoto } from '../../components/AnimalPhoto';
@@ -91,7 +91,7 @@ export function AnimalsPage() {
               aria-selected={on}
               onClick={() => setParams(f === 'all' ? {} : { etat: f }, { replace: true })}
               className={`inline-flex min-h-12 flex-none items-center gap-2 rounded-lg border-2 px-4 text-base font-bold ${
-                on ? 'border-forest bg-forest text-white' : 'border-line bg-surface text-ink-2'
+                on ? 'border-ink bg-ink text-white' : 'border-field bg-surface text-ink-2 hover:border-ink'
               }`}
             >
               {Icon && <Icon className="size-5" aria-hidden />}
@@ -110,35 +110,34 @@ export function AnimalsPage() {
         ) : error && !animals.length ? (
           <LoadError error={error} onRetry={reload} />
         ) : shown.length === 0 ? (
-          <p className="card m-0 p-8 text-center text-lg text-ink-2">{t('animals.empty')}</p>
+          <p className="m-0 border-y border-line py-8 text-lg text-ink-2">{t('animals.empty')}</p>
         ) : (
-          <ul className="m-0 grid list-none gap-3.5 p-0 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="-mx-3.5 m-0 grid list-none border-t border-line p-0 sm:mx-0 sm:grid-cols-2 sm:border-l xl:grid-cols-3">
             {shown.map((a) => (
-              <li key={a.id}>
+              <li key={a.id} className="border-b border-line bg-surface sm:border-r">
                 <Link
                   to={`/eleveur/betes/${a.id}`}
-                  className={`card flex items-center gap-4 p-4 hover:border-[#cfcec6] ${
-                    a.lifeStatus === 'stolen' ? 'border-2 border-alert-line' : ''
+                  className={`flex h-full items-center gap-6 py-4 pr-3 pl-4 hover:bg-line-2/60 ${
+                    a.lifeStatus === 'stolen' ? 'bg-alert-soft' : ''
                   }`}
                 >
                   <AnimalPhoto
                     species={a.species}
                     status={a.status}
-                    size={88}
+                    size={72}
                     name={a.name}
                     photoUrl={a.photoUrl}
                     collar={a.collar?.serial}
                     stolen={a.lifeStatus === 'stolen'}
                   />
-                  <div className="grid min-w-0 gap-1.5">
-                    <b className="truncate text-xl">{a.name}</b>
+                  <div className="grid min-w-0 flex-1 justify-items-start gap-1">
+                    <b className="truncate font-display text-2xl leading-none">{a.name}</b>
                     <span className="truncate text-ink-2">
                       {t(`species.${a.species}`)} · {a.breed}
                     </span>
-                    <span>
-                      <AnimalStatePill animal={a} />
-                    </span>
+                    <AnimalStatePill animal={a} />
                   </div>
+                  <ChevronRight className="size-6 flex-none text-muted" aria-hidden />
                 </Link>
               </li>
             ))}

@@ -134,6 +134,9 @@
   .section-title {
     @apply mt-8 mb-3 flex items-center gap-3 font-display text-xl font-bold tracking-[0.04em] uppercase;
   }
+  .section-title :is(a, button) {
+    @apply font-sans tracking-normal normal-case;
+  }
 }
 
 @keyframes beat {

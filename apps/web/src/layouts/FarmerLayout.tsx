@@ -133,16 +133,24 @@ function FarmerShell() {
             end={to === '/eleveur'}
             className={({ isActive }) =>
               `relative grid justify-items-center gap-0.5 px-0.5 py-1.5 text-xs font-bold ${
-                isActive
-                  ? 'text-ink before:absolute before:inset-x-[22%] before:-top-[7px] before:h-[7px] before:rounded-b-sm before:border-[1.5px] before:border-t-0 before:border-ink before:bg-tag'
-                  : 'text-muted hover:text-ink'
+                isActive ? 'text-ink' : 'text-muted hover:text-ink'
               }`
             }
           >
-            <Icon className="size-7" aria-hidden />
-            <span>{t(key)}</span>
-            {to === '/eleveur' && urgent && (
-              <span className="absolute top-1 right-[calc(50%-20px)] size-[11px] rounded-full border-2 border-surface bg-alert" />
+            {({ isActive }) => (
+              <>
+                {isActive && (
+                  <span
+                    className="absolute inset-x-[20%] -top-[7px] h-[7px] rounded-b-sm border-[1.5px] border-t-0 border-ink bg-tag"
+                    aria-hidden
+                  />
+                )}
+                <Icon className="size-7" aria-hidden />
+                <span>{t(key)}</span>
+                {to === '/eleveur' && urgent && (
+                  <span className="absolute top-1 right-[calc(50%-20px)] size-[11px] rounded-full border-2 border-surface bg-alert" />
+                )}
+              </>
             )}
           </NavLink>
         ))}

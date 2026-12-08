@@ -59,7 +59,7 @@ export function LineChart({
   from,
   to,
   height = 180,
-  color = 'var(--color-emerald)',
+  color = 'var(--color-forest)',
   domain,
   threshold,
   format,
@@ -228,7 +228,7 @@ export interface Bar {
 export function BarChart({
   bars,
   height = 180,
-  color = 'var(--color-emerald)',
+  color = 'var(--color-forest)',
   reference,
   format,
   label,

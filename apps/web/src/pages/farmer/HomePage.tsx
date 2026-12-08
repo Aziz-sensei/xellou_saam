@@ -3,18 +3,16 @@ import { useTranslation } from 'react-i18next';
 import {
   CalendarCheck,
   ChevronRight,
-  CircleAlert,
   CircleCheck,
   FileText,
   MapPin,
   Phone,
   Plus,
-  Siren,
-  type LucideIcon,
 } from 'lucide-react';
 import { alertAction, daysRemaining, type AnimalStatus } from '@xellou/shared';
 import { FarmerPage } from '../../layouts/FarmerLayout';
-import { AnimalPhoto } from '../../components/AnimalPhoto';
+import { AnimalPhoto, SpeciesTile } from '../../components/AnimalPhoto';
+import { STATUS_META } from '../../components/Status';
 import { ButtonLink, buttonClass } from '../../components/Button';
 import { ListenButton } from '../../components/ListenButton';
 import { LoadError, Skeleton } from '../../components/LoadState';
@@ -24,32 +22,49 @@ import { OffersBanner } from '../../components/OffersBanner';
 import { alertText, type AnimalSummary } from '../../lib/herd';
 
 const ORDER: Record<AnimalStatus, number> = { alert: 0, watch: 1, off: 2, ok: 3 };
+const HERD_ORDER: AnimalStatus[] = ['ok', 'watch', 'alert', 'off'];
+const BAR: Record<AnimalStatus, string> = { ok: 'bg-ok', watch: 'bg-watch', alert: 'bg-alert', off: 'bg-off' };
 
-function Tile({
-  to,
-  icon: Icon,
-  tone,
-  value,
-  label,
-}: {
-  to: string;
-  icon: LucideIcon;
-  tone: string;
-  value: string;
-  label: string;
-}) {
+/**
+ * Le troupeau en une barre : une part par état, dans l'ordre fixe « va bien → sans signal »,
+ * avec le nombre et le mot écrits dessous (jamais la couleur seule). Chaque ligne mène au filtre.
+ */
+function HerdBar({ counts }: { counts: Record<AnimalStatus, number> }) {
+  const { t } = useTranslation();
+  const total = HERD_ORDER.reduce((n, s) => n + counts[s], 0);
+  if (!total) return null;
   return (
-    <Link to={to} className="card flex items-center gap-4 p-4 md:p-5">
-      <span className={`grid size-[60px] flex-none place-items-center rounded-lg ${tone}`}>
-        <Icon className="size-8" aria-hidden />
-      </span>
-      <div>
-        <b className="block font-display text-3xl leading-none font-bold">{value}</b>
-        <span className="text-base font-bold text-ink-2">{label}</span>
+    <div className="grid gap-4">
+      <div
+        className="flex h-6 gap-0.5 overflow-hidden rounded-sm border-[1.5px] border-ink bg-surface"
+        role="img"
+        aria-label={HERD_ORDER.filter((s) => counts[s]).map((s) => `${counts[s]} ${t(`status.${s}`)}`).join(', ')}
+      >
+        {HERD_ORDER.filter((s) => counts[s]).map((s) => (
+          <i key={s} className={`block h-full ${BAR[s]}`} style={{ flex: counts[s] }} />
+        ))}
       </div>
-    </Link>
+      <ul className="m-0 grid list-none grid-cols-2 gap-x-4 gap-y-1 p-0">
+        {HERD_ORDER.map((s) => {
+          const { icon: Icon } = STATUS_META[s];
+          return (
+            <li key={s}>
+              <Link
+                to={`/eleveur/betes?etat=${s}`}
+                className={`flex min-h-11 items-center gap-2 rounded-md font-bold hover:underline ${TEXT[s]}`}
+              >
+                <Icon className="size-5 flex-none" aria-hidden />
+                <span className="font-display text-2xl leading-none text-ink">{counts[s]}</span>
+                {t(`status.${s}`)}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
+const TEXT: Record<AnimalStatus, string> = { ok: 'text-ok', watch: 'text-watch', alert: 'text-alert', off: 'text-off' };
 
 /** Ce qui demande l'éleveur maintenant : bêtes urgentes et bêtes volées. */
 function useTodo(animals: AnimalSummary[]) {
@@ -74,7 +89,7 @@ function useTodo(animals: AnimalSummary[]) {
 }
 
 export function HomePage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { animals, farms, loading, error, reload } = useHerd();
   const todo = useTodo(animals);
 
@@ -94,8 +109,11 @@ export function HomePage() {
   }
 
   const active = animals.filter((a) => a.lifeStatus === 'active');
-  const ok = active.filter((a) => a.status === 'ok').length;
-  const watch = active.filter((a) => a.status === 'watch' || a.status === 'off').length;
+  const counts = Object.fromEntries(
+    HERD_ORDER.map((st) => [st, active.filter((a) => a.status === st).length]),
+  ) as Record<AnimalStatus, number>;
+  const ok = counts.ok;
+  const watch = counts.watch + counts.off;
   const paidUntil = farms[0]?.paidUntil ? new Date(farms[0].paidUntil) : null;
   const days = paidUntil ? Math.max(0, daysRemaining(paidUntil, new Date())) : null;
   const sorted = [...animals].sort(
@@ -115,36 +133,28 @@ export function HomePage() {
       <OffersBanner />
       {animals.length > 0 && (
         <section
-          className={`flex flex-wrap items-center gap-5 rounded-3xl p-5 text-white md:p-[26px] ${
-            todo.length
-              ? 'bg-[linear-gradient(120deg,#8E1C13,#B42318)]'
-              : 'bg-[linear-gradient(120deg,#0E3B2E,#1C6A4E)]'
+          className={`-mx-3.5 -mt-4 grid gap-4 px-4 pt-6 pb-5 text-white md:mx-0 md:mt-0 md:grid-cols-[1fr_auto] md:items-end md:rounded-lg md:p-7 ${
+            todo.length ? 'bg-alert' : 'bg-forest'
           }`}
         >
-          <span className="grid size-[60px] flex-none place-items-center rounded-lg bg-white/15 md:size-[76px]">
-            {todo.length ? (
-              <Siren className="size-10" aria-hidden />
-            ) : (
-              <CircleCheck className="size-10" aria-hidden />
-            )}
-          </span>
           <div>
-            <h2 className="font-display text-2xl leading-tight font-bold md:text-3xl">
+            <h2 className="flex items-start gap-3 font-display text-4xl font-bold md:text-[3.25rem]">
+              {!todo.length && <CircleCheck className="mt-1 size-9 flex-none" aria-hidden />}
               {headline}
             </h2>
-            <p className="mt-1.5 text-lg opacity-90">{others}</p>
+            <p className="mt-2 text-lg">{others}</p>
           </div>
-          <div className="w-full md:ml-auto md:w-auto">
+          <div>
             <ListenButton text={spoken} onDark />
           </div>
         </section>
       )}
 
       {animals.length === 0 && (
-        <div className="card grid justify-items-center gap-4 p-8 text-center">
-          <AnimalPhoto species="ovin" status="ok" size={96} name="" />
-          <h2 className="font-display text-2xl font-bold">{t('home.empty')}</h2>
-          <ButtonLink to="/eleveur/betes/nouvelle" variant="ok" size="xl">
+        <div className="grid justify-items-start gap-4 border-y border-line py-8">
+          <SpeciesTile species="ovin" size={96} />
+          <h2 className="font-display text-3xl font-bold">{t('home.empty')}</h2>
+          <ButtonLink to="/eleveur/betes/nouvelle" variant="primary" size="xl">
             <Plus aria-hidden />
             {t('home.addFirst')}
           </ButtonLink>
@@ -154,17 +164,16 @@ export function HomePage() {
       {todo.length > 0 && (
         <>
           <h2 className="section-title">{t('home.todo')}</h2>
-          <div className="grid gap-3.5">
+          <ul className="-mx-3.5 m-0 list-none divide-y divide-line border-y border-line bg-surface p-0 md:mx-0 md:rounded-lg md:border">
             {todo.map(({ a, title, detail, action }) => (
-              <div
+              <li
                 key={a.id}
-                className="grid grid-cols-[auto_1fr] items-center gap-4 rounded-lg border-2 border-alert-line bg-surface p-4 md:grid-cols-[auto_1fr_auto]"
+                className="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-4 px-4 pt-4 pb-5 md:grid-cols-[auto_1fr_minmax(260px,auto)] md:px-5"
               >
-                <Link to={`/eleveur/betes/${a.id}`} aria-label={a.name}>
+                <Link to={`/eleveur/betes/${a.id}`} aria-label={a.name} className="pr-3 pb-3">
                   <AnimalPhoto
                     species={a.species}
-                    status={a.status}
-                    size={84}
+                    size={76}
                     name={a.name}
                     photoUrl={a.photoUrl}
                     collar={a.collar?.serial}
@@ -177,7 +186,7 @@ export function HomePage() {
                 </div>
                 <div className="col-span-2 flex md:col-span-1">
                   {action === 'callVet' ? (
-                    <ButtonLink to={`/eleveur/veterinaire?bete=${a.id}`} variant="ok" size="xl" className="flex-1">
+                    <ButtonLink to={`/eleveur/veterinaire?bete=${a.id}`} variant="primary" size="xl" className="flex-1">
                       <Phone aria-hidden />
                       {t('actions.callVet')}
                     </ButtonLink>
@@ -193,70 +202,75 @@ export function HomePage() {
                     </ButtonLink>
                   )}
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </>
       )}
 
       {animals.length > 0 && (
-        <>
-          <h2 className="section-title">{t('home.herd')}</h2>
-          <div className="grid gap-4 md:grid-cols-3">
-            <Tile
-              to="/eleveur/betes?etat=ok"
-              icon={CircleCheck}
-              tone="bg-ok-soft text-ok"
-              value={String(ok)}
-              label={t('home.goodCount')}
-            />
-            <Tile
-              to="/eleveur/betes?etat=watch"
-              icon={CircleAlert}
-              tone="bg-watch-soft text-watch"
-              value={String(watch)}
-              label={t('home.watchCount')}
-            />
-            <Tile
+        <div className="grid gap-x-10 md:grid-cols-[1.4fr_1fr]">
+          <section>
+            <h2 className="section-title">
+              {t('home.herd')} · {active.length}
+            </h2>
+            <HerdBar counts={counts} />
+          </section>
+          <section>
+            <h2 className="section-title">{t('nav.pay')}</h2>
+            <Link
               to="/eleveur/payer"
-              icon={CalendarCheck}
-              tone="bg-gold-soft text-gold"
-              value={days === null ? '—' : t('home.paidDays', { count: days })}
-              label={days === null ? t('home.noSubscription') : t('home.paid')}
-            />
-          </div>
+              className="flex min-h-16 items-center gap-4 border-y border-line py-3 hover:bg-line-2/60"
+            >
+              <CalendarCheck className="size-8 flex-none text-forest" aria-hidden />
+              <div className="min-w-0 flex-1">
+                <b className="block font-display text-4xl leading-none">
+                  {days === null ? '—' : t('home.paidDays', { count: days })}
+                </b>
+                <span className="text-ink-2">
+                  {days === null
+                    ? t('home.noSubscription')
+                    : `${t('home.paid')}, ${t('home.paidUntil', {
+                        date: paidUntil!.toLocaleDateString(i18n.language, { day: 'numeric', month: 'long' }),
+                      })}`}
+                </span>
+              </div>
+              <ChevronRight className="size-6 flex-none text-muted" aria-hidden />
+            </Link>
+          </section>
+        </div>
+      )}
 
+      {animals.length > 0 && (
+        <>
           <h2 className="section-title">
             {t('home.myAnimals')}
             <Link
               to="/eleveur/betes"
-              className={buttonClass({ size: 'sm', className: 'ml-auto font-sans' })}
+              className={buttonClass({ size: 'sm', className: 'ml-auto font-sans tracking-normal normal-case' })}
             >
               {t('home.seeAll')}
               <ChevronRight aria-hidden />
             </Link>
           </h2>
-          <div className="card px-4 py-3.5">
-            <div className="flex gap-[18px] overflow-x-auto px-1 pt-2 pb-3.5">
-              {sorted.map((a) => (
-                <Link
-                  key={a.id}
-                  to={`/eleveur/betes/${a.id}`}
-                  className="grid min-w-24 justify-items-center gap-2 text-center leading-tight font-bold"
-                >
-                  <AnimalPhoto
-                    species={a.species}
-                    status={a.status}
-                    size={80}
-                    name={a.name}
-                    photoUrl={a.photoUrl}
-                    collar={a.collar?.serial}
-                    stolen={a.lifeStatus === 'stolen'}
-                  />
-                  <span>{a.name}</span>
-                </Link>
-              ))}
-            </div>
+          <div className="-mx-3.5 flex gap-5 overflow-x-auto px-3.5 pt-1 pb-4 md:mx-0 md:px-0">
+            {sorted.map((a) => (
+              <Link
+                key={a.id}
+                to={`/eleveur/betes/${a.id}`}
+                className="grid min-w-24 justify-items-center gap-3 pr-3 text-center leading-tight font-bold"
+              >
+                <AnimalPhoto
+                  species={a.species}
+                  size={80}
+                  name={a.name}
+                  photoUrl={a.photoUrl}
+                  collar={a.collar?.serial}
+                  stolen={a.lifeStatus === 'stolen'}
+                />
+                <span>{a.name}</span>
+              </Link>
+            ))}
           </div>
         </>
       )}

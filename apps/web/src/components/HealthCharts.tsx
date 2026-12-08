@@ -43,12 +43,10 @@ function Card({
   return (
     <section className="card grid gap-3 p-4 md:p-5">
       <div className="flex flex-wrap items-center gap-3">
-        <span className={`grid size-11 flex-none place-items-center rounded-lg ${toneCls}`}>
-          <Icon className="size-6" aria-hidden />
-        </span>
+        <Icon className="size-7 flex-none text-ink-2" aria-hidden />
         <div className="min-w-0">
           <h3 className="text-sm font-bold text-muted">{title}</h3>
-          {value && <b className="block font-display text-2xl leading-tight font-bold">{value}</b>}
+          {value && <b className="block font-display text-3xl font-bold">{value}</b>}
         </div>
         {word && (
           <span className={`ml-auto rounded-md px-3 py-1 text-sm font-bold ${toneCls}`}>{word}</span>

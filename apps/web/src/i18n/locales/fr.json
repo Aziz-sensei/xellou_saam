@@ -64,7 +64,9 @@
     "empty": "Vous n'avez pas encore de bête.",
     "addFirst": "Ajouter ma première bête",
     "noSubscription": "pas d'abonnement",
-    "loadError": "Impossible de charger vos bêtes."
+    "loadError": "Impossible de charger vos bêtes.",
+    "paidUntil": "jusqu’au {{date}}",
+    "herdBar": "État du troupeau"
   },
   "where": {
     "inside": "Dans le pâturage",
