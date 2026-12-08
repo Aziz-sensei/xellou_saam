@@ -48,10 +48,10 @@ function Card({
         </span>
         <div className="min-w-0">
           <h3 className="text-sm font-bold text-muted">{title}</h3>
-          {value && <b className="block font-display text-2xl leading-tight font-semibold">{value}</b>}
+          {value && <b className="block font-display text-2xl leading-tight font-bold">{value}</b>}
         </div>
         {word && (
-          <span className={`ml-auto rounded-full px-3 py-1 text-sm font-bold ${toneCls}`}>{word}</span>
+          <span className={`ml-auto rounded-md px-3 py-1 text-sm font-bold ${toneCls}`}>{word}</span>
         )}
       </div>
       {children}

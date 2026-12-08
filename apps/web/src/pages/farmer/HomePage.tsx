@@ -44,7 +44,7 @@ function Tile({
         <Icon className="size-8" aria-hidden />
       </span>
       <div>
-        <b className="block font-display text-3xl leading-none font-semibold">{value}</b>
+        <b className="block font-display text-3xl leading-none font-bold">{value}</b>
         <span className="text-base font-bold text-ink-2">{label}</span>
       </div>
     </Link>
@@ -129,7 +129,7 @@ export function HomePage() {
             )}
           </span>
           <div>
-            <h2 className="font-display text-2xl leading-tight font-semibold md:text-3xl">
+            <h2 className="font-display text-2xl leading-tight font-bold md:text-3xl">
               {headline}
             </h2>
             <p className="mt-1.5 text-lg opacity-90">{others}</p>
@@ -143,7 +143,7 @@ export function HomePage() {
       {animals.length === 0 && (
         <div className="card grid justify-items-center gap-4 p-8 text-center">
           <AnimalPhoto species="ovin" status="ok" size={96} name="" />
-          <h2 className="font-display text-2xl font-semibold">{t('home.empty')}</h2>
+          <h2 className="font-display text-2xl font-bold">{t('home.empty')}</h2>
           <ButtonLink to="/eleveur/betes/nouvelle" variant="ok" size="xl">
             <Plus aria-hidden />
             {t('home.addFirst')}
@@ -167,6 +167,7 @@ export function HomePage() {
                     size={84}
                     name={a.name}
                     photoUrl={a.photoUrl}
+                    collar={a.collar?.serial}
                     stolen={a.lifeStatus === 'stolen'}
                   />
                 </Link>
@@ -249,6 +250,7 @@ export function HomePage() {
                     size={80}
                     name={a.name}
                     photoUrl={a.photoUrl}
+                    collar={a.collar?.serial}
                     stolen={a.lifeStatus === 'stolen'}
                   />
                   <span>{a.name}</span>

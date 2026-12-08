@@ -151,7 +151,7 @@ function ThresholdsTab({ editable }: { editable: boolean }) {
       <div className="grid gap-4 xl:grid-cols-3">
         {GROUPS.map((g) => (
           <section key={g} className="card p-4">
-            <h2 className="mb-1 font-display text-lg font-semibold">{t(`adm.settings.group.${g}`)}</h2>
+            <h2 className="mb-1 font-display text-lg font-bold">{t(`adm.settings.group.${g}`)}</h2>
             <p className="mt-0 mb-4 text-sm text-muted">{t(`adm.settings.groupHint.${g}`)}</p>
             <div className="grid gap-5">
               {SETTING_KEYS.filter((k) => SETTINGS[k].group === g).map((k) => (
@@ -275,10 +275,10 @@ function DaysEditor({ id, days, disabled, min, max, maxItems, onChange }: { id: 
     <div className="grid gap-2">
       <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label={t('adm.settings.key.reminderDaysLeft')}>
         {days.map((d) => (
-          <li key={d} className="inline-flex items-center gap-1 rounded-full bg-info-soft py-1 pr-1 pl-3 font-bold text-info tabular-nums">
+          <li key={d} className="inline-flex items-center gap-1 rounded-md bg-info-soft py-1 pr-1 pl-3 font-bold text-info tabular-nums">
             {reminderLabel(d)}
             {!disabled && (
-              <button type="button" className="grid size-6 place-items-center rounded-full hover:bg-info/15" aria-label={t('adm.settings.removeDay', { day: reminderLabel(d) })} onClick={() => onChange(days.filter((x) => x !== d))}>
+              <button type="button" className="grid size-6 place-items-center rounded-sm hover:bg-info/15" aria-label={t('adm.settings.removeDay', { day: reminderLabel(d) })} onClick={() => onChange(days.filter((x) => x !== d))}>
                 <X className="size-3.5" aria-hidden />
               </button>
             )}
@@ -505,8 +505,8 @@ function LanguagesTab() {
                   {ready ? <Pill tone="ok">{t('adm.langs.ready')}</Pill> : <Pill tone="watch">{t('adm.langs.waiting')}</Pill>}
                 </span>
               </div>
-              <div className="mt-3 h-2.5 rounded-full bg-line-2" aria-hidden>
-                <div className="h-full rounded-full bg-emerald" style={{ width: `${pct}%` }} />
+              <div className="mt-3 h-2.5 rounded-sm bg-line-2" aria-hidden>
+                <div className="h-full rounded-sm bg-emerald" style={{ width: `${pct}%` }} />
               </div>
               <div className="mt-1.5 text-sm text-ink-2 tabular-nums">{t('adm.langs.progress', { done, total, pct })}</div>
               {!ready && <p className="mt-2 mb-0 text-xs text-muted">{t('adm.langs.fallback')}</p>}
@@ -547,7 +547,7 @@ function IntegrationsTab() {
           const live = r.data![key].live;
           return (
             <div key={key} className="card flex gap-3 p-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sage text-forest">
+              <span className="grid flex-none place-items-center text-forest">
                 <Icon className="size-6" aria-hidden />
               </span>
               <div className="min-w-0 flex-1">

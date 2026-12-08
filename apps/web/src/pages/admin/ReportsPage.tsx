@@ -182,7 +182,7 @@ function Kpis({ children }: { children: ReactNode }) {
 function Panel({ title, children, className = '' }: { title: string; children: ReactNode; className?: string }) {
   return (
     <section className={`card p-4 ${className}`}>
-      <h2 className="mb-3 font-display text-lg font-semibold">{title}</h2>
+      <h2 className="mb-3 font-display text-lg font-bold">{title}</h2>
       {children}
     </section>
   );
@@ -203,9 +203,9 @@ function HBars({ rows, format = String }: { rows: { key: string; label: string; 
             </span>
             {r.hint && <span className="block text-xs text-muted">{r.hint}</span>}
           </span>
-          <span className="h-2.5 rounded-full bg-line-2" aria-hidden>
+          <span className="h-2.5 rounded-sm bg-line-2" aria-hidden>
             <span
-              className="block h-full rounded-full"
+              className="block h-full rounded-sm"
               style={{ width: `${(r.value / max) * 100}%`, background: r.color ?? 'var(--color-emerald)', minWidth: r.value ? 4 : 0 }}
             />
           </span>

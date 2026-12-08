@@ -65,7 +65,7 @@ export function AnimalsPage() {
           {t('animals.add')}
         </ButtonLink>
         {animals.length > 6 && (
-          <label className="flex h-16 min-w-0 flex-1 items-center gap-3 rounded-2xl border-2 border-line bg-surface px-4 focus-within:border-emerald">
+          <label className="flex h-16 min-w-0 flex-1 items-center gap-3 rounded-2xl border-2 border-field bg-surface px-4 focus-within:border-ink">
             <Search className="size-6 flex-none text-muted" aria-hidden />
             <input
               value={q}
@@ -90,7 +90,7 @@ export function AnimalsPage() {
               role="tab"
               aria-selected={on}
               onClick={() => setParams(f === 'all' ? {} : { etat: f }, { replace: true })}
-              className={`inline-flex min-h-12 flex-none items-center gap-2 rounded-full border-2 px-4 text-base font-bold ${
+              className={`inline-flex min-h-12 flex-none items-center gap-2 rounded-lg border-2 px-4 text-base font-bold ${
                 on ? 'border-forest bg-forest text-white' : 'border-line bg-surface text-ink-2'
               }`}
             >
@@ -127,6 +127,7 @@ export function AnimalsPage() {
                     size={88}
                     name={a.name}
                     photoUrl={a.photoUrl}
+                    collar={a.collar?.serial}
                     stolen={a.lifeStatus === 'stolen'}
                   />
                   <div className="grid min-w-0 gap-1.5">

@@ -166,7 +166,7 @@ export function LoginPage() {
         <div className="flex items-center gap-3">
           <Logo size={52} />
           <div>
-            <b className="block font-display text-2xl leading-none font-semibold">
+            <b className="block font-display text-2xl leading-none font-bold">
               {t('app.name')}
             </b>
             <span className="text-muted">{t('auth.title')}</span>
@@ -182,14 +182,14 @@ export function LoginPage() {
               <div className="grid gap-2">
                 <label
                   htmlFor="phone"
-                  className="font-display text-2xl leading-tight font-semibold"
+                  className="font-display text-2xl leading-tight font-bold"
                 >
                   {t('auth.phoneLabel')}
                 </label>
                 <p className="m-0 text-ink-2">{t('auth.phoneHint')}</p>
               </div>
               <div
-                className={`flex h-[72px] items-stretch overflow-hidden rounded-2xl border-2 bg-surface focus-within:border-emerald focus-within:ring-4 focus-within:ring-emerald/15 ${
+                className={`flex h-[72px] items-stretch overflow-hidden rounded-2xl border-2 bg-surface focus-within:border-ink ${
                   error ? 'border-alert' : 'border-line'
                 }`}
               >
@@ -234,7 +234,7 @@ export function LoginPage() {
               noValidate
             >
               <div className="grid gap-2">
-                <h1 className="font-display text-2xl leading-tight font-semibold">
+                <h1 className="font-display text-2xl leading-tight font-bold">
                   {t('auth.codeTitle')}
                 </h1>
                 <p className="m-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-2">

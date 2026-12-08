@@ -49,7 +49,7 @@ function Kpi({ icon: Icon, tone, value, label, sub }: { icon: LucideIcon; tone: 
         <Icon className="size-6" aria-hidden />
       </span>
       <div className="min-w-0">
-        <b className="block font-display text-3xl leading-none font-semibold">{value}</b>
+        <b className="block font-display text-3xl leading-none font-bold">{value}</b>
         <span className="block text-sm font-bold">{label}</span>
         <span className="block truncate text-sm text-muted">{sub}</span>
       </div>
@@ -65,8 +65,8 @@ function Bars({ rows, color = 'bg-emerald' }: { rows: { key: string; label: Reac
       {rows.map((r) => (
         <li key={r.key} className="grid grid-cols-[minmax(90px,140px)_1fr_auto] items-center gap-3 text-sm">
           <span className="truncate">{r.label}</span>
-          <span className="h-2.5 rounded-full bg-line-2">
-            <span className={`block h-full rounded-full ${color}`} style={{ width: `${(r.v / max) * 100}%` }} />
+          <span className="h-2.5 rounded-sm bg-line-2">
+            <span className={`block h-full rounded-sm ${color}`} style={{ width: `${(r.v / max) * 100}%` }} />
           </span>
           <b className="min-w-10 text-right tabular-nums">{nf.format(r.v)}</b>
         </li>
@@ -237,7 +237,7 @@ export function DashboardPage() {
                     <Icon className="size-5" aria-hidden />
                   </span>
                   <span className="font-bold">{t(`adm.dash.collar.${key}`)}</span>
-                  <b className="ml-auto font-display text-2xl font-semibold tabular-nums">{nf.format(v)}</b>
+                  <b className="ml-auto font-display text-2xl font-bold tabular-nums">{nf.format(v)}</b>
                 </Link>
               </li>
             ))}

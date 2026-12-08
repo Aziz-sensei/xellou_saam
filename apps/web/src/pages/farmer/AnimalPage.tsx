@@ -44,7 +44,7 @@ import { ageText, alertText, errorMessage, type AnimalDetail } from '../../lib/h
 function Row({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }) {
   return (
     <div className="flex items-center gap-3.5 p-4">
-      <span className="grid size-11 flex-none place-items-center rounded-lg bg-sage text-forest">
+      <span className="grid flex-none place-items-center text-forest">
         <Icon className="size-[22px]" aria-hidden />
       </span>
       <div className="min-w-0">
@@ -117,7 +117,7 @@ export function AnimalPage() {
         <section className="mb-5 grid gap-4 rounded-3xl bg-[linear-gradient(120deg,#8E1C13,#B42318)] p-5 text-white md:flex md:items-center">
           <ShieldAlert className="size-12 flex-none" aria-hidden />
           <div>
-            <h2 className="font-display text-2xl font-semibold">
+            <h2 className="font-display text-2xl font-bold">
               {t('animal.stolenTitle', { name: a.name, context: a.sex })}
             </h2>
             {a.stolenAt && (
@@ -155,6 +155,7 @@ export function AnimalPage() {
             size={168}
             name={a.name}
             photoUrl={a.photoUrl}
+            collar={a.collar?.serial}
             stolen={stolen}
           />
           {a.canManage && (
@@ -170,7 +171,7 @@ export function AnimalPage() {
           )}
         </div>
         <div className="grid gap-2 text-center md:text-left">
-          <h2 className="font-display text-3xl leading-tight font-semibold">{a.name}</h2>
+          <h2 className="font-display text-3xl leading-tight font-bold">{a.name}</h2>
           <p className="m-0 text-lg text-ink-2">
             {[t(`species.${a.species}`), a.breed, t(`sex.${a.sex}`), age]
               .filter(Boolean)
@@ -368,8 +369,9 @@ export function AnimalPage() {
                   size={72}
                   name={a.name}
                   photoUrl={a.photoUrl}
+                  collar={a.collar?.serial}
                 />
-                <h2 id="stolen-title" className="font-display text-2xl font-semibold text-alert">
+                <h2 id="stolen-title" className="font-display text-2xl font-bold text-alert">
                   {t('animal.confirmTitle', { name: a.name, context: a.sex })}
                 </h2>
               </div>

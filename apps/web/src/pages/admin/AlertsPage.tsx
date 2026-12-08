@@ -145,7 +145,7 @@ export function AlertsPage() {
               key={s}
               type="button"
               onClick={() => set({ gravite: s === 'all' ? null : s, id: null })}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-full border-2 px-4 text-sm font-bold ${
+              className={`inline-flex min-h-11 items-center gap-2 rounded-lg border-2 px-4 text-sm font-bold ${
                 on ? 'border-forest bg-forest text-white' : 'border-line bg-surface text-ink hover:border-ink-2'
               }`}
               aria-pressed={on}
@@ -280,7 +280,7 @@ function AlertPanel({ id, onBack, onChanged }: { id: string; onBack: () => void;
             {shortId(a.id)} · {timeAgo(t, a.raisedAt)}
           </span>
         </div>
-        <h2 id="alert-title" className="font-display text-2xl leading-tight font-semibold">
+        <h2 id="alert-title" className="font-display text-2xl leading-tight font-bold">
           {t(`adm.alerts.type.${a.type}`)}
         </h2>
         <p className="m-0 text-base text-ink-2">

@@ -20,7 +20,7 @@ type StaffLoginResponse =
   | { mfa: 'enroll'; challengeId: string; secret: string; otpauthUrl: string; qrDataUrl: string };
 
 const field =
-  'h-12 w-full rounded-xl border-2 border-line bg-white px-3.5 text-sm outline-none focus:border-emerald focus:ring-4 focus:ring-emerald/15';
+  'h-12 w-full rounded-xl border-2 border-field bg-surface px-3.5 text-sm outline-none focus:border-ink';
 
 /** Connexion de l'équipe Xellou Sam : e-mail + mot de passe, puis double authentification obligatoire. */
 export function AdminLoginPage() {
@@ -163,7 +163,7 @@ export function AdminLoginPage() {
         <div className="flex items-center gap-3">
           <Logo size={44} />
           <div>
-            <b className="block font-display text-lg leading-none font-semibold">
+            <b className="block font-display text-lg leading-none font-bold">
               {t('app.name')}
             </b>
             <span className="text-sm text-muted">{t('staff.subtitle')}</span>
@@ -173,7 +173,7 @@ export function AdminLoginPage() {
         <div className="card grid gap-5 p-6">
           {step.kind === 'credentials' && (
             <form onSubmit={submitCredentials} className="grid gap-4">
-              <h1 className="flex items-center gap-2 font-display text-2xl font-semibold">
+              <h1 className="flex items-center gap-2 font-display text-2xl font-bold">
                 <LockKeyhole className="size-6 text-forest" aria-hidden />
                 {t('staff.title')}
               </h1>
@@ -230,7 +230,7 @@ export function AdminLoginPage() {
           {step.kind === 'totp' && (
             <div className="grid gap-4">
               {back}
-              <h1 className="font-display text-2xl font-semibold">{t('staff.mfaTitle')}</h1>
+              <h1 className="font-display text-2xl font-bold">{t('staff.mfaTitle')}</h1>
               <p className="m-0 text-ink-2">{t('staff.mfaHint')}</p>
               {codeForm}
             </div>
@@ -240,18 +240,18 @@ export function AdminLoginPage() {
             <div className="grid gap-4">
               {back}
               <div>
-                <h1 className="font-display text-2xl font-semibold">{t('staff.enrollTitle')}</h1>
+                <h1 className="font-display text-2xl font-bold">{t('staff.enrollTitle')}</h1>
                 <p className="m-0 mt-1 text-ink-2">{t('staff.enrollIntro')}</p>
               </div>
               <ol className="m-0 grid list-none gap-4 p-0">
                 <li className="flex gap-3">
-                  <span className="grid size-7 flex-none place-items-center rounded-full bg-forest text-sm font-bold text-white">
+                  <span className="grid size-7 flex-none place-items-center rounded-md bg-forest text-sm font-bold text-white">
                     1
                   </span>
                   <span className="pt-0.5">{t('staff.enrollStep1')}</span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="grid size-7 flex-none place-items-center rounded-full bg-forest text-sm font-bold text-white">
+                  <span className="grid size-7 flex-none place-items-center rounded-md bg-forest text-sm font-bold text-white">
                     2
                   </span>
                   <div className="grid flex-1 gap-3 pt-0.5">
@@ -284,7 +284,7 @@ export function AdminLoginPage() {
                   </div>
                 </li>
                 <li className="flex gap-3">
-                  <span className="grid size-7 flex-none place-items-center rounded-full bg-forest text-sm font-bold text-white">
+                  <span className="grid size-7 flex-none place-items-center rounded-md bg-forest text-sm font-bold text-white">
                     3
                   </span>
                   <div className="grid flex-1 gap-3 pt-0.5">

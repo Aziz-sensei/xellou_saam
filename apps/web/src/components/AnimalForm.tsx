@@ -23,7 +23,7 @@ export interface AnimalBody {
 }
 
 const input =
-  'h-14 w-full rounded-2xl border-2 border-line bg-white px-4 text-lg outline-none focus:border-emerald focus:ring-4 focus:ring-emerald/15 aria-[invalid=true]:border-alert';
+  'h-14 w-full rounded-2xl border-2 border-field bg-surface px-4 text-lg outline-none focus:border-ink aria-[invalid=true]:border-alert';
 
 function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
   return (

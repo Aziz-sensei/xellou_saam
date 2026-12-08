@@ -25,7 +25,7 @@ export function LanguagePage() {
         <span className="mx-auto">
           <Logo size={64} />
         </span>
-        <h1 className="font-display text-3xl font-semibold">{t('language.title')}</h1>
+        <h1 className="font-display text-3xl font-bold">{t('language.title')}</h1>
         <p className="mb-1.5 text-ink-2">{t('language.hint')}</p>
         {LANGUAGES.map((l) => (
           <div
@@ -47,7 +47,7 @@ export function LanguagePage() {
             </button>
             <button
               type="button"
-              className="grid size-[52px] place-items-center rounded-full bg-info-soft text-info"
+              className="grid size-[52px] place-items-center rounded-lg bg-info-soft text-info"
               aria-label={t('language.listenTo', { name: SUBTITLE[l.code] })}
               onClick={() => speak(SUBTITLE[l.code])}
             >

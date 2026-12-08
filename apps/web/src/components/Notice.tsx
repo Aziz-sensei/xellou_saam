@@ -20,7 +20,7 @@ export function Notice({
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
-      className={`flex items-start gap-3 rounded-2xl p-4 text-left text-base font-bold ${styles}`}
+      className={`flex items-start gap-3 rounded-lg p-4 text-left text-base font-bold ${styles}`}
     >
       <Icon className="mt-0.5 size-[22px] flex-none" aria-hidden />
       <div className="min-w-0 flex-1">{children}</div>

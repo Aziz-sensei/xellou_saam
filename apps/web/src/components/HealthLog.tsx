@@ -26,7 +26,7 @@ export const HEALTH_ICON: Record<HealthRecordType, LucideIcon> = {
 };
 
 const input =
-  'h-14 w-full rounded-2xl border-2 border-line bg-white px-4 text-lg outline-none focus:border-emerald focus:ring-4 focus:ring-emerald/15';
+  'h-14 w-full rounded-2xl border-2 border-field bg-surface px-4 text-lg outline-none focus:border-ink';
 
 /** Carnet de santé : soins faits et à prévoir, ajout d'un soin en 3 choix. */
 export function HealthLog({
@@ -109,7 +109,7 @@ export function HealthLog({
                 </div>
                 {due ? (
                   <span
-                    className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-bold ${
+                    className={`ml-auto inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-sm font-bold ${
                       late ? 'bg-alert-soft text-alert' : 'bg-gold-soft text-gold'
                     }`}
                   >

@@ -144,7 +144,7 @@ export function PayPage() {
             <StateIcon className="size-9" aria-hidden />
           </span>
           <div className="min-w-[12rem] flex-1">
-            <h2 className="font-display text-2xl leading-tight font-semibold md:text-3xl">{headline}</h2>
+            <h2 className="font-display text-2xl leading-tight font-bold md:text-3xl">{headline}</h2>
             {data.paidUntil && (
               <p className="m-0 text-lg text-ink-2">
                 {(data.daysLeft ?? 0) >= 0
@@ -154,7 +154,7 @@ export function PayPage() {
             )}
           </div>
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-bold ${iconCls}`}
+            className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 font-bold ${iconCls}`}
           >
             {tone === 'ok' ? <CircleCheck className="size-5" aria-hidden /> : <StateIcon className="size-5" aria-hidden />}
             {t(`pay.status.${data.state ?? 'none'}`)}
@@ -164,7 +164,7 @@ export function PayPage() {
           <>
             <div className="mt-5 flex gap-1" aria-label={t('pay.barLabel', { count: left })} role="img">
               {Array.from({ length: 30 }, (_, k) => (
-                <i key={k} className={`h-3.5 flex-1 rounded-full ${k < left ? 'bg-gold' : 'bg-line'}`} />
+                <i key={k} className={`h-3.5 flex-1 rounded-sm ${k < left ? 'bg-gold' : 'bg-line'}`} />
               ))}
             </div>
             <div className="mt-1.5 flex justify-between text-sm text-muted">
@@ -192,7 +192,7 @@ export function PayPage() {
       ) : current ? (
         <section className="card grid gap-4 border-2 border-info p-5 md:p-6" aria-live="polite">
           <div className="flex flex-wrap items-center gap-4">
-            <span className="grid size-14 flex-none place-items-center rounded-2xl bg-info-soft text-info">
+            <span className="grid flex-none place-items-center text-info">
               <Loader className="size-8 animate-spin" aria-hidden />
             </span>
             <div className="min-w-[12rem] flex-1">
@@ -232,7 +232,7 @@ export function PayPage() {
         <section className="card grid gap-4 p-5 md:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div className="font-display text-3xl font-semibold">{formatFcfa(data.quote.amountFcfa)}</div>
+              <div className="font-display text-3xl font-bold">{formatFcfa(data.quote.amountFcfa)}</div>
               <div className="text-ink-2">
                 {t('pay.forAnimals', { count: data.equippedAnimals, days: data.quote.days })}
               </div>
@@ -275,7 +275,7 @@ export function PayPage() {
                     </div>
                   </div>
                   <span
-                    className={`rounded-full px-3 py-1 font-bold ${ok ? 'bg-ok-soft text-ok' : 'bg-off-soft text-off'}`}
+                    className={`rounded-md px-3 py-1 font-bold ${ok ? 'bg-ok-soft text-ok' : 'bg-off-soft text-off'}`}
                   >
                     {ok ? t('pay.plusDays', { count: p.days ?? 30 }) : t(`pay.payStatus.${p.status}`)}
                   </span>

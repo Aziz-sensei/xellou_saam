@@ -46,7 +46,7 @@ export function CodeInput({
                 invalid
                   ? 'border-alert text-alert'
                   : active
-                    ? 'border-line peer-focus:border-emerald peer-focus:ring-4 peer-focus:ring-emerald/15'
+                    ? 'border-field peer-focus:border-ink'
                     : value[i]
                       ? 'border-ink-2'
                       : 'border-line'

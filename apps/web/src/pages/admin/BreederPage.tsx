@@ -48,6 +48,7 @@ function FarmAnimals({ farmId }: { farmId: string }) {
               size={48}
               name={a.name}
               photoUrl={a.photoUrl}
+              collar={a.collar?.serial}
               stolen={a.lifeStatus === 'stolen'}
             />
             <div className="min-w-0">
@@ -198,7 +199,7 @@ export function BreederPage() {
       </section>
 
       <div className="mt-7 mb-3 flex flex-wrap items-center gap-3">
-        <h2 className="font-display text-xl font-semibold">{t('adm.breeders.farms')}</h2>
+        <h2 className="font-display text-xl font-bold">{t('adm.breeders.farms')}</h2>
         {editable && (
           <Button size="sm" className="ml-auto" onClick={() => setModal('farm')}>
             <Plus aria-hidden />
@@ -210,7 +211,7 @@ export function BreederPage() {
         {b.farms.map((f) => (
           <section key={f.id} className="card grid gap-4 p-5">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-xl bg-ok-soft text-ok">
+              <span className="grid flex-none place-items-center text-ok">
                 <Home className="size-5" aria-hidden />
               </span>
               <div>

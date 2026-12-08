@@ -57,7 +57,7 @@ export function PurchasesPage() {
       {empty && (
         <div className="card grid justify-items-center gap-3 p-8 text-center">
           <Handshake className="size-12 text-muted" aria-hidden />
-          <h2 className="font-display text-2xl font-semibold">{t('sale.none')}</h2>
+          <h2 className="font-display text-2xl font-bold">{t('sale.none')}</h2>
           <p className="m-0 text-ink-2">{t('sale.noneHint')}</p>
         </div>
       )}
@@ -97,7 +97,7 @@ function TransferRow({ tr }: { tr: Transfer }) {
         <AnimalPhoto species={tr.animal.species} status="ok" size={56} name={tr.animal.name} photoUrl={null} />
         <div className="min-w-0 flex-1">
           <b className="block text-lg leading-snug">{title}</b>
-          <span className={`mt-1 inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-bold ${tone.cls}`}>
+          <span className={`mt-1 inline-flex items-center gap-1.5 rounded-md px-3 py-0.5 font-bold ${tone.cls}`}>
             <tone.Icon className="size-4" aria-hidden />
             {t(`sale.status.${tr.status}`)}
           </span>
@@ -220,7 +220,7 @@ export function PurchasePage() {
           <AnimalPhoto species={tr.animal.species} status="ok" size={140} name={tr.animal.name} photoUrl={null} />
         </div>
         <div className="grid gap-2 text-center md:text-left">
-          <h2 className="font-display text-3xl leading-tight font-semibold">{tr.animal.name}</h2>
+          <h2 className="font-display text-3xl leading-tight font-bold">{tr.animal.name}</h2>
           <p className="m-0 text-lg text-ink-2">
             {[t(`species.${tr.animal.species}`), tr.animal.breed, t(`sex.${tr.animal.sex}`), age].filter(Boolean).join(' · ')}
           </p>
@@ -242,7 +242,7 @@ export function PurchasePage() {
         <section className="mt-5 grid gap-4 rounded-3xl border-2 border-ok bg-ok-soft p-5 md:flex md:items-center">
           <CircleCheck className="size-12 flex-none text-ok" aria-hidden />
           <div className="flex-1">
-            <h2 className="font-display text-2xl font-semibold">
+            <h2 className="font-display text-2xl font-bold">
               {buyer ? t('sale.doneBuyer', { name: tr.animal.name }) : t('sale.doneSeller', { name: tr.animal.name })}
             </h2>
             {buyer && <p className="m-0 text-lg text-ink-2">{t('sale.doneBuyerHint')}</p>}
@@ -267,7 +267,7 @@ export function PurchasePage() {
           {current ? (
             <section className="card grid gap-4 border-2 border-info p-5 md:p-6" aria-live="polite">
               <div className="flex flex-wrap items-center gap-4">
-                <span className="grid size-14 flex-none place-items-center rounded-2xl bg-info-soft text-info">
+                <span className="grid flex-none place-items-center text-info">
                   <Loader className="size-8 animate-spin" aria-hidden />
                 </span>
                 <div className="min-w-[12rem] flex-1">
@@ -306,7 +306,7 @@ export function PurchasePage() {
             <section className="card grid gap-4 p-5 md:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <div className="font-display text-3xl font-semibold">{formatFcfa(tr.feeFcfa)}</div>
+                  <div className="font-display text-3xl font-bold">{formatFcfa(tr.feeFcfa)}</div>
                   <div className="text-ink-2">{t('sale.feeHint')}</div>
                 </div>
                 <ListenButton text={say} compact />
@@ -352,7 +352,7 @@ export function PurchasePage() {
                 </Button>
               ) : (
                 <section className="grid gap-4 rounded-3xl border-2 border-alert bg-alert-soft p-5" role="alertdialog" aria-labelledby="refuse-title">
-                  <h2 id="refuse-title" className="font-display text-2xl font-semibold text-alert">
+                  <h2 id="refuse-title" className="font-display text-2xl font-bold text-alert">
                     {t('sale.refuseConfirm', { name: tr.animal.name })}
                   </h2>
                   <div className="grid gap-3 md:grid-cols-2">

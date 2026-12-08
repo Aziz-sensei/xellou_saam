@@ -44,6 +44,7 @@
 
   /* Marque */
   --color-forest: #1d5b3c; /* pâturage : actions principales, menu actif */
+  --color-forest-deep: #154630;
   --color-emerald: #1e7a46;
   --color-sage: #e1ebe3;
   --color-tag: #f2c230; /* la boucle d'oreille : accent rare, toujours cerné d'encre */
@@ -64,6 +65,11 @@
   --color-off-soft: #e6e8e4;
   --color-info: #1f5aa6;
   --color-info-soft: #e3ecf7;
+
+  /* Fonds des silhouettes, par espèce */
+  --color-sp-ovin: #e9dfcb;
+  --color-sp-bovin: #d7dce3;
+  --color-sp-caprin: #dce3d0;
 
   /* Opérateurs de paiement (couleurs de leurs marques) */
   --color-wave: #1a8fe3;

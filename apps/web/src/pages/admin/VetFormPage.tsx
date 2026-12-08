@@ -207,7 +207,7 @@ function VetForm({ vet }: { vet?: Vet & { contacts: number } }) {
             </section>
 
             <section className="card grid gap-3 p-5">
-              <h2 className="font-display text-lg font-semibold">{t('adm.vets.hours')}</h2>
+              <h2 className="font-display text-lg font-bold">{t('adm.vets.hours')}</h2>
               <p className="m-0 text-sm text-muted">{t('adm.vets.hoursHint')}</p>
               <ul className="grid gap-2">
                 {slots
@@ -257,7 +257,7 @@ function VetForm({ vet }: { vet?: Vet & { contacts: number } }) {
           </div>
 
           <section className="card grid gap-3 p-5 xl:sticky xl:top-4">
-            <h2 className="font-display text-lg font-semibold">{t('adm.vets.place')}</h2>
+            <h2 className="font-display text-lg font-bold">{t('adm.vets.place')}</h2>
             <p className="m-0 flex items-center gap-2 text-sm text-muted">
               <MapPin className="size-4" aria-hidden />
               {location ? t('adm.vets.placeSet') : t('adm.vets.placeHint')}

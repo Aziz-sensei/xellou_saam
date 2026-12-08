@@ -64,7 +64,7 @@ function FarmerShell() {
         <div className="flex items-center gap-3 px-1.5 pb-6">
           <Logo />
           <div>
-            <b className="block font-display text-lg leading-none font-semibold">
+            <b className="block font-display text-xl leading-none font-bold tracking-[0.06em] uppercase">
               {t('app.name')}
             </b>
             <small className="mt-1 block text-sm text-muted">{farmName}</small>
@@ -86,7 +86,7 @@ function FarmerShell() {
               <span>{t(key)}</span>
               {to === '/eleveur' && urgent && (
                 <span
-                  className="ml-auto size-3 rounded-full bg-alert ring-3 ring-white"
+                  className="ml-auto size-3 rounded-full bg-alert ring-3 ring-surface"
                   aria-label={t('nav.alerts')}
                 />
               )}
@@ -132,15 +132,17 @@ function FarmerShell() {
             to={to}
             end={to === '/eleveur'}
             className={({ isActive }) =>
-              `relative grid justify-items-center gap-0.5 rounded-xl px-0.5 py-1.5 text-xs font-bold ${
-                isActive ? 'bg-sage text-forest' : 'text-ink-2'
+              `relative grid justify-items-center gap-0.5 px-0.5 py-1.5 text-xs font-bold ${
+                isActive
+                  ? 'text-ink before:absolute before:inset-x-[22%] before:-top-[7px] before:h-[7px] before:rounded-b-sm before:border-[1.5px] before:border-t-0 before:border-ink before:bg-tag'
+                  : 'text-muted hover:text-ink'
               }`
             }
           >
             <Icon className="size-7" aria-hidden />
             <span>{t(key)}</span>
             {to === '/eleveur' && urgent && (
-              <span className="absolute top-1 right-[calc(50%-20px)] size-[11px] rounded-full border-2 border-white bg-alert" />
+              <span className="absolute top-1 right-[calc(50%-20px)] size-[11px] rounded-full border-2 border-surface bg-alert" />
             )}
           </NavLink>
         ))}
@@ -169,37 +171,37 @@ export function FarmerPage({
     .join('');
   return (
     <>
-      <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-line bg-canvas/90 px-3.5 py-2.5 backdrop-blur md:px-7 md:py-3.5">
+      <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-line bg-surface px-3.5 py-2.5 md:px-7 md:py-3.5">
         <span className="md:hidden">
           <Logo size={40} />
         </span>
-        <h1 className="min-w-0 truncate font-display text-lg leading-tight font-semibold md:text-2xl">
+        <h1 className="min-w-0 truncate font-display text-2xl leading-tight font-bold md:text-3xl">
           {title}
         </h1>
         <div className="ml-auto flex items-center gap-2.5">
           {say && <ListenButton text={say} compact />}
           <Link
             to="/langue"
-            className="hidden size-[52px] place-items-center rounded-lg border-2 border-line bg-surface md:grid"
+            className="hidden size-[52px] place-items-center rounded-lg border-2 border-field bg-surface hover:border-ink md:grid"
             aria-label={t('nav.language')}
           >
             <Languages className="size-6" aria-hidden />
           </Link>
           <Link
             to="/eleveur/messages"
-            className="relative grid size-[52px] place-items-center rounded-lg border-2 border-line bg-surface"
+            className="relative grid size-[52px] place-items-center rounded-lg border-2 border-field bg-surface hover:border-ink"
             aria-label={unread ? t('messages.bellUnread', { count: unread }) : t('messages.title')}
           >
             <Bell className="size-6" aria-hidden />
             {unread > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 grid h-6 min-w-6 place-items-center rounded-full border-2 border-white bg-alert px-1 text-xs leading-none font-bold text-white">
+              <span className="absolute -top-1.5 -right-1.5 grid h-6 min-w-6 place-items-center rounded-full border-2 border-surface bg-alert px-1 text-xs leading-none font-bold text-white">
                 {unread > 9 ? '9+' : unread}
               </span>
             )}
           </Link>
           <Link
             to="/eleveur/compte"
-            className="grid size-[52px] place-items-center rounded-lg bg-sage font-display text-lg font-semibold text-forest"
+            className="grid size-[52px] place-items-center rounded-lg bg-forest font-display text-xl font-bold text-white"
             aria-label={t('nav.account')}
           >
             {initials || '?'}

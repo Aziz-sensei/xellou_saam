@@ -127,11 +127,11 @@ export function UrgentAlert({ id, onClose }: { id: string; onClose: () => void }
         {error != null && !a && <p className="text-xl">{errorMessage(t, error)}</p>}
         {a && text && (
           <>
-            <h2 id="urgent-title" className="font-display text-2xl leading-tight font-semibold md:text-3xl">
+            <h2 id="urgent-title" className="font-display text-2xl leading-tight font-bold md:text-3xl">
               {text.title}
             </h2>
             <p className="m-0 text-lg opacity-95">{sentence}</p>
-            {!isOpen(a.status) && <p className="m-0 rounded-full bg-white/15 px-4 py-1.5 font-bold">{t('urgent.closed')}</p>}
+            {!isOpen(a.status) && <p className="m-0 rounded-md bg-white/15 px-4 py-1.5 font-bold">{t('urgent.closed')}</p>}
             <ListenButton text={spoken} label={t('urgent.listen')} onDark />
 
             {map && a.animal && (

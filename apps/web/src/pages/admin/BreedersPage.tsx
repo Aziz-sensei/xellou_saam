@@ -39,7 +39,7 @@ export function BreedersPage() {
       </AdminHeader>
 
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <label className="flex h-11 w-full max-w-md items-center gap-2 rounded-xl border-2 border-line bg-white px-3 focus-within:border-emerald">
+        <label className="flex h-11 w-full max-w-md items-center gap-2 rounded-xl border-2 border-field bg-surface px-3 focus-within:border-ink">
           <Search className="size-5 text-muted" aria-hidden />
           <input
             className="min-w-0 flex-1 bg-transparent outline-none"

@@ -114,7 +114,7 @@ export function MessagesPage() {
       {rows.length === 0 && (
         <div className="card grid justify-items-center gap-3 p-8 text-center">
           <BellOff className="size-12 text-muted" aria-hidden />
-          <h2 className="font-display text-2xl font-semibold">{t('messages.empty')}</h2>
+          <h2 className="font-display text-2xl font-bold">{t('messages.empty')}</h2>
         </div>
       )}
       <ul className="grid gap-3">

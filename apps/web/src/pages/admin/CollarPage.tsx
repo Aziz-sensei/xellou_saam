@@ -126,7 +126,7 @@ export function CollarPage() {
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <section className="card grid content-start gap-4 p-5">
-          <h2 className="font-display text-lg font-semibold">{t('adm.collars.colAnimal')}</h2>
+          <h2 className="font-display text-lg font-bold">{t('adm.collars.colAnimal')}</h2>
           {d.animal ? (
             <div className="flex flex-wrap items-center gap-3">
               <div>
@@ -190,7 +190,7 @@ export function CollarPage() {
         </section>
 
         <section className="card p-5">
-          <h2 className="mb-3 font-display text-lg font-semibold">{t('adm.collars.service')}</h2>
+          <h2 className="mb-3 font-display text-lg font-bold">{t('adm.collars.service')}</h2>
           <dl className="m-0 grid gap-x-6 gap-y-3 sm:grid-cols-2">
             {service.map(([k, v]) => (
               <div key={k}>
@@ -202,7 +202,7 @@ export function CollarPage() {
         </section>
 
         <section className="card p-5">
-          <h2 className="mb-3 font-display text-lg font-semibold">{t('adm.collars.identity')}</h2>
+          <h2 className="mb-3 font-display text-lg font-bold">{t('adm.collars.identity')}</h2>
           <dl className="m-0 grid gap-x-6 gap-y-3 sm:grid-cols-2">
             {facts.map(([k, v]) => (
               <div key={k}>
@@ -214,7 +214,7 @@ export function CollarPage() {
         </section>
 
         <section className="card p-5">
-          <h2 className="mb-3 font-display text-lg font-semibold">{t('adm.collars.commands')}</h2>
+          <h2 className="mb-3 font-display text-lg font-bold">{t('adm.collars.commands')}</h2>
           {d.commands.length === 0 ? (
             <p className="m-0 text-ink-2">{t('adm.collars.noCommands')}</p>
           ) : (
@@ -233,7 +233,7 @@ export function CollarPage() {
         </section>
 
         <section className="card p-5">
-          <h2 className="mb-3 font-display text-lg font-semibold">{t('adm.collars.history')}</h2>
+          <h2 className="mb-3 font-display text-lg font-bold">{t('adm.collars.history')}</h2>
           {d.history.length === 0 ? (
             <p className="m-0 text-ink-2">{t('adm.collars.noHistory')}</p>
           ) : (
@@ -254,7 +254,7 @@ export function CollarPage() {
         </section>
 
         <section className="card overflow-x-auto p-5 lg:col-span-2">
-          <h2 className="mb-3 font-display text-lg font-semibold">{t('adm.collars.messages')}</h2>
+          <h2 className="mb-3 font-display text-lg font-bold">{t('adm.collars.messages')}</h2>
           {d.messages.length === 0 ? (
             <p className="m-0 text-ink-2">{t('adm.collars.noMessages')}</p>
           ) : (
@@ -377,7 +377,7 @@ function AssignPicker({ busy, onPick }: { busy: boolean; onPick: (animalId: stri
   const { data } = useApi<Page<AnimalSummary>>(`/animals?${qs}`);
   return (
     <div className="grid gap-3">
-      <label className="flex h-11 items-center gap-2 rounded-xl border-2 border-line bg-white px-3 focus-within:border-emerald">
+      <label className="flex h-11 items-center gap-2 rounded-xl border-2 border-field bg-surface px-3 focus-within:border-ink">
         <Search className="size-5 text-muted" aria-hidden />
         <input
           className={`${adminInput} h-auto border-0 p-0 focus:ring-0`}

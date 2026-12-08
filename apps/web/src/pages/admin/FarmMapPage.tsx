@@ -177,7 +177,7 @@ export function FarmMapPage() {
         <div className="grid content-start gap-4">
           {mode.type === 'draw' && (
             <section className="card grid gap-4 border-2 border-gold p-5">
-              <h2 className="font-display text-lg font-semibold">
+              <h2 className="font-display text-lg font-bold">
                 {mode.kind === 'allowed' ? t('adm.map.newPasture') : t('adm.map.newForbidden')}
               </h2>
               <AdminField label={t('adm.map.name')}>
@@ -270,7 +270,7 @@ export function FarmMapPage() {
           )}
 
           <section className="card p-5">
-            <h2 className="mb-3 font-display text-lg font-semibold">{t('adm.map.zones')}</h2>
+            <h2 className="mb-3 font-display text-lg font-bold">{t('adm.map.zones')}</h2>
             {data.zones.length === 0 ? (
               <p className="m-0 text-ink-2">{t('adm.map.noZones')}</p>
             ) : (
@@ -305,7 +305,7 @@ export function FarmMapPage() {
           </section>
 
           <section className="card p-5">
-            <h2 className="mb-3 font-display text-lg font-semibold">{t('adm.map.animals')}</h2>
+            <h2 className="mb-3 font-display text-lg font-bold">{t('adm.map.animals')}</h2>
             <ul className="m-0 grid max-h-[420px] list-none gap-1 overflow-y-auto p-0">
               {[...animals]
                 .sort((a, b) => Number(isAway(b.place)) - Number(isAway(a.place)) || a.name.localeCompare(b.name))

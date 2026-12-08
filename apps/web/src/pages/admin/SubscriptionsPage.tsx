@@ -129,7 +129,7 @@ export function SubscriptionsPage() {
                 ? t('adm.subs.range', { min: p.minAnimals, max: p.maxAnimals })
                 : t('adm.subs.rangeMore', { min: p.minAnimals })}
             </div>
-            <div className="mt-2 font-display text-2xl font-semibold">{formatFcfa(p.pricePerAnimalMonthFcfa)}</div>
+            <div className="mt-2 font-display text-2xl font-bold">{formatFcfa(p.pricePerAnimalMonthFcfa)}</div>
             <div className="text-sm text-muted">{t('adm.subs.perAnimal')}</div>
           </div>
         ))}
@@ -138,7 +138,7 @@ export function SubscriptionsPage() {
 
       <h2 className="section-title">{t('adm.subs.list')}</h2>
       <div className="mb-3 flex flex-wrap items-center gap-3">
-        <label className="flex h-11 w-full max-w-md items-center gap-2 rounded-xl border-2 border-line bg-white px-3 focus-within:border-emerald">
+        <label className="flex h-11 w-full max-w-md items-center gap-2 rounded-xl border-2 border-field bg-surface px-3 focus-within:border-ink">
           <Search className="size-5 text-muted" aria-hidden />
           <input
             className="min-w-0 flex-1 bg-transparent outline-none"

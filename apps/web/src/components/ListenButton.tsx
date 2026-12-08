@@ -21,8 +21,8 @@ export function ListenButton({
       type="button"
       onClick={() => speak(text)}
       aria-label={label ?? t('listen')}
-      className={`inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full px-4 text-base font-bold ${
-        onDark ? 'bg-white/15 text-white' : 'bg-info-soft text-info'
+      className={`inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-lg border-2 px-3.5 text-base font-bold transition-colors duration-150 ${
+        onDark ? 'border-white/80 text-white hover:bg-white/10' : 'border-info/40 bg-surface text-info hover:border-info'
       }`}
     >
       <Volume2 className="size-[22px]" aria-hidden />
