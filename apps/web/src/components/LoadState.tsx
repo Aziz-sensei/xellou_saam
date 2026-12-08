@@ -9,7 +9,7 @@ export function Skeleton({ rows = 3, className = '' }: { rows?: number; classNam
   return (
     <div className={`grid gap-3 ${className}`} aria-busy="true">
       {Array.from({ length: rows }, (_, i) => (
-        <div key={i} className="h-24 animate-pulse rounded-[18px] bg-line-2" />
+        <div key={i} className="h-24 animate-pulse rounded-lg bg-line-2" />
       ))}
     </div>
   );

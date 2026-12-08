@@ -178,7 +178,7 @@ function VetForm({ vet }: { vet?: Vet & { contacts: number } }) {
               </AdminField>
 
               <div className="grid gap-1.5 sm:col-span-2">
-                <span className="text-[15px] font-bold">{t('adm.vets.languages')}</span>
+                <span className="text-sm font-bold">{t('adm.vets.languages')}</span>
                 <div className="flex flex-wrap gap-2">
                   {LANGS.map((l) => (
                     <label key={l} className="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-line px-3 font-bold has-checked:border-emerald has-checked:bg-ok-soft">

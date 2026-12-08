@@ -59,12 +59,12 @@ function FarmerShell() {
   const closeUrgent = useCallback(() => setUrgentId(null), []);
 
   return (
-    <div className="min-h-dvh text-[17px] md:grid md:grid-cols-[248px_1fr]">
+    <div className="min-h-dvh text-base md:grid md:grid-cols-[248px_1fr]">
       <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-surface px-4 py-[22px] md:flex">
         <div className="flex items-center gap-3 px-1.5 pb-6">
           <Logo />
           <div>
-            <b className="block font-display text-[21px] leading-none font-semibold">
+            <b className="block font-display text-lg leading-none font-semibold">
               {t('app.name')}
             </b>
             <small className="mt-1 block text-sm text-muted">{farmName}</small>
@@ -77,7 +77,7 @@ function FarmerShell() {
               to={to}
               end={to === '/eleveur'}
               className={({ isActive }) =>
-                `flex min-h-[58px] items-center gap-3.5 rounded-[14px] px-4 text-lg font-bold ${
+                `flex min-h-[58px] items-center gap-3.5 rounded-lg px-4 text-lg font-bold ${
                   isActive ? 'bg-forest text-white' : 'text-ink-2 hover:bg-line-2'
                 }`
               }
@@ -132,7 +132,7 @@ function FarmerShell() {
             to={to}
             end={to === '/eleveur'}
             className={({ isActive }) =>
-              `relative grid justify-items-center gap-0.5 rounded-xl px-0.5 py-1.5 text-[13px] font-bold ${
+              `relative grid justify-items-center gap-0.5 rounded-xl px-0.5 py-1.5 text-xs font-bold ${
                 isActive ? 'bg-sage text-forest' : 'text-ink-2'
               }`
             }
@@ -173,33 +173,33 @@ export function FarmerPage({
         <span className="md:hidden">
           <Logo size={40} />
         </span>
-        <h1 className="min-w-0 truncate font-display text-[21px] leading-tight font-semibold md:text-[26px]">
+        <h1 className="min-w-0 truncate font-display text-lg leading-tight font-semibold md:text-2xl">
           {title}
         </h1>
         <div className="ml-auto flex items-center gap-2.5">
           {say && <ListenButton text={say} compact />}
           <Link
             to="/langue"
-            className="hidden size-[52px] place-items-center rounded-[14px] border-2 border-line bg-surface md:grid"
+            className="hidden size-[52px] place-items-center rounded-lg border-2 border-line bg-surface md:grid"
             aria-label={t('nav.language')}
           >
             <Languages className="size-6" aria-hidden />
           </Link>
           <Link
             to="/eleveur/messages"
-            className="relative grid size-[52px] place-items-center rounded-[14px] border-2 border-line bg-surface"
+            className="relative grid size-[52px] place-items-center rounded-lg border-2 border-line bg-surface"
             aria-label={unread ? t('messages.bellUnread', { count: unread }) : t('messages.title')}
           >
             <Bell className="size-6" aria-hidden />
             {unread > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 grid h-6 min-w-6 place-items-center rounded-full border-2 border-white bg-alert px-1 text-[13px] leading-none font-bold text-white">
+              <span className="absolute -top-1.5 -right-1.5 grid h-6 min-w-6 place-items-center rounded-full border-2 border-white bg-alert px-1 text-xs leading-none font-bold text-white">
                 {unread > 9 ? '9+' : unread}
               </span>
             )}
           </Link>
           <Link
             to="/eleveur/compte"
-            className="grid size-[52px] place-items-center rounded-[14px] bg-sage font-display text-lg font-semibold text-forest"
+            className="grid size-[52px] place-items-center rounded-lg bg-sage font-display text-lg font-semibold text-forest"
             aria-label={t('nav.account')}
           >
             {initials || '?'}

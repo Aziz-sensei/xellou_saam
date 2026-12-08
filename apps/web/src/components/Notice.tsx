@@ -12,7 +12,7 @@ export function Notice({
   const styles = {
     error: 'bg-alert-soft text-alert',
     info: 'bg-info-soft text-info',
-    demo: 'bg-gold-soft text-[#6B4A0E]',
+    demo: 'bg-gold-soft text-gold',
     success: 'bg-ok-soft text-ok',
   }[tone];
   const Icon =

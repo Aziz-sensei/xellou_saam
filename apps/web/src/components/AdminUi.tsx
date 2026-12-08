@@ -7,11 +7,11 @@ import { STATUS_META } from './Status';
 
 /** Liste déroulante de filtre (largeur du contenu). */
 export const adminSelect =
-  'h-11 w-auto rounded-xl border-2 border-line bg-white px-3 text-[15.5px] outline-none focus:border-emerald focus:ring-4 focus:ring-emerald/15';
+  'h-11 w-auto rounded-xl border-2 border-line bg-white px-3 text-sm outline-none focus:border-emerald focus:ring-4 focus:ring-emerald/15';
 
 /** Champs de l'espace équipe : plus denses que ceux des éleveurs (usage bureau). */
 export const adminInput =
-  'h-11 w-full rounded-xl border-2 border-line bg-white px-3 text-[15.5px] outline-none focus:border-emerald focus:ring-4 focus:ring-emerald/15 aria-[invalid=true]:border-alert';
+  'h-11 w-full rounded-xl border-2 border-line bg-white px-3 text-sm outline-none focus:border-emerald focus:ring-4 focus:ring-emerald/15 aria-[invalid=true]:border-alert';
 
 export function AdminHeader({
   title,
@@ -51,7 +51,7 @@ export function AdminField({
   children: ReactNode;
 }) {
   return (
-    <label className="grid gap-1.5 text-[15px] font-bold">
+    <label className="grid gap-1.5 text-sm font-bold">
       {label}
       {children}
       {error && <span className="text-sm text-alert">{error}</span>}
@@ -75,7 +75,7 @@ export function Pill({
   }[tone];
   return (
     <span
-      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[13.5px] font-bold ${cls}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${cls}`}
     >
       {children}
     </span>
@@ -109,7 +109,7 @@ export function Modal({
         e.preventDefault();
         onClose();
       }}
-      className="m-auto w-[min(560px,calc(100vw-24px))] rounded-[18px] border border-line bg-surface p-0 text-ink shadow-xl backdrop:bg-ink/40"
+      className="m-auto w-[min(560px,calc(100vw-24px))] rounded-lg border border-line bg-surface p-0 text-ink shadow-[var(--shadow-float)] backdrop:bg-ink/40"
       aria-labelledby="modal-title"
     >
       <div className="flex items-center gap-3 border-b border-line px-5 py-4">
@@ -181,7 +181,7 @@ export function StateMini({
   const { icon: Icon, pill } = STATUS_META[status];
   return (
     <span
-      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[13.5px] font-bold ${pill}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${pill}`}
     >
       <Icon className="size-3.5" aria-hidden />
       {noCollar && status === 'off' ? t('status.noCollar') : t(`status.${status}`)}

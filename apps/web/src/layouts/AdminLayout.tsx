@@ -64,12 +64,12 @@ export function AdminLayout() {
     return () => clearTimeout(timer);
   }, [toast]);
   return (
-    <div className="min-h-dvh text-[15px] lg:grid lg:grid-cols-[248px_1fr] print:block">
+    <div className="min-h-dvh text-sm lg:grid lg:grid-cols-[248px_1fr] print:block">
       <aside className="print:hidden sticky top-0 hidden h-dvh flex-col border-r border-line bg-surface px-3.5 py-[22px] lg:flex">
         <div className="flex items-center gap-3 px-1.5 pb-6">
           <Logo />
           <div>
-            <b className="block font-display text-[21px] leading-none font-semibold">
+            <b className="block font-display text-lg leading-none font-semibold">
               {t('app.name')}
             </b>
             <small className="mt-1 block text-sm text-muted">{t('app.admin')}</small>
@@ -82,7 +82,7 @@ export function AdminLayout() {
               to={to}
               end={to === '/admin'}
               className={({ isActive }) =>
-                `flex min-h-11 items-center gap-3 rounded-[11px] px-3 text-[15.5px] font-bold ${
+                `flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-bold ${
                   isActive ? 'bg-sage text-forest' : 'text-ink-2 hover:bg-line-2'
                 }`
               }
@@ -90,7 +90,7 @@ export function AdminLayout() {
               <Icon className="size-5" aria-hidden />
               {t(key)}
               {to === '/admin/alertes' && open > 0 && (
-                <span className="ml-auto rounded-full bg-alert px-2 py-0.5 text-[13px] font-bold text-white">
+                <span className="ml-auto rounded-full bg-alert px-2 py-0.5 text-xs font-bold text-white">
                   {open}
                 </span>
               )}
@@ -102,8 +102,8 @@ export function AdminLayout() {
             {initials}
           </span>
           <div className="min-w-0">
-            <b className="block truncate text-[15px]">{user?.fullName}</b>
-            <div className="text-[13.5px] text-muted">{user ? t(`roles.${user.role}`) : ''}</div>
+            <b className="block truncate text-sm">{user?.fullName}</b>
+            <div className="text-xs text-muted">{user ? t(`roles.${user.role}`) : ''}</div>
           </div>
           <button
             type="button"
@@ -124,7 +124,7 @@ export function AdminLayout() {
           <label className="ml-auto hidden h-11 w-[min(320px,36vw)] items-center gap-2 rounded-xl border border-line bg-white px-3.5 text-muted sm:flex">
             <Search className="size-5" aria-hidden />
             <input
-              className="min-w-0 flex-1 bg-transparent text-[15px] outline-none"
+              className="min-w-0 flex-1 bg-transparent text-sm outline-none"
               placeholder={t('admin.search')}
               aria-label={t('admin.search')}
             />
@@ -169,7 +169,7 @@ export function AdminLayout() {
         {toast && (
           <div
             role="status"
-            className="fixed top-3 right-3 z-50 flex w-[min(380px,calc(100vw-24px))] items-start gap-3 rounded-2xl border-2 border-alert-line bg-surface p-3.5 shadow-xl"
+            className="fixed top-3 right-3 z-50 flex w-[min(380px,calc(100vw-24px))] items-start gap-3 rounded-2xl border-2 border-alert-line bg-surface p-3.5 shadow-[var(--shadow-float)]"
           >
             <span className="grid size-10 flex-none place-items-center rounded-xl bg-alert-soft text-alert">
               <Siren className="size-5" aria-hidden />
@@ -179,7 +179,7 @@ export function AdminLayout() {
               onClick={() => setToast(null)}
               className="min-w-0 flex-1"
             >
-              <b className="block text-[15px]">
+              <b className="block text-sm">
                 {t('adm.alerts.toast', { severity: t(`severity.${toast.severity}`).toLowerCase() })}
               </b>
               <span className="block truncate text-sm text-ink-2">

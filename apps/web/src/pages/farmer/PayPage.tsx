@@ -140,11 +140,11 @@ export function PayPage() {
     <FarmerPage title={t('nav.pay')} say={say}>
       <section className="card p-5 md:p-6">
         <div className="flex flex-wrap items-center gap-4">
-          <span className={`grid size-16 flex-none place-items-center rounded-[18px] ${iconCls}`}>
+          <span className={`grid size-16 flex-none place-items-center rounded-lg ${iconCls}`}>
             <StateIcon className="size-9" aria-hidden />
           </span>
           <div className="min-w-[12rem] flex-1">
-            <h2 className="font-display text-[28px] leading-tight font-semibold md:text-[32px]">{headline}</h2>
+            <h2 className="font-display text-2xl leading-tight font-semibold md:text-3xl">{headline}</h2>
             {data.paidUntil && (
               <p className="m-0 text-lg text-ink-2">
                 {(data.daysLeft ?? 0) >= 0
@@ -167,14 +167,14 @@ export function PayPage() {
                 <i key={k} className={`h-3.5 flex-1 rounded-full ${k < left ? 'bg-gold' : 'bg-line'}`} />
               ))}
             </div>
-            <div className="mt-1.5 flex justify-between text-[15px] text-muted">
+            <div className="mt-1.5 flex justify-between text-sm text-muted">
               <span>{t('pay.today')}</span>
               {data.paidUntil && <span>{formatDate(new Date(data.paidUntil)).slice(0, 5)}</span>}
             </div>
           </>
         )}
         {data.reduced && (
-          <p className="mt-4 mb-0 rounded-2xl bg-watch-soft p-4 text-[17px] text-ink">
+          <p className="mt-4 mb-0 rounded-2xl bg-watch-soft p-4 text-base text-ink">
             {data.state === 'suspended' ? t('pay.suspendedExplain') : t('pay.degradedExplain')}
           </p>
         )}
@@ -196,7 +196,7 @@ export function PayPage() {
               <Loader className="size-8 animate-spin" aria-hidden />
             </span>
             <div className="min-w-[12rem] flex-1">
-              <h3 className="text-[21px] font-bold">{t('pay.validate', { provider: providerName(current.provider) })}</h3>
+              <h3 className="text-lg font-bold">{t('pay.validate', { provider: providerName(current.provider) })}</h3>
               <p className="m-0 text-ink-2">{t('pay.validateHint', { amount: formatFcfa(current.amountFcfa) })}</p>
             </div>
             <ListenButton text={t('pay.validate', { provider: providerName(current.provider) })} compact />
@@ -232,7 +232,7 @@ export function PayPage() {
         <section className="card grid gap-4 p-5 md:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div className="font-display text-[30px] font-semibold">{formatFcfa(data.quote.amountFcfa)}</div>
+              <div className="font-display text-3xl font-semibold">{formatFcfa(data.quote.amountFcfa)}</div>
               <div className="text-ink-2">
                 {t('pay.forAnimals', { count: data.equippedAnimals, days: data.quote.days })}
               </div>
@@ -249,7 +249,7 @@ export function PayPage() {
               {t('pay.withOm')}
             </Button>
           </div>
-          <p className="m-0 text-[15px] text-muted">{t('pay.hint')}</p>
+          <p className="m-0 text-sm text-muted">{t('pay.hint')}</p>
         </section>
       )}
 
@@ -262,7 +262,7 @@ export function PayPage() {
               return (
                 <li key={p.id} className="flex items-center gap-4 py-3.5">
                   <span
-                    className={`grid size-12 flex-none place-items-center rounded-[14px] ${
+                    className={`grid size-12 flex-none place-items-center rounded-lg ${
                       ok ? 'bg-ok-soft text-ok' : 'bg-off-soft text-off'
                     }`}
                   >

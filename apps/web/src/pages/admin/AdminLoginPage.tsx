@@ -20,7 +20,7 @@ type StaffLoginResponse =
   | { mfa: 'enroll'; challengeId: string; secret: string; otpauthUrl: string; qrDataUrl: string };
 
 const field =
-  'h-12 w-full rounded-xl border-2 border-line bg-white px-3.5 text-[15.5px] outline-none focus:border-emerald focus:ring-4 focus:ring-emerald/15';
+  'h-12 w-full rounded-xl border-2 border-line bg-white px-3.5 text-sm outline-none focus:border-emerald focus:ring-4 focus:ring-emerald/15';
 
 /** Connexion de l'équipe Xellou Sam : e-mail + mot de passe, puis double authentification obligatoire. */
 export function AdminLoginPage() {
@@ -156,14 +156,14 @@ export function AdminLoginPage() {
   );
 
   return (
-    <div className="grid min-h-dvh place-items-center bg-canvas px-4 py-8 text-[15px]">
+    <div className="grid min-h-dvh place-items-center bg-canvas px-4 py-8 text-sm">
       <div
         className={`grid w-full gap-5 ${step.kind === 'enroll' ? 'max-w-[560px]' : 'max-w-[420px]'}`}
       >
         <div className="flex items-center gap-3">
           <Logo size={44} />
           <div>
-            <b className="block font-display text-[21px] leading-none font-semibold">
+            <b className="block font-display text-lg leading-none font-semibold">
               {t('app.name')}
             </b>
             <span className="text-sm text-muted">{t('staff.subtitle')}</span>
@@ -266,7 +266,7 @@ export function AdminLoginPage() {
                       />
                       <div className="grid min-w-0 flex-1 gap-2 text-sm">
                         <span className="text-muted">{t('staff.enrollManual')}</span>
-                        <code className="rounded-lg bg-line-2 px-2.5 py-2 font-mono text-[13px] break-all">
+                        <code className="rounded-lg bg-line-2 px-2.5 py-2 font-mono text-xs break-all">
                           {step.secret.match(/.{1,4}/g)?.join(' ')}
                         </code>
                         <Button

@@ -20,7 +20,7 @@ export function CodeInput({
   size?: 'lg' | 'md';
 }) {
   const ref = useRef<HTMLInputElement>(null);
-  const box = size === 'lg' ? 'h-[68px] text-[32px]' : 'h-14 text-2xl';
+  const box = size === 'lg' ? 'h-[68px] text-3xl' : 'h-14 text-2xl';
   return (
     <div className="relative" onClick={() => ref.current?.focus()}>
       <input

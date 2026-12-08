@@ -119,7 +119,7 @@ export function VetsPage() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <h2 className="mr-1 text-[17px] font-bold">{v.fullName}</h2>
+                      <h2 className="mr-1 text-base font-bold">{v.fullName}</h2>
                       {v.isPartner ? status(v) : <Pill tone="off">{t('adm.vets.inactive')}</Pill>}
                       {v.nightDuty && v.availability.state !== 'on_duty' && (
                         <Pill tone="info">

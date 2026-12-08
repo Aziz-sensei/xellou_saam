@@ -161,7 +161,7 @@ export function LoginPage() {
   }
 
   return (
-    <div className="grid min-h-dvh place-items-center bg-[radial-gradient(ellipse_at_top,#E5EEE7,var(--color-canvas)_60%)] px-[18px] py-7 text-[17px]">
+    <div className="grid min-h-dvh place-items-center bg-[radial-gradient(ellipse_at_top,#E5EEE7,var(--color-canvas)_60%)] px-[18px] py-7 text-base">
       <div className="grid w-full max-w-[520px] gap-5">
         <div className="flex items-center gap-3">
           <Logo size={52} />
@@ -182,7 +182,7 @@ export function LoginPage() {
               <div className="grid gap-2">
                 <label
                   htmlFor="phone"
-                  className="font-display text-[26px] leading-tight font-semibold"
+                  className="font-display text-2xl leading-tight font-semibold"
                 >
                   {t('auth.phoneLabel')}
                 </label>
@@ -209,7 +209,7 @@ export function LoginPage() {
                   placeholder="77 000 00 01"
                   autoFocus
                   aria-invalid={!!error}
-                  className="min-w-0 flex-1 bg-transparent px-4 text-[28px] font-bold tracking-wide tabular-nums outline-none placeholder:font-normal placeholder:text-[#B5BAB6]"
+                  className="min-w-0 flex-1 bg-transparent px-4 text-2xl font-bold tracking-wide tabular-nums outline-none placeholder:font-normal placeholder:text-[#B5BAB6]"
                 />
               </div>
               {anyLogin && (
@@ -234,7 +234,7 @@ export function LoginPage() {
               noValidate
             >
               <div className="grid gap-2">
-                <h1 className="font-display text-[26px] leading-tight font-semibold">
+                <h1 className="font-display text-2xl leading-tight font-semibold">
                   {t('auth.codeTitle')}
                 </h1>
                 <p className="m-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-2">
@@ -330,7 +330,7 @@ export function LoginPage() {
               >
                 {resendLeft > 0 ? t('auth.resendIn', { s: resendLeft }) : t('auth.resend')}
               </Button>
-              <p className="m-0 text-center text-[15.5px] text-muted">
+              <p className="m-0 text-center text-sm text-muted">
                 {t('auth.nothingReceived')}
               </p>
             </form>

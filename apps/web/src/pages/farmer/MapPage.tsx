@@ -33,7 +33,7 @@ const STEP = 1.15;
 function Legend() {
   const { t } = useTranslation();
   const chip =
-    'inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[13px] font-bold shadow md:px-3 md:py-1.5 md:text-[14px]';
+    'inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-xs font-bold shadow md:px-3 md:py-1.5 md:text-sm';
   return (
     <div className="pointer-events-none absolute bottom-2 left-2 z-10 flex max-w-[calc(100%-16px)] flex-wrap gap-1 md:bottom-3 md:left-3 md:gap-1.5">
       {(['ok', 'watch', 'alert'] as const).map((s) => (
@@ -43,11 +43,11 @@ function Legend() {
         </span>
       ))}
       <span className={chip}>
-        <span className="size-3 rounded-[3px] border-2 border-emerald" />
+        <span className="size-3 rounded-sm border-2 border-emerald" />
         {t('map.legend.pasture')}
       </span>
       <span className={chip}>
-        <span className="size-3 rounded-[3px] border-2 border-dotted border-alert" />
+        <span className="size-3 rounded-sm border-2 border-dotted border-alert" />
         {t('map.legend.forbidden')}
       </span>
     </div>
@@ -159,11 +159,11 @@ export function MapPage() {
           away.length ? 'bg-[linear-gradient(120deg,#8E1C13,#B42318)]' : 'bg-[linear-gradient(120deg,#0E3B2E,#1C6A4E)]'
         }`}
       >
-        <span className="grid size-[60px] flex-none place-items-center rounded-[20px] bg-white/15">
+        <span className="grid size-[60px] flex-none place-items-center rounded-lg bg-white/15">
           {away.length ? <MapPinOff className="size-9" aria-hidden /> : <CircleCheck className="size-9" aria-hidden />}
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className="font-display text-2xl leading-tight font-semibold md:text-[28px]">{headline}</h2>
+          <h2 className="font-display text-2xl leading-tight font-semibold md:text-2xl">{headline}</h2>
           {sub && <p className="mt-1 text-lg opacity-90">{sub}</p>}
         </div>
         <ListenButton text={[headline, sub].filter(Boolean).join('. ')} onDark />

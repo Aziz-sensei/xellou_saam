@@ -128,11 +128,11 @@ export function MessagesPage() {
           }[tone];
           const body = (
             <>
-              <span className={`grid size-14 flex-none place-items-center rounded-[18px] ${iconCls}`}>
+              <span className={`grid size-14 flex-none place-items-center rounded-lg ${iconCls}`}>
                 <Icon className="size-8" aria-hidden />
               </span>
               <div className="min-w-0 flex-1">
-                <h2 className={`text-[19px] leading-snug font-bold ${done ? 'text-ink-2' : ''}`}>
+                <h2 className={`text-lg leading-snug font-bold ${done ? 'text-ink-2' : ''}`}>
                   {fresh?.has(n.id) && (
                     <span className="mr-2 inline-block size-3 rounded-full bg-alert align-middle" aria-label={t('messages.new')} />
                   )}

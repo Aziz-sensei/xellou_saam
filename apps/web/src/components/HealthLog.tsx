@@ -87,11 +87,11 @@ export function HealthLog({
             return (
               <li key={r.id} className="flex items-center gap-4 p-4">
                 <span
-                  className={`grid size-12 flex-none place-items-center rounded-[14px] ${
+                  className={`grid size-12 flex-none place-items-center rounded-lg ${
                     due
                       ? late
                         ? 'bg-alert-soft text-alert'
-                        : 'bg-gold-soft text-[#8A6216]'
+                        : 'bg-gold-soft text-gold'
                       : 'bg-ok-soft text-ok'
                   }`}
                 >
@@ -110,7 +110,7 @@ export function HealthLog({
                 {due ? (
                   <span
                     className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-bold ${
-                      late ? 'bg-alert-soft text-alert' : 'bg-gold-soft text-[#6B4A0E]'
+                      late ? 'bg-alert-soft text-alert' : 'bg-gold-soft text-gold'
                     }`}
                   >
                     <CalendarClock className="size-4" aria-hidden />

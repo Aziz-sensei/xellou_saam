@@ -102,7 +102,7 @@ export function UrgentAlert({ id, onClose }: { id: string; onClose: () => void }
   };
 
   const big =
-    'inline-flex min-h-16 w-full items-center justify-center gap-3 rounded-[18px] border-2 px-5 text-xl font-bold';
+    'inline-flex min-h-16 w-full items-center justify-center gap-3 rounded-lg border-2 px-5 text-xl font-bold';
 
   return (
     <div
@@ -120,14 +120,14 @@ export function UrgentAlert({ id, onClose }: { id: string; onClose: () => void }
         <X className="size-7" aria-hidden />
       </button>
       <div className="mx-auto grid max-w-[600px] justify-items-center gap-5 px-4 pt-14 pb-10 text-center md:pt-16">
-        <span className="grid size-24 place-items-center rounded-[28px] bg-white/15 md:size-[120px]">
+        <span className="grid size-24 place-items-center rounded-lg bg-white/15 md:size-[120px]">
           <Icon className="size-12 md:size-14" aria-hidden />
         </span>
         {!a && !error && <p className="text-xl">{t('common.loading')}</p>}
         {error != null && !a && <p className="text-xl">{errorMessage(t, error)}</p>}
         {a && text && (
           <>
-            <h2 id="urgent-title" className="font-display text-[28px] leading-tight font-semibold md:text-[36px]">
+            <h2 id="urgent-title" className="font-display text-2xl leading-tight font-semibold md:text-3xl">
               {text.title}
             </h2>
             <p className="m-0 text-lg opacity-95">{sentence}</p>
@@ -135,7 +135,7 @@ export function UrgentAlert({ id, onClose }: { id: string; onClose: () => void }
             <ListenButton text={spoken} label={t('urgent.listen')} onDark />
 
             {map && a.animal && (
-              <div className="w-full overflow-hidden rounded-[22px] bg-white">
+              <div className="w-full overflow-hidden rounded-lg bg-white">
                 <LazyFarmMap
                   label={t('nav.map')}
                   className="h-[220px] md:h-[240px]"

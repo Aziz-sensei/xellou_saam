@@ -119,9 +119,9 @@ export function VetPage() {
           {initials(v.fullName)}
         </span>
         <div className="min-w-0">
-          <h3 className="text-[21px] leading-tight font-bold">{v.fullName}</h3>
+          <h3 className="text-lg leading-tight font-bold">{v.fullName}</h3>
           <p className="m-0 text-ink-2">{v.clinic}</p>
-          <div className="mt-2 flex flex-wrap gap-1.5 text-[15px] font-bold">
+          <div className="mt-2 flex flex-wrap gap-1.5 text-sm font-bold">
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 ${
                 v.available ? 'bg-ok-soft text-ok' : 'bg-off-soft text-off'
@@ -142,7 +142,7 @@ export function VetPage() {
               {languagesText(t, v.languages)}
             </span>
           </div>
-          <p className="mt-2 mb-0 flex flex-wrap gap-x-3 text-[15px] text-ink-2">
+          <p className="mt-2 mb-0 flex flex-wrap gap-x-3 text-sm text-ink-2">
             {v.rating !== null && (
               <span className="inline-flex items-center gap-1">
                 <Star className="size-4 fill-gold text-gold" aria-hidden />
@@ -188,7 +188,7 @@ export function VetPage() {
   return (
     <FarmerPage title={t('nav.vet')} say={say}>
       {sick && (
-        <section className="mb-5 flex flex-wrap items-center gap-4 rounded-[20px] border-2 border-alert-line bg-surface p-4 shadow-[var(--shadow-card)]">
+        <section className="mb-5 flex flex-wrap items-center gap-4 rounded-lg border-2 border-alert-line bg-surface p-4">
           <AnimalPhoto
             species={sick.species}
             status={sick.status}

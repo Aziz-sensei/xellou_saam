@@ -1,7 +1,7 @@
 export function Logo({ size = 44 }: { size?: number }) {
   return (
     <span
-      className="grid flex-none place-items-center rounded-[13px] bg-forest text-[#E9D7A8]"
+      className="grid flex-none place-items-center rounded-lg bg-forest text-[#E9D7A8]"
       style={{ width: size, height: size }}
     >
       <svg

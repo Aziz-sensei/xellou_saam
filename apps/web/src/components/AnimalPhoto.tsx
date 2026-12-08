@@ -84,13 +84,13 @@ export function AnimalPhoto({
   const badge = Math.max(28, Math.min(40, Math.round(size * 0.36)));
   return (
     <span
-      className={`relative grid flex-none place-items-center rounded-[18px] ring-4 ${meta.ring}`}
+      className={`relative grid flex-none place-items-center rounded-lg ring-4 ${meta.ring}`}
       style={{ width: size, height: size, background: src ? undefined : BG[species] }}
       role="img"
       aria-label={name}
     >
       {src ? (
-        <img src={src} alt="" className="size-full rounded-[18px] object-cover" />
+        <img src={src} alt="" className="size-full rounded-lg object-cover" />
       ) : (
         <Silhouette species={species} />
       )}
@@ -108,7 +108,7 @@ export function AnimalPhoto({
 export function SpeciesTile({ species, size = 72 }: { species: Species; size?: number }) {
   return (
     <span
-      className="grid flex-none place-items-center rounded-[16px]"
+      className="grid flex-none place-items-center rounded-lg"
       style={{ width: size, height: size, background: BG[species] }}
       aria-hidden
     >

@@ -69,7 +69,7 @@ export function CollarsPage() {
                 type="button"
                 aria-pressed={state === s}
                 onClick={() => setFilter('etat', s)}
-                className={`inline-flex h-10 items-center gap-2 rounded-xl border-2 px-3 text-[15px] font-bold ${
+                className={`inline-flex h-10 items-center gap-2 rounded-xl border-2 px-3 text-sm font-bold ${
                   state === s ? 'border-forest bg-forest text-white' : 'border-line bg-surface text-ink-2'
                 }`}
               >
@@ -117,8 +117,8 @@ export function CollarsPage() {
         <p className="card m-0 p-6 text-center text-ink-2">{t('adm.collars.empty')}</p>
       ) : (
         <div className="card overflow-x-auto">
-          <table className="w-full min-w-[900px] border-collapse text-left text-[15px]">
-            <thead className="border-b border-line text-[13px] text-muted uppercase">
+          <table className="w-full min-w-[900px] border-collapse text-left text-sm">
+            <thead className="border-b border-line text-xs text-muted uppercase">
               <tr>
                 <th className="px-4 py-3 font-bold">{t('adm.collars.colCollar')}</th>
                 <th className="px-4 py-3 font-bold">{t('adm.collars.colAnimal')}</th>

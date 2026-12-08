@@ -104,7 +104,7 @@ export function ReportsPage() {
               type="button"
               aria-pressed={p === period}
               onClick={() => set('periode', p)}
-              className={`min-h-10 rounded-[10px] px-3 text-[15px] font-bold ${p === period ? 'bg-forest text-white' : 'text-ink-2 hover:text-ink'}`}
+              className={`min-h-10 rounded-lg px-3 text-sm font-bold ${p === period ? 'bg-forest text-white' : 'text-ink-2 hover:text-ink'}`}
             >
               {t(`adm.reports.periods.${p}`)}
             </button>
@@ -169,7 +169,7 @@ function Kpi({ icon: Icon, label, value, hint, tone }: { icon: LucideIcon; label
       <div className="min-w-0">
         <b className="block font-display text-2xl tabular-nums">{value}</b>
         <div className="text-sm text-ink-2">{label}</div>
-        {hint && <div className="text-[13px] text-muted">{hint}</div>}
+        {hint && <div className="text-xs text-muted">{hint}</div>}
       </div>
     </div>
   );
@@ -196,12 +196,12 @@ function HBars({ rows, format = String }: { rows: { key: string; label: string; 
   return (
     <ul className="m-0 grid list-none gap-2.5 p-0">
       {rows.map((r) => (
-        <li key={r.key} className="grid grid-cols-[minmax(0,14rem)_minmax(3rem,1fr)_auto] items-center gap-3 text-[15px]">
+        <li key={r.key} className="grid grid-cols-[minmax(0,14rem)_minmax(3rem,1fr)_auto] items-center gap-3 text-sm">
           <span className="min-w-0">
             <span className="block truncate" title={r.label}>
               {r.label}
             </span>
-            {r.hint && <span className="block text-[13px] text-muted">{r.hint}</span>}
+            {r.hint && <span className="block text-xs text-muted">{r.hint}</span>}
           </span>
           <span className="h-2.5 rounded-full bg-line-2" aria-hidden>
             <span
@@ -221,8 +221,8 @@ function HBars({ rows, format = String }: { rows: { key: string; label: string; 
 function Table({ head, children, minWidth = 760 }: { head: { label: string; right?: boolean }[]; children: ReactNode; minWidth?: number }) {
   return (
     <div className="card overflow-x-auto">
-      <table className="w-full border-collapse text-left text-[15px]" style={{ minWidth }}>
-        <thead className="border-b border-line text-[13px] text-muted uppercase">
+      <table className="w-full border-collapse text-left text-sm" style={{ minWidth }}>
+        <thead className="border-b border-line text-xs text-muted uppercase">
           <tr>
             {head.map((h) => (
               <th key={h.label} className={`px-4 py-3 font-bold ${h.right ? 'text-right' : ''}`}>
@@ -384,7 +384,7 @@ function HealthTab({ period }: { period: ReportPeriod }) {
               hint: resolutionMinBySeverity[s] === null ? undefined : t('adm.reports.health.closedIn', { delay: formatDuration(resolutionMinBySeverity[s]) }),
             }))}
           />
-          <p className="mt-3 mb-0 text-[13px] text-muted">{t('adm.reports.health.severityHint')}</p>
+          <p className="mt-3 mb-0 text-xs text-muted">{t('adm.reports.health.severityHint')}</p>
         </Panel>
       </div>
 

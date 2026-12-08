@@ -96,7 +96,7 @@ function TransferRow({ tr }: { tr: Transfer }) {
       <Link to={`/eleveur/achats/${tr.id}`} className="flex items-center gap-4 p-4">
         <AnimalPhoto species={tr.animal.species} status="ok" size={56} name={tr.animal.name} photoUrl={null} />
         <div className="min-w-0 flex-1">
-          <b className="block text-[19px] leading-snug">{title}</b>
+          <b className="block text-lg leading-snug">{title}</b>
           <span className={`mt-1 inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-bold ${tone.cls}`}>
             <tone.Icon className="size-4" aria-hidden />
             {t(`sale.status.${tr.status}`)}
@@ -220,7 +220,7 @@ export function PurchasePage() {
           <AnimalPhoto species={tr.animal.species} status="ok" size={140} name={tr.animal.name} photoUrl={null} />
         </div>
         <div className="grid gap-2 text-center md:text-left">
-          <h2 className="font-display text-[30px] leading-tight font-semibold">{tr.animal.name}</h2>
+          <h2 className="font-display text-3xl leading-tight font-semibold">{tr.animal.name}</h2>
           <p className="m-0 text-lg text-ink-2">
             {[t(`species.${tr.animal.species}`), tr.animal.breed, t(`sex.${tr.animal.sex}`), age].filter(Boolean).join(' · ')}
           </p>
@@ -271,7 +271,7 @@ export function PurchasePage() {
                   <Loader className="size-8 animate-spin" aria-hidden />
                 </span>
                 <div className="min-w-[12rem] flex-1">
-                  <h3 className="text-[21px] font-bold">{t('pay.validate', { provider: providerName(current.provider) })}</h3>
+                  <h3 className="text-lg font-bold">{t('pay.validate', { provider: providerName(current.provider) })}</h3>
                   <p className="m-0 text-ink-2">{t('pay.validateHint', { amount: formatFcfa(current.amountFcfa) })}</p>
                 </div>
               </div>
@@ -306,7 +306,7 @@ export function PurchasePage() {
             <section className="card grid gap-4 p-5 md:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <div className="font-display text-[30px] font-semibold">{formatFcfa(tr.feeFcfa)}</div>
+                  <div className="font-display text-3xl font-semibold">{formatFcfa(tr.feeFcfa)}</div>
                   <div className="text-ink-2">{t('sale.feeHint')}</div>
                 </div>
                 <ListenButton text={say} compact />
@@ -317,7 +317,7 @@ export function PurchasePage() {
                   <select
                     value={farm ?? ''}
                     onChange={(e) => setFarmId(e.target.value)}
-                    className="min-h-[52px] rounded-[14px] border-2 border-line bg-surface px-3 text-lg"
+                    className="min-h-[52px] rounded-lg border-2 border-line bg-surface px-3 text-lg"
                   >
                     {tr.buyerFarms.map((f) => (
                       <option key={f.id} value={f.id}>
@@ -337,7 +337,7 @@ export function PurchasePage() {
                   {t('pay.withOm')}
                 </Button>
               </div>
-              <p className="m-0 text-[15px] text-muted">
+              <p className="m-0 text-sm text-muted">
                 {t('sale.expires', { date: tr.expiresAt ? formatDate(new Date(tr.expiresAt)) : '' })}
               </p>
             </section>

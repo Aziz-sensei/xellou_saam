@@ -83,11 +83,11 @@ export function PassportCard({ animal: a, onChange }: { animal: AnimalDetail; on
   return (
     <div className="card mt-3 grid gap-4 p-4 md:p-5">
       <div className="flex flex-wrap items-center gap-3">
-        <span className="grid size-11 flex-none place-items-center rounded-[13px] bg-gold-soft text-gold">
+        <span className="grid size-11 flex-none place-items-center rounded-lg bg-gold-soft text-gold">
           <QrCode className="size-6" aria-hidden />
         </span>
         <div className="min-w-0 flex-1">
-          <span className="block text-[15px] text-muted">{t('sale.code')}</span>
+          <span className="block text-sm text-muted">{t('sale.code')}</span>
           <b className="block text-lg tracking-wider tabular-nums">{formatPassportCode(a.passportCode)}</b>
         </div>
         <Button size="md" className="w-full sm:w-auto" disabled={busy === 'pdf'} onClick={() => void download()}>
@@ -127,7 +127,7 @@ export function PassportCard({ animal: a, onChange }: { animal: AnimalDetail; on
         </Button>
       ) : a.canSell ? (
         <form onSubmit={(e) => void sell(e)} className="grid gap-4 rounded-2xl border-2 border-line p-4" noValidate>
-          <label htmlFor="buyer-phone" className="font-display text-[24px] leading-tight font-semibold">
+          <label htmlFor="buyer-phone" className="font-display text-2xl leading-tight font-semibold">
             {t('sale.buyerPhone')}
           </label>
           <div className="flex h-[64px] items-stretch overflow-hidden rounded-2xl border-2 border-line bg-surface focus-within:border-emerald focus-within:ring-4 focus-within:ring-emerald/15">
@@ -146,10 +146,10 @@ export function PassportCard({ animal: a, onChange }: { animal: AnimalDetail; on
               autoComplete="off"
               placeholder="78 000 00 02"
               autoFocus
-              className="min-w-0 flex-1 bg-transparent px-4 text-[26px] font-bold tracking-wide tabular-nums outline-none placeholder:font-normal placeholder:text-[#B5BAB6]"
+              className="min-w-0 flex-1 bg-transparent px-4 text-2xl font-bold tracking-wide tabular-nums outline-none placeholder:font-normal placeholder:text-[#B5BAB6]"
             />
           </div>
-          <p className="m-0 text-[17px] text-ink-2">{t('sale.howItWorks', { amount: formatFcfa(transferFeeFcfa) })}</p>
+          <p className="m-0 text-base text-ink-2">{t('sale.howItWorks', { amount: formatFcfa(transferFeeFcfa) })}</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <Button type="submit" variant="ok" size="xl" disabled={busy === 'sell'}>
               <Handshake aria-hidden />

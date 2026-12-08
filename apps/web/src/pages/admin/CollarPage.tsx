@@ -220,7 +220,7 @@ export function CollarPage() {
           ) : (
             <ul className="m-0 grid list-none gap-2 p-0">
               {d.commands.map((c) => (
-                <li key={c.id} className="flex flex-wrap items-center gap-2 text-[15px]">
+                <li key={c.id} className="flex flex-wrap items-center gap-2 text-sm">
                   <b>{t(`collar.cmd.${c.type}`)}</b>
                   <Pill tone={c.status === 'acknowledged' ? 'ok' : c.status === 'expired' || c.status === 'failed' ? 'alert' : 'info'}>
                     {t(`collar.status.${c.status}`)}
@@ -239,7 +239,7 @@ export function CollarPage() {
           ) : (
             <ul className="m-0 grid list-none gap-2 p-0">
               {d.history.map((h) => (
-                <li key={h.id} className="flex flex-wrap items-baseline gap-2 text-[15px]">
+                <li key={h.id} className="flex flex-wrap items-baseline gap-2 text-sm">
                   <Link to={`/admin/animaux/${h.animalId}`} className="font-bold hover:underline">
                     {h.animalName}
                   </Link>
@@ -259,7 +259,7 @@ export function CollarPage() {
             <p className="m-0 text-ink-2">{t('adm.collars.noMessages')}</p>
           ) : (
             <table className="w-full min-w-[640px] border-collapse text-left text-sm whitespace-nowrap tabular-nums">
-              <thead className="text-[12px] text-muted uppercase">
+              <thead className="text-xs text-muted uppercase">
                 <tr>
                   <th className="py-1.5 pr-3 font-bold">{t('adm.collars.colTime')}</th>
                   <th className="py-1.5 pr-3 font-bold">{t('adm.collars.colTemp')}</th>
@@ -277,7 +277,7 @@ export function CollarPage() {
                     <td className="py-1.5 pr-3">{m.activity ?? '—'}</td>
                     <td className="py-1.5 pr-3">{m.batteryPct !== null ? `${m.batteryPct} %` : '—'}</td>
                     <td className="py-1.5 pr-3">{m.rssi !== null ? `${m.rssi} dBm` : '—'}</td>
-                    <td className="py-1.5 font-mono text-[12.5px]">
+                    <td className="py-1.5 font-mono text-xs">
                       {m.lat !== null && m.lng !== null ? `${m.lat.toFixed(5)}, ${m.lng.toFixed(5)}` : '—'}
                     </td>
                   </tr>

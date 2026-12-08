@@ -166,8 +166,8 @@ export function SubscriptionsPage() {
         <p className="card m-0 p-6 text-center text-ink-2">{t('adm.subs.empty')}</p>
       ) : (
         <div className="card overflow-x-auto">
-          <table className="w-full min-w-[900px] border-collapse text-left text-[15px]">
-            <thead className="border-b border-line text-[13px] text-muted uppercase">
+          <table className="w-full min-w-[900px] border-collapse text-left text-sm">
+            <thead className="border-b border-line text-xs text-muted uppercase">
               <tr>
                 <th className="px-4 py-3 font-bold">{t('adm.subs.col.farm')}</th>
                 <th className="px-4 py-3 text-right font-bold">{t('adm.subs.col.animals')}</th>
@@ -239,8 +239,8 @@ export function SubscriptionsPage() {
         <p className="card m-0 p-6 text-center text-ink-2">{t('adm.subs.noPayments')}</p>
       ) : (
         <div className="card overflow-x-auto">
-          <table className="w-full min-w-[760px] border-collapse text-left text-[15px]">
-            <thead className="border-b border-line text-[13px] text-muted uppercase">
+          <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+            <thead className="border-b border-line text-xs text-muted uppercase">
               <tr>
                 <th className="px-4 py-3 font-bold">{t('adm.subs.col.client')}</th>
                 <th className="px-4 py-3 text-right font-bold">{t('adm.subs.col.amount')}</th>

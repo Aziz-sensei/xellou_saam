@@ -21,11 +21,11 @@ export function OffersBanner() {
           to={`/eleveur/achats/${o.id}`}
           className="flex items-center gap-4 rounded-3xl border-2 border-gold bg-gold-soft p-4 md:p-5"
         >
-          <span className="grid size-14 flex-none place-items-center rounded-[18px] bg-surface text-gold">
+          <span className="grid size-14 flex-none place-items-center rounded-lg bg-surface text-gold">
             <Handshake className="size-8" aria-hidden />
           </span>
           <div className="min-w-0 flex-1">
-            <b className="block text-[19px] leading-snug">{t('sale.offerTitle', { seller: o.seller.fullName, name: o.animal.name })}</b>
+            <b className="block text-lg leading-snug">{t('sale.offerTitle', { seller: o.seller.fullName, name: o.animal.name })}</b>
             <span className="text-ink-2">{t('sale.offerDetail', { amount: formatFcfa(o.feeFcfa) })}</span>
           </div>
           <ChevronRight className="size-7 flex-none text-muted" aria-hidden />

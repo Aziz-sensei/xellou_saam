@@ -189,7 +189,7 @@ export function FarmMapPage() {
                 />
               </AdminField>
               <div className="grid gap-1.5">
-                <span className="text-[15px] font-bold">{t('adm.map.chooseShape')}</span>
+                <span className="text-sm font-bold">{t('adm.map.chooseShape')}</span>
                 <div className="flex gap-2" role="group">
                   {(['circle', 'polygon'] as const).map((s) => (
                     <button
@@ -209,7 +209,7 @@ export function FarmMapPage() {
               </div>
               {mode.shape === 'circle' ? (
                 <div className="grid gap-1.5">
-                  <span className="text-[15px] font-bold">{t('adm.map.radius')}</span>
+                  <span className="text-sm font-bold">{t('adm.map.radius')}</span>
                   <div className="flex flex-wrap gap-2">
                     {GEOFENCE_RULES.presetRadiiM.map((r) => (
                       <button

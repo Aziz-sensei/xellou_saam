@@ -16,9 +16,9 @@ const VARIANTS: Record<Variant, string> = {
 
 /** Tailles KISS : 52 px minimum, 64 px pour l'action principale (docs/05 règle 7). */
 const SIZES: Record<Size, string> = {
-  sm: 'min-h-11 rounded-xl px-3.5 text-[15.5px] [&_svg]:size-5',
-  md: 'min-h-[52px] rounded-[14px] px-5 text-[17px] [&_svg]:size-6',
-  xl: 'min-h-16 rounded-2xl px-6 text-[19px] [&_svg]:size-7',
+  sm: 'min-h-11 rounded-xl px-3.5 text-sm [&_svg]:size-5',
+  md: 'min-h-[52px] rounded-lg px-5 text-base [&_svg]:size-6',
+  xl: 'min-h-16 rounded-2xl px-6 text-lg [&_svg]:size-7',
 };
 
 interface StyleProps {

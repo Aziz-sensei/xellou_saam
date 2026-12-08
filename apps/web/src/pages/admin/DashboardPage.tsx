@@ -49,8 +49,8 @@ function Kpi({ icon: Icon, tone, value, label, sub }: { icon: LucideIcon; tone: 
         <Icon className="size-6" aria-hidden />
       </span>
       <div className="min-w-0">
-        <b className="block font-display text-[30px] leading-none font-semibold">{value}</b>
-        <span className="block text-[15px] font-bold">{label}</span>
+        <b className="block font-display text-3xl leading-none font-semibold">{value}</b>
+        <span className="block text-sm font-bold">{label}</span>
         <span className="block truncate text-sm text-muted">{sub}</span>
       </div>
     </div>
@@ -63,7 +63,7 @@ function Bars({ rows, color = 'bg-emerald' }: { rows: { key: string; label: Reac
   return (
     <ul className="grid gap-2.5">
       {rows.map((r) => (
-        <li key={r.key} className="grid grid-cols-[minmax(90px,140px)_1fr_auto] items-center gap-3 text-[15px]">
+        <li key={r.key} className="grid grid-cols-[minmax(90px,140px)_1fr_auto] items-center gap-3 text-sm">
           <span className="truncate">{r.label}</span>
           <span className="h-2.5 rounded-full bg-line-2">
             <span className={`block h-full rounded-full ${color}`} style={{ width: `${(r.v / max) * 100}%` }} />
@@ -121,7 +121,7 @@ export function DashboardPage() {
               <Link to={`/admin/alertes?id=${a.id}`} className="flex items-center gap-3 py-3 hover:bg-line-2/60">
                 <AlertIcon type={a.type} severity={a.severity} />
                 <span className="min-w-0 flex-1">
-                  <b className="block text-[15.5px]">{t(`adm.alerts.type.${a.type}`)}</b>
+                  <b className="block text-sm">{t(`adm.alerts.type.${a.type}`)}</b>
                   <span className="block truncate text-sm text-ink-2">
                     {[a.animal?.name, a.farm.name, a.farm.region].filter(Boolean).join(' · ')}
                   </span>
@@ -158,7 +158,7 @@ export function DashboardPage() {
         />
         <Kpi
           icon={Wallet}
-          tone="bg-gold-soft text-[#8A6216]"
+          tone="bg-gold-soft text-gold"
           value={formatFcfa(d.revenue.monthFcfa)}
           label={t('adm.dash.revenue')}
           sub={revDelta === null ? t('adm.dash.revenueSoon') : t('adm.dash.revenueDelta', { pct: `${revDelta > 0 ? '+' : ''}${String(revDelta).replace('.', ',')}` })}
@@ -167,7 +167,7 @@ export function DashboardPage() {
 
       <div className="mb-4 grid items-start gap-4 lg:grid-cols-[1.6fr_1fr]">
         <section className="card p-5">
-          <h2 className="mb-3 text-[16px] font-bold">
+          <h2 className="mb-3 text-base font-bold">
             {t('adm.dash.equipped')} <span className="font-normal text-muted">· {t('adm.dash.last12')}</span>
           </h2>
           <LineChart
@@ -183,7 +183,7 @@ export function DashboardPage() {
           />
         </section>
         <section className="card p-5">
-          <h2 className="mb-1 text-[16px] font-bold">{t('adm.dash.subscriptions')}</h2>
+          <h2 className="mb-1 text-base font-bold">{t('adm.dash.subscriptions')}</h2>
           <p className="mb-4 text-sm text-muted">
             {subsTotal ? t('adm.dash.upToDate', { pct: upToDate }) : t('adm.dash.subscriptionsSoon')}
           </p>
@@ -207,7 +207,7 @@ export function DashboardPage() {
 
       <div className="grid items-start gap-4 lg:grid-cols-2">
         <section className="card p-5">
-          <h2 className="mb-4 text-[16px] font-bold">{t('adm.dash.regions')}</h2>
+          <h2 className="mb-4 text-base font-bold">{t('adm.dash.regions')}</h2>
           {d.regions.length ? (
             <Bars rows={d.regions.map((r) => ({ key: r.region, label: r.region, v: r.animals }))} />
           ) : (
@@ -216,7 +216,7 @@ export function DashboardPage() {
         </section>
         <section className="card p-5">
           <div className="mb-2 flex items-center">
-            <h2 className="text-[16px] font-bold">{t('adm.dash.collars')}</h2>
+            <h2 className="text-base font-bold">{t('adm.dash.collars')}</h2>
             <Link to="/admin/colliers" className={buttonClass({ size: 'sm', className: 'ml-auto' })}>
               {t('adm.dash.see')}
               <ChevronRight aria-hidden />

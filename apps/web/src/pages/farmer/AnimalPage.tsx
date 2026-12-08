@@ -44,11 +44,11 @@ import { ageText, alertText, errorMessage, type AnimalDetail } from '../../lib/h
 function Row({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }) {
   return (
     <div className="flex items-center gap-3.5 p-4">
-      <span className="grid size-11 flex-none place-items-center rounded-[13px] bg-sage text-forest">
+      <span className="grid size-11 flex-none place-items-center rounded-lg bg-sage text-forest">
         <Icon className="size-[22px]" aria-hidden />
       </span>
       <div className="min-w-0">
-        <span className="block text-[15px] text-muted">{label}</span>
+        <span className="block text-sm text-muted">{label}</span>
         <b className="block truncate text-lg">{value}</b>
       </div>
     </div>
@@ -170,7 +170,7 @@ export function AnimalPage() {
           )}
         </div>
         <div className="grid gap-2 text-center md:text-left">
-          <h2 className="font-display text-[34px] leading-tight font-semibold">{a.name}</h2>
+          <h2 className="font-display text-3xl leading-tight font-semibold">{a.name}</h2>
           <p className="m-0 text-lg text-ink-2">
             {[t(`species.${a.species}`), a.breed, t(`sex.${a.sex}`), age]
               .filter(Boolean)
@@ -193,7 +193,7 @@ export function AnimalPage() {
               return (
                 <div
                   key={al.id}
-                  className={`grid gap-4 rounded-[20px] border-2 bg-surface p-4 md:grid-cols-[1fr_auto] md:items-center ${
+                  className={`grid gap-4 rounded-lg border-2 bg-surface p-4 md:grid-cols-[1fr_auto] md:items-center ${
                     urgent ? 'border-alert-line' : 'border-line'
                   }`}
                 >
@@ -229,7 +229,7 @@ export function AnimalPage() {
           <div className="card grid gap-4 p-4 md:p-5">
             <div className="flex flex-wrap items-center gap-3">
               <span
-                className={`grid size-11 flex-none place-items-center rounded-[13px] ${
+                className={`grid size-11 flex-none place-items-center rounded-lg ${
                   isAway(a.place) ? 'bg-alert-soft text-alert' : 'bg-sage text-forest'
                 }`}
               >

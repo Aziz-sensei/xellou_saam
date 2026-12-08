@@ -40,12 +40,12 @@ function Tile({
 }) {
   return (
     <Link to={to} className="card flex items-center gap-4 p-4 md:p-5">
-      <span className={`grid size-[60px] flex-none place-items-center rounded-[18px] ${tone}`}>
+      <span className={`grid size-[60px] flex-none place-items-center rounded-lg ${tone}`}>
         <Icon className="size-8" aria-hidden />
       </span>
       <div>
-        <b className="block font-display text-[34px] leading-none font-semibold">{value}</b>
-        <span className="text-[17px] font-bold text-ink-2">{label}</span>
+        <b className="block font-display text-3xl leading-none font-semibold">{value}</b>
+        <span className="text-base font-bold text-ink-2">{label}</span>
       </div>
     </Link>
   );
@@ -121,7 +121,7 @@ export function HomePage() {
               : 'bg-[linear-gradient(120deg,#0E3B2E,#1C6A4E)]'
           }`}
         >
-          <span className="grid size-[60px] flex-none place-items-center rounded-[22px] bg-white/15 md:size-[76px]">
+          <span className="grid size-[60px] flex-none place-items-center rounded-lg bg-white/15 md:size-[76px]">
             {todo.length ? (
               <Siren className="size-10" aria-hidden />
             ) : (
@@ -129,7 +129,7 @@ export function HomePage() {
             )}
           </span>
           <div>
-            <h2 className="font-display text-2xl leading-tight font-semibold md:text-[30px]">
+            <h2 className="font-display text-2xl leading-tight font-semibold md:text-3xl">
               {headline}
             </h2>
             <p className="mt-1.5 text-lg opacity-90">{others}</p>
@@ -158,7 +158,7 @@ export function HomePage() {
             {todo.map(({ a, title, detail, action }) => (
               <div
                 key={a.id}
-                className="grid grid-cols-[auto_1fr] items-center gap-4 rounded-[20px] border-2 border-alert-line bg-surface p-4 shadow-[var(--shadow-card)] md:grid-cols-[auto_1fr_auto]"
+                className="grid grid-cols-[auto_1fr] items-center gap-4 rounded-lg border-2 border-alert-line bg-surface p-4 md:grid-cols-[auto_1fr_auto]"
               >
                 <Link to={`/eleveur/betes/${a.id}`} aria-label={a.name}>
                   <AnimalPhoto
@@ -171,7 +171,7 @@ export function HomePage() {
                   />
                 </Link>
                 <div>
-                  <h3 className="text-[21px] font-bold">{title}</h3>
+                  <h3 className="text-lg font-bold">{title}</h3>
                   <p className="mt-0.5 text-ink-2">{detail}</p>
                 </div>
                 <div className="col-span-2 flex md:col-span-1">
@@ -219,7 +219,7 @@ export function HomePage() {
             <Tile
               to="/eleveur/payer"
               icon={CalendarCheck}
-              tone="bg-gold-soft text-[#8A6216]"
+              tone="bg-gold-soft text-gold"
               value={days === null ? '—' : t('home.paidDays', { count: days })}
               label={days === null ? t('home.noSubscription') : t('home.paid')}
             />

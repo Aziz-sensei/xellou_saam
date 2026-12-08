@@ -239,7 +239,7 @@ function SettingRow<K extends SettingKey>({
             onChange={(e) => onChange((e.target.value === '' ? Number.NaN : Number(e.target.value)) as Settings[K])}
           />
           <span className="text-ink-2">{meta.unit}</span>
-          <span className="text-[13px] text-muted">
+          <span className="text-xs text-muted">
             {t('adm.settings.bounds', { min: meta.min, max: meta.max })}
           </span>
         </div>
@@ -247,7 +247,7 @@ function SettingRow<K extends SettingKey>({
         <DaysEditor id={id} days={value as number[]} disabled={disabled} min={meta.min} max={meta.max} maxItems={meta.maxItems} onChange={(d) => onChange(d as Settings[K])} />
       )}
       {error && <span className="text-sm font-bold text-alert">{error}</span>}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
         <span>
           {t('adm.settings.spec', { value: defText, ref: meta.ref })}
         </span>
@@ -302,7 +302,7 @@ function DaysEditor({ id, days, disabled, min, max, maxItems, onChange }: { id: 
             <Plus aria-hidden />
             {t('adm.settings.addDay')}
           </Button>
-          <span id={`${id}-hint`} className="text-[13px] text-muted">
+          <span id={`${id}-hint`} className="text-xs text-muted">
             {t('adm.settings.daysHint')}
           </span>
         </div>
@@ -357,8 +357,8 @@ function TeamTab({ manager, selfId }: { manager: boolean; selfId: string }) {
         users.loading ? <Skeleton rows={4} /> : <LoadError error={users.error} onRetry={users.reload} />
       ) : (
         <div className="card overflow-x-auto">
-          <table className="w-full min-w-[860px] border-collapse text-left text-[15px]">
-            <thead className="border-b border-line text-[13px] text-muted uppercase">
+          <table className="w-full min-w-[860px] border-collapse text-left text-sm">
+            <thead className="border-b border-line text-xs text-muted uppercase">
               <tr>
                 <th className="px-4 py-3 font-bold">{t('adm.team.col.person')}</th>
                 <th className="px-4 py-3 font-bold">{t('adm.team.col.role')}</th>
@@ -441,8 +441,8 @@ function TeamTab({ manager, selfId }: { manager: boolean; selfId: string }) {
 
       <h2 className="section-title">{t('adm.team.matrix')}</h2>
       <div className="card overflow-x-auto">
-        <table className="w-full min-w-[720px] border-collapse text-left text-[15px]">
-          <thead className="border-b border-line text-[13px] text-muted uppercase">
+        <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+          <thead className="border-b border-line text-xs text-muted uppercase">
             <tr>
               <th className="px-4 py-3 font-bold">{t('adm.team.col.permission')}</th>
               {STAFF_ROLES.map((r) => (
@@ -509,7 +509,7 @@ function LanguagesTab() {
                 <div className="h-full rounded-full bg-emerald" style={{ width: `${pct}%` }} />
               </div>
               <div className="mt-1.5 text-sm text-ink-2 tabular-nums">{t('adm.langs.progress', { done, total, pct })}</div>
-              {!ready && <p className="mt-2 mb-0 text-[13px] text-muted">{t('adm.langs.fallback')}</p>}
+              {!ready && <p className="mt-2 mb-0 text-xs text-muted">{t('adm.langs.fallback')}</p>}
             </div>
           );
         })}
@@ -673,8 +673,8 @@ function AuditTab() {
         <p className="card m-0 p-6 text-center text-ink-2">{t('adm.audit.empty')}</p>
       ) : (
         <div className="card overflow-x-auto">
-          <table className="w-full min-w-[860px] border-collapse text-left text-[15px]">
-            <thead className="border-b border-line text-[13px] text-muted uppercase">
+          <table className="w-full min-w-[860px] border-collapse text-left text-sm">
+            <thead className="border-b border-line text-xs text-muted uppercase">
               <tr>
                 <th className="px-4 py-3 font-bold">{t('adm.reports.col.date')}</th>
                 <th className="px-4 py-3 font-bold">{t('adm.audit.actor')}</th>
@@ -700,7 +700,7 @@ function AuditTab() {
                     <b>{label(`adm.audit.actions.${a.action.replace(/\./g, '_')}`, a.action)}</b>
                     <div className="text-muted">
                       {label(`adm.audit.entities.${a.entity}`, a.entity)}
-                      {a.entityId && <span className="font-mono text-[13px]"> · {a.entityId.slice(0, 8)}</span>}
+                      {a.entityId && <span className="font-mono text-xs"> · {a.entityId.slice(0, 8)}</span>}
                     </div>
                   </td>
                   <td className="max-w-[28rem] px-4 py-2.5">
@@ -745,7 +745,7 @@ function AuditData({ data }: { data: unknown }) {
   const show = (v: unknown) => (Array.isArray(v) ? v.join(', ') : typeof v === 'object' && v !== null ? JSON.stringify(v) : String(v));
   const entries = Object.entries(data as Record<string, unknown>).slice(0, 6);
   return (
-    <ul className="m-0 grid list-none gap-0.5 p-0 text-[13.5px]">
+    <ul className="m-0 grid list-none gap-0.5 p-0 text-xs">
       {entries.map(([k, v]) => {
         const change = v && typeof v === 'object' && 'from' in v && 'to' in v ? (v as { from: unknown; to: unknown }) : null;
         return (

@@ -20,17 +20,17 @@ export function LanguagePage() {
   const pending = !TRANSLATED.includes(i18n.language as LanguageCode);
 
   return (
-    <div className="grid min-h-dvh place-items-center bg-[radial-gradient(ellipse_at_top,#E5EEE7,var(--color-canvas)_60%)] px-[18px] py-7 text-[17px]">
+    <div className="grid min-h-dvh place-items-center bg-[radial-gradient(ellipse_at_top,#E5EEE7,var(--color-canvas)_60%)] px-[18px] py-7 text-base">
       <div className="grid w-full max-w-[640px] gap-3.5 text-center">
         <span className="mx-auto">
           <Logo size={64} />
         </span>
-        <h1 className="font-display text-[32px] font-semibold">{t('language.title')}</h1>
+        <h1 className="font-display text-3xl font-semibold">{t('language.title')}</h1>
         <p className="mb-1.5 text-ink-2">{t('language.hint')}</p>
         {LANGUAGES.map((l) => (
           <div
             key={l.code}
-            className={`flex min-h-[84px] items-center gap-4 rounded-[22px] border-2 bg-surface px-[22px] shadow-[var(--shadow-card)] ${
+            className={`flex min-h-[84px] items-center gap-4 rounded-lg border-2 bg-surface px-[22px] ${
               i18n.language === l.code ? 'border-emerald' : 'border-line hover:border-emerald'
             }`}
           >
@@ -43,7 +43,7 @@ export function LanguagePage() {
               }}
             >
               {l.name}
-              <small className="block text-[15px] font-normal text-muted">{SUBTITLE[l.code]}</small>
+              <small className="block text-sm font-normal text-muted">{SUBTITLE[l.code]}</small>
             </button>
             <button
               type="button"
@@ -56,7 +56,7 @@ export function LanguagePage() {
           </div>
         ))}
         {pending && (
-          <div className="flex items-start gap-3 rounded-2xl bg-gold-soft p-4 text-left text-[15.5px] text-[#6B4A0E]">
+          <div className="flex items-start gap-3 rounded-2xl bg-gold-soft p-4 text-left text-sm text-gold">
             <Info className="size-[22px] flex-none" aria-hidden />
             {t('language.pending')}
           </div>
