@@ -124,7 +124,14 @@ export class MapController {
     if (!a || !(await this.access.canAccessFarm(user, a.farmId))) {
       throw new NotFoundException({ message: 'Bête introuvable.', code: 'animal_not_found' });
     }
-    return { hours: q.hours, points: await this.geo.track(id, q.hours) };
+    const sold = isStaffRole(user.role)
+      ? null
+      : await this.prisma.ownershipTransfer.findFirst({
+          where: { animalId: id, status: 'completed', toFarmId: a.farmId },
+          orderBy: { completedAt: 'desc' },
+          select: { completedAt: true },
+        });
+    return { hours: q.hours, points: await this.geo.track(id, q.hours, sold?.completedAt ?? null) };
   }
 
   @Post('farms/:id/zones')

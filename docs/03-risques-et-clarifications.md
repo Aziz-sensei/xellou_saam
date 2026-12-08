@@ -154,6 +154,10 @@ Le Sénégal est généralement rattaché au plan **EU863‑870** dans les param
 Un éleveur avec 12 animaux paie‑t‑il 1 800 FCFA pour les 12, ou par tranches (3 × 3 500 + 7 × 2 500 + 2 × 1 800) ? Le « −28 % » calculé correspond au palier appliqué à tous ; à confirmer. Les maquettes affichent la lecture « palier unique ».
 **Tranché le 07/12/2026** : palier unique appliqué à toutes les bêtes.
 
+### R‑25 🟡 ③ Transfert de propriété du passeport (RG‑13)
+Le cahier des charges ne dit qu'une ligne : « transfert de propriété du passeport via Mobile Money ». Qui paie quoi, à qui, et que devient le collier ?
+**Tranché le 07/12/2026** : le vendeur propose la vente au numéro de l'acheteur ; l'acheteur accepte en payant des **frais de transfert de 500 FCFA** à Xellou Sam (Wave / Orange Money, réglables dans Paramètres) ; la bête change de propriétaire au paiement. Le prix de la bête se règle hors plateforme (pas de séquestre). **Le collier suit la bête** (facturé à l'acheteur, zones de la nouvelle ferme). Passeport PDF généré par le serveur, avec un code QR vers une page publique de vérification. Détails et valeurs proposées : docs/06 « Ajouts du lot 11 ».
+
 ---
 
 ## 3. Questions à trancher en priorité (avant la phase de développement)

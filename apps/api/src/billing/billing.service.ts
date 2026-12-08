@@ -42,7 +42,11 @@ const PAYMENT_SELECT = {
   confirmedAt: true,
   refundedAt: true,
   farmId: true,
+  transferId: true,
 } as const;
+
+/** Appelé quand les frais d'un transfert de propriété sont payés (RG‑13, TransfersService). */
+export type TransferPaidHandler = (transferId: string, paymentId: string, now: Date) => Promise<void>;
 
 const NOT_FOUND = () => new NotFoundException({ message: 'Paiement introuvable.', code: 'payment_not_found' });
 const FARM_NOT_FOUND = () => new NotFoundException({ message: 'Exploitation introuvable.', code: 'farm_not_found' });
@@ -61,6 +65,7 @@ const EQUIPPED = { lifeStatus: 'active', assignments: { some: { endedAt: null } 
 export class BillingService {
   private readonly log = new Logger('Abonnements');
   private readonly payLink: string;
+  private onTransferPaid: TransferPaidHandler | null = null;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -72,6 +77,11 @@ export class BillingService {
     config: ConfigService<Env, true>,
   ) {
     this.payLink = `${config.get('PUBLIC_WEB_URL', { infer: true }).replace(/\/$/, '')}/eleveur/payer`;
+  }
+
+  /** Branché par TransfersService (évite une dépendance circulaire). */
+  setTransferHandler(fn: TransferPaidHandler) {
+    this.onTransferPaid = fn;
   }
 
   get sandbox() {
@@ -93,7 +103,8 @@ export class BillingService {
     const [equipped, payments] = await Promise.all([
       this.equipped(farmId),
       this.prisma.payment.findMany({
-        where: { farmId },
+        // Les frais de transfert (RG‑13) ne sont pas des paiements d'abonnement.
+        where: { farmId, transferId: null },
         orderBy: { createdAt: 'desc' },
         take: 12,
         select: PAYMENT_SELECT,
@@ -129,6 +140,7 @@ export class BillingService {
     const recent = await this.prisma.payment.findFirst({
       where: {
         farmId,
+        transferId: null,
         provider,
         status: 'pending',
         amountFcfa: quote.amountFcfa,
@@ -163,6 +175,64 @@ export class BillingService {
     });
     const saved = await this.prisma.payment.update({ where: { id: p.id }, data: { externalRef }, select: PAYMENT_SELECT });
     return this.out(saved);
+  }
+
+  /**
+   * Demande de paiement des frais d'un transfert (RG‑13), au nom de l'acheteur et sur sa ferme.
+   * Idempotente comme un paiement d'abonnement. Les contrôles métier sont faits par TransfersService.
+   */
+  async transferCheckout(
+    user: AuthUser,
+    t: { transferId: string; farmId: string; amountFcfa: number },
+    provider: MobileMoney,
+    idempotencyKey?: string,
+    now = new Date(),
+  ) {
+    if (idempotencyKey) {
+      const same = await this.prisma.payment.findUnique({ where: { idempotencyKey }, select: PAYMENT_SELECT });
+      if (same && same.transferId === t.transferId) return this.out(same);
+    }
+    const recent = await this.prisma.payment.findFirst({
+      where: {
+        transferId: t.transferId,
+        provider,
+        status: 'pending',
+        createdAt: { gte: new Date(now.getTime() - PENDING_REUSE_MS) },
+      },
+      orderBy: { createdAt: 'desc' },
+      select: PAYMENT_SELECT,
+    });
+    if (recent) return this.out(recent);
+    const payer = await this.prisma.user.findUnique({ where: { id: user.id }, select: { phone: true } });
+    const p = await this.prisma.payment.create({
+      data: {
+        farmId: t.farmId,
+        userId: user.id,
+        transferId: t.transferId,
+        provider,
+        amountFcfa: t.amountFcfa,
+        payerPhone: payer?.phone ?? null,
+        idempotencyKey: idempotencyKey ?? null,
+      },
+      select: { id: true },
+    });
+    const { externalRef } = await this.gateway.createCheckout({
+      id: p.id,
+      provider,
+      amountFcfa: t.amountFcfa,
+      payerPhone: payer?.phone ?? null,
+    });
+    const saved = await this.prisma.payment.update({ where: { id: p.id }, data: { externalRef }, select: PAYMENT_SELECT });
+    return this.out(saved);
+  }
+
+  /** Paiement de frais de transfert en attente, récent (pour ne pas annuler une vente en plein paiement). */
+  hasPendingTransferPayment(transferId: string, now = new Date()) {
+    return this.prisma.payment
+      .count({
+        where: { transferId, status: 'pending', createdAt: { gte: new Date(now.getTime() - PENDING_REUSE_MS) } },
+      })
+      .then((n) => n > 0);
   }
 
   async payment(user: AuthUser, id: string) {
@@ -208,8 +278,24 @@ export class BillingService {
         data: { status: 'failed', failureReason: reason },
       });
       if (ev.status === 'confirmed') this.log.warn(`Paiement ${p.id} : montant ${ev.amountFcfa} ≠ ${p.amountFcfa}`);
-      await this.publish(farmId, { paymentId: p.id, status: 'failed' });
+      await this.publish(farmId, { paymentId: p.id, status: 'failed', transferId: p.transferId });
       return { id: p.id, status: 'failed' as PaymentStatus, duplicate: false };
+    }
+
+    if (p.transferId) {
+      // Frais de transfert (RG‑13) : aucun jour d'abonnement ; le passeport change de propriétaire.
+      const claimed = await this.prisma.payment.updateMany({
+        where: { id: p.id, status: 'pending' },
+        data: { status: 'confirmed', confirmedAt: now },
+      });
+      if (claimed.count !== 1) return { id: p.id, status: 'confirmed' as PaymentStatus, duplicate: true };
+      if (this.onTransferPaid) {
+        await this.onTransferPaid(p.transferId, p.id, now).catch((e: unknown) => this.log.error(e));
+      } else {
+        this.log.error(`Paiement ${p.id} : aucun gestionnaire de transfert branché`);
+      }
+      await this.publish(farmId, { paymentId: p.id, status: 'confirmed', transferId: p.transferId });
+      return { id: p.id, status: 'confirmed' as PaymentStatus, duplicate: false };
     }
 
     const days = p.days ?? 30;
@@ -466,6 +552,7 @@ export class BillingService {
       select: { ...PAYMENT_SELECT, subscriptionId: true, ledgerEntry: { select: { deltaDays: true } } },
     });
     if (!p) throw NOT_FOUND();
+    if (p.transferId && p.status === 'confirmed') return this.refundTransferFee(actor, p, note, now);
     if (p.status !== 'confirmed' || !p.subscriptionId || !p.farmId) {
       throw new ConflictException({ message: 'Seul un paiement confirmé peut être remboursé.', code: 'payment_not_refundable' });
     }
@@ -497,6 +584,44 @@ export class BillingService {
     return this.out(out);
   }
 
+  /**
+   * Frais de transfert (RG‑13) : remboursables seulement si la bête n'a pas changé de propriétaire
+   * grâce à ce paiement (vente annulée pendant la validation, par exemple).
+   */
+  private async refundTransferFee(
+    actor: AuthUser,
+    p: { id: string; transferId: string | null; amountFcfa: number; farmId: string | null },
+    note: string,
+    now: Date,
+  ) {
+    const used = await this.prisma.ownershipTransfer.count({ where: { paymentId: p.id, status: 'completed' } });
+    if (used) {
+      throw new ConflictException({
+        message: 'Ces frais ont servi au changement de propriétaire : ils ne sont pas remboursables.',
+        code: 'payment_not_refundable',
+      });
+    }
+    const claimed = await this.prisma.payment.updateMany({
+      where: { id: p.id, status: 'confirmed' },
+      data: { status: 'refunded', refundedAt: now },
+    });
+    if (claimed.count !== 1) {
+      throw new ConflictException({ message: 'Seul un paiement confirmé peut être remboursé.', code: 'payment_not_refundable' });
+    }
+    await this.prisma.auditLog.create({
+      data: {
+        actorId: actor.id,
+        action: 'payment.refunded',
+        entity: 'transfer',
+        entityId: p.transferId,
+        data: { paymentId: p.id, amountFcfa: p.amountFcfa, note },
+      },
+    });
+    if (p.farmId) await this.publish(p.farmId, { paymentId: p.id, status: 'refunded' });
+    const out = await this.prisma.payment.findUniqueOrThrow({ where: { id: p.id }, select: PAYMENT_SELECT });
+    return this.out(out);
+  }
+
   // ───────────── outils ─────────────
 
   private out(p: Prisma.PaymentGetPayload<{ select: typeof PAYMENT_SELECT }>) {
@@ -511,6 +636,8 @@ export class BillingService {
       createdAt: p.createdAt,
       confirmedAt: p.confirmedAt,
       refundedAt: p.refundedAt,
+      /** Frais de transfert de propriété (RG‑13) plutôt qu'un mois d'abonnement. */
+      transferId: p.transferId,
     };
   }
 

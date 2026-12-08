@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Headset, Home, Languages, LogOut, Phone } from 'lucide-react';
+import { Handshake, Headset, Home, Languages, LogOut, Phone } from 'lucide-react';
 import { formatSenegalPhone } from '@xellou/shared';
 import { FarmerPage } from '../../layouts/FarmerLayout';
 import { Button, ButtonLink, buttonClass } from '../../components/Button';
@@ -56,6 +56,10 @@ export function AccountPage() {
             </div>
           ))}
         </div>
+        <ButtonLink to="/eleveur/achats" size="xl" full>
+          <Handshake aria-hidden />
+          {t('sale.purchasesTitle')}
+        </ButtonLink>
         <ButtonLink to="/langue" size="xl" full>
           <Languages aria-hidden />
           {t('nav.language')}

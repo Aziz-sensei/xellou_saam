@@ -15,6 +15,8 @@ export interface Payment {
   createdAt: string;
   confirmedAt: string | null;
   refundedAt: string | null;
+  /** Frais de transfert de propriété (RG‑13) plutôt qu'un mois d'abonnement. */
+  transferId?: string | null;
 }
 
 export interface BillingSummary {

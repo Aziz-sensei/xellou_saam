@@ -15,6 +15,8 @@ export interface FinanceReport {
     pendingCount: number;
     successRatePct: number | null;
     mrrFcfa: number;
+    /** Dont frais de transfert de propriété (RG‑13). */
+    transferFeesFcfa: number;
     subscriptions: Record<'active' | 'overdue' | 'degraded' | 'suspended' | 'none', number>;
   };
   byProvider: Record<Provider, { count: number; fcfa: number }>;
@@ -29,6 +31,7 @@ export interface FinanceReport {
     confirmedAt: string | null;
     farmName: string | null;
     ownerName: string | null;
+    transferId: string | null;
   }[];
   totalPayments: number;
 }

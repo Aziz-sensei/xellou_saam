@@ -33,6 +33,8 @@ import { SubscriptionsPage } from '../pages/admin/SubscriptionsPage';
 import { ReportsPage } from '../pages/admin/ReportsPage';
 import { SettingsPage } from '../pages/admin/SettingsPage';
 import { EnvBanner } from '../components/EnvBanner';
+import { VerifyPage } from '../pages/VerifyPage';
+import { PurchasePage, PurchasesPage } from '../pages/farmer/PurchasePage';
 import { RedirectIfSignedIn, RequireBreeder, RequireStaff } from '../auth/guards';
 
 export function App() {
@@ -47,6 +49,8 @@ export function App() {
             element={<Navigate to={hasChosenLanguage() ? '/eleveur' : '/langue'} replace />}
           />
           <Route path="langue" element={<LanguagePage />} />
+          <Route path="verifier" element={<VerifyPage />} />
+          <Route path="verifier/:code" element={<VerifyPage />} />
           <Route
             path="connexion"
             element={
@@ -82,6 +86,8 @@ export function App() {
             <Route path="veterinaire" element={<VetPage />} />
             <Route path="alertes/:id" element={<AlertPage />} />
             <Route path="payer" element={<PayPage />} />
+            <Route path="achats" element={<PurchasesPage />} />
+            <Route path="achats/:id" element={<PurchasePage />} />
           </Route>
           <Route
             path="admin"

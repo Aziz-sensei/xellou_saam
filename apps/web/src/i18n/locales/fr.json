@@ -363,7 +363,17 @@
     "payment_not_refundable": "Seul un paiement confirmé peut être remboursé.",
     "no_subscription": "Aucun abonnement : impossible de retirer des jours.",
     "owner_inactive": "L’éleveur n’a pas de compte actif.",
-    "plan_reduced": "En pause tant que l’abonnement n’est pas payé."
+    "plan_reduced": "En pause tant que l’abonnement n’est pas payé.",
+    "invalid_phone": "Numéro de mobile invalide : 9 chiffres, par exemple 78 000 00 02.",
+    "buyer_not_found": "Aucun éleveur Xellou Sam avec ce numéro. L’acheteur doit d’abord être inscrit.",
+    "buyer_is_seller": "C’est votre propre numéro.",
+    "transfer_already_pending": "Une vente est déjà en cours pour cette bête.",
+    "transfer_closed": "Cette vente est close : payée, annulée, refusée ou expirée.",
+    "transfer_payment_pending": "Un paiement est en cours de validation : attendez quelques minutes.",
+    "transfer_not_found": "Vente introuvable.",
+    "invalid_farm": "Choisissez une de vos exploitations.",
+    "same_farm": "La bête est déjà dans cette exploitation.",
+    "passport_not_found": "Aucun passeport Xellou Sam ne porte ce code."
   },
   "common": {
     "retry": "Réessayer",
@@ -844,7 +854,8 @@
         "collar": "Collier",
         "battery": "Batterie",
         "lastSeen": "Dernier signal",
-        "issues": "Problèmes"
+        "issues": "Problèmes",
+        "object": "Objet"
       },
       "payStatus": {
         "pending": "En attente",
@@ -870,7 +881,8 @@
         },
         "byProvider": "Par moyen de paiement",
         "subs": "Abonnements aujourd’hui",
-        "table": "Paiements de la période"
+        "table": "Paiements de la période",
+        "transferFees": "dont frais de transfert : {{amount}}"
       },
       "health": {
         "alerts": "Alertes levées",
@@ -911,6 +923,10 @@
         "ok": "Tout va bien",
         "note": "État des colliers : aujourd’hui. Commandes : sur {{period}}.",
         "ackCount": "{{ack}} sur {{total}}"
+      },
+      "object": {
+        "subscription": "Abonnement",
+        "transfer": "Frais de transfert"
       }
     },
     "settings": {
@@ -941,7 +957,8 @@
         "lowBatteryPct": "Batterie faible sous",
         "degradedAfterDaysPastDue": "Mode réduit après",
         "suspendedAfterDaysPastDue": "Ligne coupée après",
-        "reminderDaysLeft": "Rappels de paiement"
+        "reminderDaysLeft": "Rappels de paiement",
+        "transferFeeFcfa": "Frais de transfert"
       },
       "help": {
         "feverTempC": "Température du collier au‑dessus de laquelle la bête a de la fièvre.",
@@ -951,7 +968,8 @@
         "lowBatteryPct": "Niveau sous lequel le collier est signalé « batterie faible » (flotte, alertes, tableau de bord).",
         "degradedAfterDaysPastDue": "Jours de retard après l’échéance. Alertes graves et position gardées ; courbes et rappels de soins en pause.",
         "suspendedAfterDaysPastDue": "Jours de retard avant de suspendre la ligne des colliers. Doit venir après le mode réduit.",
-        "reminderDaysLeft": "SMS et message envoyés ces jours‑là : J‑5 = 5 jours avant l’échéance, J+3 = 3 jours après."
+        "reminderDaysLeft": "SMS et message envoyés ces jours‑là : J‑5 = 5 jours avant l’échéance, J+3 = 3 jours après.",
+        "transferFeeFcfa": "Payés par l’acheteur quand une bête change de propriétaire (RG‑13)."
       },
       "bounds": "entre {{min}} et {{max}}",
       "spec": "Cahier des charges : {{value}} ({{ref}})",
@@ -1069,7 +1087,8 @@
         "breeder": "Éleveur",
         "alert": "Alerte",
         "zone": "Zone",
-        "system": "Système"
+        "system": "Système",
+        "transfer": "Vente"
       },
       "actions": {
         "settings_updated": "Réglages modifiés",
@@ -1104,7 +1123,12 @@
         "vet_created": "Vétérinaire ajouté",
         "seed": "Données de démonstration",
         "user_created_cli": "Compte créé (serveur)",
-        "user_password_reset_cli": "Mot de passe réinitialisé (serveur)"
+        "user_password_reset_cli": "Mot de passe réinitialisé (serveur)",
+        "transfer_proposed": "Vente proposée",
+        "transfer_cancelled": "Vente annulée",
+        "transfer_declined": "Vente refusée",
+        "animal_transferred": "Bête vendue (changement de propriétaire)",
+        "animal_passport_exported": "Passeport téléchargé (PDF)"
       }
     }
   },
@@ -1235,6 +1259,11 @@
       "degradedDetail": "Abonnement non payé. Les alertes graves et la position continuent.",
       "suspended": "Colliers coupés",
       "suspendedDetail": "Abonnement non payé. Payez pour tout relancer."
+    },
+    "transfer": {
+      "cancelled": "Vente de {{name}} annulée",
+      "declined": "Vente de {{name}} refusée",
+      "closedDetail": "Rien n’a changé : la bête reste chez son propriétaire."
     }
   },
   "urgent": {
@@ -1344,5 +1373,76 @@
     "bannerSuspended": "Plus aucune alerte n’arrive. Payez : tout redémarre tout de suite.",
     "chartsPaused": "Les courbes sont en pause tant que l’abonnement n’est pas payé."
   },
-  "envBanner": "Démonstration : aucun SMS et aucun paiement ne sont réels."
+  "envBanner": "Démonstration : aucun SMS et aucun paiement ne sont réels.",
+  "sale": {
+    "passportTitle": "Passeport et propriétaires",
+    "code": "N° du passeport",
+    "download": "Télécharger le passeport (PDF)",
+    "downloading": "Préparation du PDF…",
+    "sell": "Vendre {{name}}",
+    "buyerPhone": "Numéro de l’acheteur",
+    "howItWorks": "L’acheteur reçoit un SMS. Quand il accepte et paie {{amount}} de frais, la bête et son collier passent dans son troupeau. Le prix de la bête se règle entre vous.",
+    "confirm": "Envoyer la proposition",
+    "sending": "Envoi…",
+    "back": "Annuler",
+    "sent": "Proposition envoyée. L’acheteur a reçu un SMS.",
+    "pendingTitle": "Vente en cours à {{name}}",
+    "pendingDetail": "{{phone}} · il doit payer {{amount}} de frais avant le {{date}}.",
+    "cancel": "Annuler la vente",
+    "purchasesTitle": "Mes ventes et achats",
+    "purchaseTitle": "Achat d’une bête",
+    "none": "Aucune vente ni achat.",
+    "noneHint": "Pour vendre une bête, ouvrez sa fiche : bouton « Vendre ».",
+    "historyTitle": "Historique",
+    "offerTitle": "{{seller}} vous vend {{name}}",
+    "offerDetail": "Acceptez en payant {{amount}} de frais",
+    "boughtRow": "{{name}}, acheté à {{seller}}",
+    "soldRow": "{{name}}, vendu à {{buyer}}",
+    "from": "Vendu par {{seller}} · {{region}}",
+    "to": "Proposé à {{buyer}}",
+    "acceptTitle": "Accepter et payer les frais",
+    "feeHint": "Frais de transfert Xellou Sam. Le prix de la bête se règle avec le vendeur.",
+    "whichFarm": "Dans quelle exploitation ?",
+    "expires": "Proposition valable jusqu’au {{date}}.",
+    "refuse": "Refuser",
+    "refuseConfirm": "Refuser {{name}} ?",
+    "refuseYes": "Oui, refuser",
+    "refuseNo": "Non, revenir",
+    "doneBuyer": "{{name}} est à vous",
+    "doneSeller": "{{name}} a changé de propriétaire",
+    "doneBuyerHint": "La bête et son collier sont dans votre troupeau.",
+    "seeAnimal": "Voir la bête",
+    "saySay": "Pour la recevoir, payez {{amount}} avec Wave ou Orange Money.",
+    "status": {
+      "pending": "En attente",
+      "completed": "Fait",
+      "cancelled": "Annulée",
+      "declined": "Refusée",
+      "expired": "Expirée"
+    },
+    "closed": {
+      "cancelled": "Le vendeur a annulé cette vente.",
+      "declined": "Cette vente a été refusée.",
+      "expired": "Cette proposition a expiré : rien n’a été payé."
+    }
+  },
+  "verify": {
+    "title": "Vérifier un passeport",
+    "ok": "Passeport authentique",
+    "stolen": "VOLÉ",
+    "stolen_female": "VOLÉE",
+    "stolenHint": "Cette bête est déclarée volée. N’achetez pas : prévenez la gendarmerie.",
+    "inactiveHint": "Cette bête n’est plus au troupeau de son propriétaire.",
+    "unknown": "Code inconnu",
+    "unknownHint": "Aucun passeport Xellou Sam ne porte ce code. Vérifiez le code ou méfiez‑vous du document.",
+    "born": "né en {{year}}",
+    "born_female": "née en {{year}}",
+    "owner": "Propriétaire",
+    "since": "Depuis le",
+    "code": "N° du passeport",
+    "collarYes": "Porte un collier Xellou Sam",
+    "privacy": "Pour protéger l’éleveur, seules ses initiales sont affichées.",
+    "typeCode": "Code du passeport (12 caractères)",
+    "check": "Vérifier"
+  }
 }

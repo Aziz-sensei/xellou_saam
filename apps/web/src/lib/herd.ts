@@ -63,6 +63,11 @@ export interface AnimalDetail extends AnimalSummary {
   openAlerts: AlertBrief[];
   healthRecords: HealthRecord[];
   transfers: { at: string; from: string; to: string }[];
+  /** Code du passeport (vérification publique par code QR). */
+  passportCode: string;
+  /** Vente en cours (RG‑13) : visible du propriétaire et de l'équipe. */
+  pendingTransfer: import('./transfers').PendingTransfer | null;
+  canSell: boolean;
   stolenAt: string | null;
   canManage: boolean;
   createdAt: string;

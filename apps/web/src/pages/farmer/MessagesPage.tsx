@@ -76,6 +76,26 @@ export function MessagesPage() {
       const tone = b.event === 'received' ? 'done' : b.event === 'suspended' ? 'alert' : b.event === 'degraded' ? 'watch' : 'info';
       return { n, title, detail, tone: tone as 'done' | 'alert' | 'watch' | 'info', to: '/eleveur/payer', done: false };
     }
+    if (n.payload.kind === 'transfer') {
+      const s = n.payload;
+      const title =
+        s.event === 'offer'
+          ? t('sale.offerTitle', { seller: s.sellerName ?? '', name: s.animalName })
+          : s.event === 'completed'
+            ? s.role === 'buyer'
+              ? t('sale.doneBuyer', { name: s.animalName })
+              : t('sale.doneSeller', { name: s.animalName })
+            : t(`messages.transfer.${s.event}`, { name: s.animalName });
+      const detail =
+        s.event === 'offer'
+          ? t('sale.offerDetail', { amount: formatFcfa(s.feeFcfa ?? 0) })
+          : s.event === 'completed' && s.role === 'buyer'
+            ? t('sale.doneBuyerHint')
+            : t('messages.transfer.closedDetail');
+      const tone = s.event === 'offer' ? 'info' : s.event === 'completed' ? 'done' : 'watch';
+      const to = s.event === 'completed' && s.role === 'buyer' && s.animalId ? `/eleveur/betes/${s.animalId}` : `/eleveur/achats/${s.transferId}`;
+      return { n, title, detail, tone: tone as 'done' | 'watch' | 'info', to, done: false };
+    }
     const p = n.payload;
     const text = liveAlertText(t, { id: p.alertId, type: p.type, severity: p.severity, details: p.details, animalName: p.animalName });
     const done = !!n.alertStatus && !isOpen(n.alertStatus);

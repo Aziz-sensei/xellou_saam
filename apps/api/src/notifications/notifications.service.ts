@@ -298,6 +298,22 @@ export class NotificationsService {
       select: { owner: { select: { id: true, language: true, status: true } } },
     });
     const u = farm?.owner;
+    if (!u) return false;
+    return this.toUser(u.id, templateKey, { ...payload, farmId }, smsText, key);
+  }
+
+  /** Message dans l'application (+ SMS) à une personne ; avec `key`, jamais deux fois. */
+  async toUser(
+    userId: string,
+    templateKey: string,
+    payload: Record<string, Prisma.InputJsonValue | null>,
+    smsText: string | null,
+    key?: string,
+  ): Promise<boolean> {
+    const u = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { id: true, language: true, status: true },
+    });
     if (!u || u.status !== 'active') return false;
     if (key) {
       const done = await this.prisma.notification.findFirst({
@@ -306,7 +322,7 @@ export class NotificationsService {
       });
       if (done) return false;
     }
-    const full = { ...payload, farmId, ...(key ? { key } : {}) } as Prisma.InputJsonValue;
+    const full = { ...payload, ...(key ? { key } : {}) } as Prisma.InputJsonValue;
     await this.inApp(u.id, u.language, templateKey, full);
     if (smsText) {
       await this.prisma.notification.create({

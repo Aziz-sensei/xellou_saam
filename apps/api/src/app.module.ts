@@ -45,6 +45,9 @@ import { ReportsController } from './reports/reports.controller.js';
 import { ReportsService } from './reports/reports.service.js';
 import { AuditController } from './audit/audit.controller.js';
 import { PAYMENT_GATEWAY, SandboxGateway } from './billing/payment-gateway.js';
+import { TransfersController } from './transfers/transfers.controller.js';
+import { TransfersService } from './transfers/transfers.service.js';
+import { PassportService } from './passport/passport.service.js';
 
 @Module({
   imports: [
@@ -73,6 +76,7 @@ import { PAYMENT_GATEWAY, SandboxGateway } from './billing/payment-gateway.js';
     SettingsController,
     ReportsController,
     AuditController,
+    TransfersController,
   ],
   providers: [
     AnimalsService,
@@ -94,6 +98,8 @@ import { PAYMENT_GATEWAY, SandboxGateway } from './billing/payment-gateway.js';
     SettingsService,
     ReportsService,
     BillingWatcher,
+    TransfersService,
+    PassportService,
     {
       provide: PAYMENT_GATEWAY,
       inject: [ConfigService],

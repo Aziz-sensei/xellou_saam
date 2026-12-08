@@ -41,6 +41,8 @@ npm run build
 
 **Rapports et paramètres** : dans l'espace équipe, menu « Rapports » (finance, santé du cheptel, équipements ; 30 jours, 3 mois ou 12 mois ; « Exporter (CSV) » et « Imprimer / PDF »). Menu « Paramètres » : seuils de santé, batterie faible, délais d'impayés et rappels (Super Admin seulement, appliqués aussitôt), équipe et rôles, langues, intégrations et journal d'audit. Par exemple, passer « Batterie faible sous » à 50 % fait apparaître plus de colliers en « Batterie faible » ; « Revenir à cette valeur » remet le cahier des charges.
 
+**Vendre une bête et passeport** : connecté comme Moussa, ouvrez une bête (« Mes bêtes ») puis, sous « Passeport », « Vendre … » avec le numéro **78 000 00 02**. Connecté ensuite comme Awa, l'offre apparaît sur l'accueil : « Payer avec Wave » puis « Simuler la validation » (500 FCFA de frais, bac à sable). La bête et son collier passent chez Awa. « Télécharger le passeport (PDF) » produit le passeport avec un code QR ; ce code mène à la page publique `/verifier/<code>` (sans compte), qui dit si le passeport est authentique ou VOLÉ.
+
 **Carte** : fond OpenStreetMap (connexion Internet nécessaire pour les tuiles en développement). Les pâturages se dessinent dans l'administration : Éleveurs → fiche → « Pâturages et carte ».
 
 Les photos des bêtes déposées en développement sont rangées dans `apps/api/storage/` (jamais versionné).

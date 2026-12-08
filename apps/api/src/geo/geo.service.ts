@@ -182,13 +182,15 @@ export class GeoService {
   }
 
   /** Trajet regroupé par tranches de 10 min (dernière position de chaque tranche). */
-  async track(animalId: string, hours: number): Promise<Position[]> {
+  async track(animalId: string, hours: number, since: Date | null = null): Promise<Position[]> {
+    // Après une vente (RG‑13), l'acheteur ne voit pas les trajets faits chez l'ancien propriétaire.
+    const floor = since ?? new Date(0);
     return this.prisma.$queryRaw<Position[]>`
       SELECT time_bucket(INTERVAL '10 minutes', ts) AS ts,
              last(lat, ts)::float8 AS lat, last(lng, ts)::float8 AS lng
       FROM telemetry
       WHERE animal_id = ${animalId}::uuid AND lat IS NOT NULL
-        AND ts > now() - make_interval(hours => ${hours}::int)
+        AND ts > now() - make_interval(hours => ${hours}::int) AND ts >= ${floor}
       GROUP BY 1 ORDER BY 1`;
   }
 

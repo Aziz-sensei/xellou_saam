@@ -10,7 +10,7 @@ import { getAccessToken, refreshSession } from './api';
  * se rechargent aussi à la reconnexion pour ne rien manquer.
  */
 type Listener = (data: unknown) => void;
-export type LiveEvent = 'alert' | 'notification' | 'herd' | 'billing' | 'reconnect';
+export type LiveEvent = 'alert' | 'notification' | 'herd' | 'billing' | 'transfer' | 'reconnect';
 
 interface RealtimeValue {
   connected: boolean;
@@ -51,7 +51,7 @@ export function RealtimeProvider({ children }: { children: ReactNode }) {
         if (s) socket.connect();
       });
     });
-    for (const ev of ['alert', 'notification', 'herd', 'billing'] as const) socket.on(ev, (d: unknown) => emit(ev, d));
+    for (const ev of ['alert', 'notification', 'herd', 'billing', 'transfer'] as const) socket.on(ev, (d: unknown) => emit(ev, d));
     return () => {
       socket.removeAllListeners();
       socket.disconnect();

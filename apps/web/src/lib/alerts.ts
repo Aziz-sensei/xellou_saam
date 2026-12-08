@@ -98,6 +98,16 @@ export type NotificationPayload =
       amountFcfa?: number;
       days?: number;
       paidUntil?: string;
+    }
+  | {
+      kind: 'transfer';
+      event: 'offer' | 'completed' | 'cancelled' | 'declined';
+      transferId: string;
+      animalName: string;
+      animalId?: string;
+      sellerName?: string;
+      feeFcfa?: number;
+      role?: 'buyer' | 'seller';
     };
 
 export interface NotificationItem {

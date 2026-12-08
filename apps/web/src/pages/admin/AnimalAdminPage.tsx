@@ -21,6 +21,7 @@ import { LoadError, Skeleton } from '../../components/LoadState';
 import { Notice } from '../../components/Notice';
 import { api } from '../../lib/api';
 import { useApi } from '../../lib/useApi';
+import { PassportCard } from '../../components/PassportCard';
 import { ageText, alertText, errorMessage, type AnimalDetail } from '../../lib/herd';
 
 /** Équipe : passeport d'un animal, alertes, carnet, déclaration de vol. */
@@ -198,6 +199,20 @@ export function AnimalAdminPage() {
                 </dd>
               </div>
             </dl>
+          </section>
+
+          <section>
+            <h2 className="mb-0 font-display text-lg font-semibold">{t('sale.passportTitle')}</h2>
+            <PassportCard animal={a} onChange={reload} />
+            {a.transfers.length > 0 && (
+              <ul className="card m-0 mt-3 grid list-none divide-y divide-line p-0">
+                {a.transfers.map((tr) => (
+                  <li key={tr.at} className="p-3">
+                    {t('animal.transfer', { from: tr.from, to: tr.to, date: formatDate(new Date(tr.at)) })}
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
 
           <section className="card p-5">

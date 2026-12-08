@@ -6,6 +6,7 @@
 import { BILLING_RULES } from './billing.js';
 import { FLEET_RULES } from './fleet.js';
 import { HEALTH_THRESHOLDS } from './health.js';
+import { TRANSFER_RULES } from './transfers.js';
 
 export type SettingGroup = 'health' | 'collar' | 'billing';
 
@@ -62,6 +63,10 @@ export const SETTINGS = {
   reminderDaysLeft: {
     kind: 'days', group: 'billing', default: BILLING_RULES.reminderDaysLeft,
     min: -10, max: 15, maxItems: 6, ref: 'R‑12',
+  },
+  transferFeeFcfa: {
+    kind: 'number', group: 'billing', default: TRANSFER_RULES.defaultFeeFcfa,
+    min: 100, max: 10000, step: 100, unit: 'FCFA', ref: 'RG‑13',
   },
 } as const satisfies Record<string, NumberSetting | DaysListSetting>;
 

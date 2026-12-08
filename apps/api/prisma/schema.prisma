@@ -124,6 +124,8 @@ model Farm {
   alerts       Alert[]
   subscription Subscription?
   payments     Payment[]
+  transfersOut OwnershipTransfer[] @relation("TransferFromFarm")
+  transfersIn  OwnershipTransfer[] @relation("TransferToFarm")
 
   @@index([ownerId])
   @@index([location], type: Gist)
@@ -200,6 +202,8 @@ model Animal {
   birthDate             DateTime?        @map("birth_date") @db.Date
   /// Puce RFID : identité qui survit à l'arrachage du collier (CDC §5)
   rfid                  String?          @unique
+  /// Code du passeport (QR de vérification publique, lot 11) — aléatoire, jamais deviné
+  passportCode          String           @unique @default(dbgenerated("upper(substr(md5(random()::text || clock_timestamp()::text), 1, 12))")) @map("passport_code")
   photoUrl              String?          @map("photo_url")
   valueFcfa             Int?             @map("value_fcfa")
   weightKg              Decimal?         @map("weight_kg") @db.Decimal(6, 1)
@@ -252,20 +256,46 @@ model HealthRecord {
   @@map("health_records")
 }
 
-/// Transfert de propriété du passeport (RG-13)
-model OwnershipTransfer {
-  id         String   @id @default(uuid()) @db.Uuid
-  animalId   String   @map("animal_id") @db.Uuid
-  animal     Animal   @relation(fields: [animalId], references: [id])
-  fromUserId String   @map("from_user_id") @db.Uuid
-  toUserId   String   @map("to_user_id") @db.Uuid
-  fromUser   User     @relation("TransferFrom", fields: [fromUserId], references: [id])
-  toUser     User     @relation("TransferTo", fields: [toUserId], references: [id])
-  paymentId  String?  @map("payment_id") @db.Uuid
-  payment    Payment? @relation(fields: [paymentId], references: [id])
-  at         DateTime @default(now()) @db.Timestamptz(3)
+enum TransferStatus {
+  pending
+  completed
+  cancelled
+  declined
+  expired
+}
 
-  @@index([animalId])
+/// Transfert de propriété du passeport (RG-13, lot 11) : le vendeur propose, l'acheteur accepte et
+/// paie les frais de transfert par Mobile Money ; le passeport change de propriétaire au paiement.
+model OwnershipTransfer {
+  id          String         @id @default(uuid()) @db.Uuid
+  animalId    String         @map("animal_id") @db.Uuid
+  animal      Animal         @relation(fields: [animalId], references: [id])
+  fromUserId  String         @map("from_user_id") @db.Uuid
+  toUserId    String         @map("to_user_id") @db.Uuid
+  fromUser    User           @relation("TransferFrom", fields: [fromUserId], references: [id])
+  toUser      User           @relation("TransferTo", fields: [toUserId], references: [id])
+  fromFarmId  String?        @map("from_farm_id") @db.Uuid
+  fromFarm    Farm?          @relation("TransferFromFarm", fields: [fromFarmId], references: [id])
+  /// Ferme de l'acheteur, choisie au paiement
+  toFarmId    String?        @map("to_farm_id") @db.Uuid
+  toFarm      Farm?          @relation("TransferToFarm", fields: [toFarmId], references: [id])
+  status      TransferStatus @default(completed)
+  /// Frais figés à la proposition (réglage transferFeeFcfa)
+  feeFcfa     Int?           @map("fee_fcfa")
+  /// Paiement qui a validé le transfert
+  paymentId   String?        @map("payment_id") @db.Uuid
+  payment     Payment?       @relation("TransferPaid", fields: [paymentId], references: [id])
+  /// Date de la proposition
+  at          DateTime       @default(now()) @db.Timestamptz(3)
+  expiresAt   DateTime?      @map("expires_at") @db.Timestamptz(3)
+  completedAt DateTime?      @map("completed_at") @db.Timestamptz(3)
+  closedAt    DateTime?      @map("closed_at") @db.Timestamptz(3)
+
+  /// Tentatives de paiement des frais (réussies ou non)
+  payments Payment[] @relation("TransferPayments")
+
+  @@index([animalId, status])
+  @@index([toUserId, status])
   @@map("ownership_transfers")
 }
 
@@ -285,24 +315,24 @@ enum ClaspState {
 }
 
 model Device {
-  id         String      @id @default(uuid()) @db.Uuid
+  id                  String      @id @default(uuid()) @db.Uuid
   /// Identifiant affiché (ex. XS-0143) — identifiant radio (DevEUI / IMEI) séparé
-  serial     String      @unique
-  radioId    String?     @unique @map("radio_id")
-  firmware   String
-  simIccid   String?     @unique @map("sim_iccid")
-  simActive  Boolean     @default(true) @map("sim_active")
+  serial              String      @unique
+  radioId             String?     @unique @map("radio_id")
+  firmware            String
+  simIccid            String?     @unique @map("sim_iccid")
+  simActive           Boolean     @default(true) @map("sim_active")
   /// SIM coupée par l'abonnement (J+10) : rétablie au paiement ; une coupure manuelle ne l'est jamais
-  simBillingSuspended Boolean @default(false) @map("sim_billing_suspended")
-  state      DeviceState @default(stock)
-  batteryPct Int?        @map("battery_pct")
+  simBillingSuspended Boolean     @default(false) @map("sim_billing_suspended")
+  state               DeviceState @default(stock)
+  batteryPct          Int?        @map("battery_pct")
   /// Dernier niveau de signal radio reçu (dBm)
-  rssi       Int?
-  lastSeenAt DateTime?   @map("last_seen_at") @db.Timestamptz(3)
-  strapOk    Boolean     @default(true) @map("strap_ok")
-  claspState ClaspState  @default(locked) @map("clasp_state")
-  createdAt  DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt  DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+  rssi                Int?
+  lastSeenAt          DateTime?   @map("last_seen_at") @db.Timestamptz(3)
+  strapOk             Boolean     @default(true) @map("strap_ok")
+  claspState          ClaspState  @default(locked) @map("clasp_state")
+  createdAt           DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt           DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   assignments DeviceAssignment[]
   alerts      Alert[]
@@ -600,11 +630,16 @@ model Payment {
   confirmedAt    DateTime?       @map("confirmed_at") @db.Timestamptz(3)
   refundedAt     DateTime?       @map("refunded_at") @db.Timestamptz(3)
 
+  /// Frais de transfert de propriété (lot 11) ; absent = abonnement
+  transferId String?            @map("transfer_id") @db.Uuid
+  transfer   OwnershipTransfer? @relation("TransferPayments", fields: [transferId], references: [id], onDelete: SetNull)
+
   ledgerEntry CreditLedgerEntry?
-  transfers   OwnershipTransfer[]
+  transfers   OwnershipTransfer[] @relation("TransferPaid")
 
   @@index([status, createdAt])
   @@index([farmId, createdAt])
+  @@index([transferId])
   @@map("payments")
 }
 

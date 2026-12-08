@@ -12,6 +12,7 @@ import {
   HERD_RULES,
   isCollarOnline,
   isStaffRole,
+  maskSenegalPhone,
   OPEN_ALERT_STATUSES,
 } from '@xellou/shared';
 import { Prisma } from '../generated/prisma/client.js';
@@ -200,9 +201,11 @@ export class AnimalsService {
           select: { id: true, type: true, label: true, doneAt: true, dueAt: true, notes: true },
         },
         transfers: {
-          orderBy: { at: 'desc' },
+          where: { status: 'completed' },
+          orderBy: { completedAt: 'desc' },
           select: {
             at: true,
+            completedAt: true,
             fromUser: { select: { fullName: true } },
             toUser: { select: { fullName: true } },
           },
@@ -225,6 +228,15 @@ export class AnimalsService {
     ]);
     const position = positions.get(a.id) ?? null;
     const staff = isStaffRole(user.role);
+    const isOwner = a.farm.ownerId === user.id;
+    // Vente en cours (RG‑13) : visible du propriétaire et de l'équipe, pas des membres de la ferme.
+    const pending =
+      isOwner || staff
+        ? await this.prisma.ownershipTransfer.findFirst({
+            where: { animalId: a.id, status: 'pending', expiresAt: { gte: new Date() } },
+            select: { id: true, feeFcfa: true, at: true, expiresAt: true, toUser: { select: { fullName: true, phone: true } } },
+          })
+        : null;
     return {
       ...summary,
       /** Dernière position connue et « lieu en mots » (dans le pâturage, hors zone à 1,8 km…). */
@@ -249,8 +261,22 @@ export class AnimalsService {
       },
       openAlerts: [...a.alerts].sort((x, y) => compareSeverity(x.severity, y.severity)),
       healthRecords: a.healthRecords,
+      /** Code imprimé sur le passeport et lu par le code QR (vérification publique). */
+      passportCode: a.passportCode,
+      pendingTransfer: pending
+        ? {
+            id: pending.id,
+            feeFcfa: pending.feeFcfa,
+            at: pending.at,
+            expiresAt: pending.expiresAt,
+            buyerName: pending.toUser.fullName,
+            buyerPhone: pending.toUser.phone ? maskSenegalPhone(pending.toUser.phone) : null,
+          }
+        : null,
+      /** Seul le propriétaire vend une bête présente au troupeau. */
+      canSell: isOwner && a.lifeStatus === 'active',
       transfers: a.transfers.map((t) => ({
-        at: t.at,
+        at: t.completedAt ?? t.at,
         from: t.fromUser.fullName,
         to: t.toUser.fullName,
       })),
@@ -345,6 +371,11 @@ export class AnimalsService {
     }
     await this.prisma.animal.update({ where: { id }, data: { lifeStatus: 'stolen' } });
     await this.audit(user, 'animal.declared_stolen', id);
+    // Une bête volée ne peut pas changer de propriétaire : la vente en cours est annulée (RG‑12 / RG‑13).
+    await this.prisma.ownershipTransfer.updateMany({
+      where: { animalId: id, status: 'pending' },
+      data: { status: 'cancelled', closedAt: new Date() },
+    });
     // Trace dans les alertes de sabotage ouvertes : l'équipe voit que l'éleveur a déclaré le vol.
     const open = await this.prisma.alert.findMany({
       where: { animalId: id, type: { in: ['strap_cut', 'clasp_forced'] }, status: { in: ['new', 'in_progress'] } },

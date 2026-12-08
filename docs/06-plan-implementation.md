@@ -41,6 +41,7 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 | 8 · Abonnements & paiements | M9 avec paiement en mode bac à sable | Recharger, mode réduit, réactivation |
 | 9 · Rapports, paramètres, audit | M11, M12 | Exports, réglages |
 | 10 · Mise en production | Sécurité, performances, déploiement Docker, sauvegardes | Plateforme en ligne |
+| 11 · Passeport complet | Passeport PDF avec code QR, vérification publique, vente d'une bête à un autre éleveur (RG‑13) | Vendre une bête, télécharger et vérifier son passeport |
 
 ## 3. Décisions nécessaires plus tard (non bloquantes pour les lots 0 à 4)
 
@@ -81,7 +82,7 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 - **Valeur proposée, à valider** : un collier est « hors ligne » après **120 min** sans mesure (le CDC prévoit un délai paramétrable, sans le chiffrer ; resté fixe au lot 9, voir « Ajouts du lot 9 »).
 - Droits : le propriétaire et l'équipe (super admin, support) modifient ; un membre de la ferme consulte, complète le carnet sanitaire et peut déclarer un vol ; finance et technicien IoT consultent.
 - Déclaration de vol (RG-12) en 2 étapes, tracée dans le journal d'audit, visible par l'équipe dans le « registre des vols ». Le scan d'une bête volée par un tiers reste hors périmètre Web (application mobile / registre public).
-- Reporté, comme prévu au cahier des charges : transfert de propriété via Mobile Money (RG-13, P2, dépend du lot 8), export PDF du passeport (P2), position de la ferme sur la carte (lot 5), invitation de membres d'une ferme.
+- Reporté, comme prévu au cahier des charges : transfert de propriété via Mobile Money (RG-13, P2, dépend du lot 8 — fait au lot 11), export PDF du passeport (P2 — fait au lot 11), position de la ferme sur la carte (lot 5), invitation de membres d'une ferme.
 
 ### Ajouts du lot 4
 
@@ -228,6 +229,46 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
   - déclaration CDP et durée de conservation ;
   - réseau des colliers (D‑05).
 
+### Ajouts du lot 11
+
+- **Décisions prises le 07/12/2026** (docs/03 R‑25) :
+  - **RG‑13 = frais de transfert** : le vendeur propose la vente au numéro de l'acheteur, l'acheteur accepte en payant des frais fixes à Xellou Sam, la bête change de propriétaire au paiement ; le prix de la bête se règle hors plateforme (pas de séquestre) ;
+  - **frais : 500 FCFA**, nouveau réglage « Frais de transfert » dans Paramètres (de 100 à 10 000 FCFA) ; les frais sont figés au moment de la proposition ;
+  - **le collier suit la bête** : il est compté dans l'abonnement de l'acheteur dès le transfert et reçoit les zones de sa ferme ;
+  - **PDF généré par le serveur** avec un code QR vers une page publique de vérification.
+- **Déroulé** :
+  1. Sur la fiche de la bête, le propriétaire touche « Vendre » et tape le numéro de l'acheteur.
+  2. L'acheteur reçoit un message et un SMS (en français), puis voit l'offre sur son accueil.
+  3. Il paie les frais avec Wave ou Orange Money (bac à sable en préproduction), ou refuse.
+  4. Au paiement :
+     - la bête passe dans sa ferme, avec son carnet de santé et son historique de propriétaires ;
+     - les alertes ouvertes chez le vendeur sont closes, avec la raison ;
+     - le collier reçoit les nouvelles zones ;
+     - les deux éleveurs sont prévenus ;
+     - le changement est inscrit au journal d'audit.
+- **Valeurs et choix proposés** [PROPOSÉ] :
+  - une vente non payée **expire au bout de 7 jours** ;
+  - une seule vente ouverte à la fois par bête ;
+  - **l'acheteur doit déjà être un éleveur inscrit** (propriétaire d'une ferme), car la connexion par SMS refuse les numéros inconnus. Inscrire un acheteur à la volée reste à décider.
+  - seul le propriétaire vend : ni les membres de la ferme, ni l'équipe ;
+  - le vendeur ne peut pas annuler, ni l'acheteur refuser, pendant qu'un paiement est en cours de validation ;
+  - une bête déclarée volée ne peut pas être vendue, et sa vente en cours est annulée ;
+  - **les frais ne sont pas remboursables** une fois la bête transférée. Ils sont remboursables par l'équipe finance seulement si la vente a été annulée pendant la validation du paiement ;
+  - après une vente, l'acheteur **ne voit pas les trajets faits chez le vendeur** (vie privée de l'ancien propriétaire), mais garde les courbes de santé, qui font partie du suivi de la bête.
+- **Passeport PDF** :
+  - généré par l'API, sans nouvelle dépendance ;
+  - contenu : identité, statut (VOLÉ en rouge), propriétaire, filiation, collier, carnet de santé, changements de propriétaire, code QR de vérification ;
+  - pas de numéro de téléphone dans le document ;
+  - téléchargeable par le propriétaire, les membres de la ferme et l'équipe ; chaque téléchargement est inscrit au journal ;
+  - la photo est intégrée si elle est en JPEG ; une photo PNG ou WebP est remplacée par un cadre portant le nom de l'espèce ;
+  - **pas de signature électronique** du PDF : la page de vérification fait foi (mention imprimée sur le document).
+- **Vérification publique** (`/verifier/<code>`, sans compte) :
+  - indique en grand si le passeport est authentique, VOLÉ ou inconnu (icône, mot et couleur) ;
+  - affiche l'espèce, la race, le sexe, l'année de naissance, la région, les **initiales** du propriétaire et la date depuis laquelle il possède la bête ;
+  - le code du passeport (12 caractères) est attribué automatiquement à chaque bête, y compris les bêtes existantes (nouvelle migration).
+- **Finance** : les frais de transfert apparaissent dans les rapports (« dont frais de transfert ») et dans l'export CSV (colonne « Objet »), mais pas dans l'historique des abonnements de l'éleveur.
+- **Accès sans nouveau menu** (règle KISS des 5 menus) : bandeau sur l'accueil de l'acheteur, « Mes messages », et « Mes ventes et achats » dans Mon compte.
+
 ## 5. Suivi d'avancement
 
 | Lot | État | Date |
@@ -243,3 +284,4 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 | 8 · Abonnements & paiements | **Terminé** — décisions R‑11, R‑12, R‑14, R‑24 appliquées ; crédit‑jours (grand livre), paiements Wave / Orange Money en bac à sable (signés, idempotents), rappels J‑5 / J‑2 / J0 / J+3, mode réduit J+5 (alertes critiques conservées), ligne suspendue J+10, réactivation immédiate ; Espace Éleveur : Payer, bandeau de l'accueil ; Espace Admin : Abonnements (relancer, ajuster, rembourser) ; 13 nouveaux tests de bout en bout, 6 nouveaux tests de règles | 07/12/2026 |
 | 9 · Rapports, paramètres, audit | **Terminé** — paramètres réglables (seuils de santé, batterie, délais d'impayés, rappels) bornés et audités ; rapports finance, santé du cheptel et équipements (30 j / 3 mois / 12 mois) avec export CSV et impression PDF ; journal d'audit filtrable et exportable ; équipe et rôles (changer un rôle, suspendre), matrice des permissions, état des langues et des intégrations ; 13 nouveaux tests de bout en bout, 10 nouveaux tests de règles | 07/12/2026 |
 | 10 · Mise en production | **Terminé (préproduction prête ; production en attente des fournisseurs)** — déploiement Docker Compose + Caddy (HTTPS), configuration vérifiée au démarrage (préproduction / production), en‑têtes de sécurité et limite anti‑abus, compression des mesures, sauvegardes nocturnes avec rotation et essai de restauration, script du premier administrateur, essai de charge, guide d'exploitation (docs/07) ; 4 nouveaux tests de bout en bout, 4 nouveaux tests de configuration | 07/12/2026 |
+| 11 · Passeport complet | **Terminé** — vente d'une bête à un autre éleveur avec frais de transfert payés en Wave / Orange Money (RG‑13), le collier suit la bête ; passeport PDF généré par le serveur avec code QR ; page publique de vérification (authentique / VOLÉ) sans donnée personnelle ; frais dans les rapports finance ; 8 nouveaux tests de bout en bout, 4 tests du générateur PDF, 4 nouveaux tests de règles | 08/12/2026 |

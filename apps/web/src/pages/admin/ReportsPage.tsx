@@ -273,7 +273,7 @@ function FinanceTab({ period }: { period: ReportPeriod }) {
   return (
     <>
       <Kpis>
-        <Kpi icon={Wallet} tone="bg-ok-soft text-ok" label={t('adm.reports.fin.collected')} value={formatFcfa(kpis.collectedFcfa)} hint={t('adm.reports.fin.payments', { count: kpis.confirmedCount })} />
+        <Kpi icon={Wallet} tone="bg-ok-soft text-ok" label={t('adm.reports.fin.collected')} value={formatFcfa(kpis.collectedFcfa)} hint={[t('adm.reports.fin.payments', { count: kpis.confirmedCount }), kpis.transferFeesFcfa ? t('adm.reports.fin.transferFees', { amount: formatFcfa(kpis.transferFeesFcfa) }) : ''].filter(Boolean).join(' · ')} />
         <Kpi icon={RotateCcw} tone="bg-watch-soft text-watch" label={t('adm.reports.fin.refunded')} value={formatFcfa(kpis.refundedFcfa)} hint={t('adm.reports.fin.net', { amount: formatFcfa(kpis.netFcfa) })} />
         <Kpi icon={TrendingUp} tone="bg-sage text-forest" label={t('adm.reports.fin.mrr')} value={formatFcfa(kpis.mrrFcfa)} hint={t('adm.reports.fin.mrrHint')} />
         <Kpi icon={ShieldAlert} tone="bg-info-soft text-info" label={t('adm.reports.fin.success')} value={pct(kpis.successRatePct)} hint={t('adm.reports.fin.failed', { count: kpis.failedCount })} />
@@ -326,7 +326,10 @@ function FinanceTab({ period }: { period: ReportPeriod }) {
                 <b>{p.farmName ?? '—'}</b>
                 {p.ownerName && <div className="text-muted">{p.ownerName}</div>}
               </td>
-              <td className={td}>{providerName(p.provider)}</td>
+              <td className={td}>
+                {providerName(p.provider)}
+                <div className="text-muted">{t(`adm.reports.object.${p.transferId ? 'transfer' : 'subscription'}`)}</div>
+              </td>
               <td className={`${td} text-right font-bold tabular-nums`}>{formatFcfa(p.amountFcfa)}</td>
               <td className={td}>
                 <Pill tone={STATUS_TONE[p.status]}>{t(`adm.reports.payStatus.${p.status}`)}</Pill>

@@ -58,6 +58,7 @@ export class ReportsService {
         createdAt: true,
         confirmedAt: true,
         refundedAt: true,
+        transferId: true,
         farm: { select: { id: true, name: true, owner: { select: { fullName: true, phone: true } } } },
       },
     });
@@ -71,6 +72,7 @@ export class ReportsService {
     const series = buckets.map((b) => ({ key: b.key, wave: 0, orange_money: 0, refunded: 0 }));
     const byProvider = { wave: { count: 0, fcfa: 0 }, orange_money: { count: 0, fcfa: 0 } };
     let collected = 0;
+    let transferFees = 0;
     let refunded = 0;
     let confirmedCount = 0;
     let failedCount = 0;
@@ -80,6 +82,7 @@ export class ReportsService {
       // Un paiement remboursé a d'abord été encaissé : il compte dans l'encaissé de sa date de confirmation.
       if (inPeriod(p.confirmedAt) && (p.status === 'confirmed' || p.status === 'refunded')) {
         collected += p.amountFcfa;
+        if (p.transferId) transferFees += p.amountFcfa;
         confirmedCount++;
         byProvider[p.provider].count++;
         byProvider[p.provider].fcfa += p.amountFcfa;
@@ -105,6 +108,8 @@ export class ReportsService {
         collectedFcfa: collected,
         refundedFcfa: refunded,
         netFcfa: collected - refunded,
+        /** Dont frais de transfert de propriété (RG‑13), le reste étant des abonnements. */
+        transferFeesFcfa: transferFees,
         confirmedCount,
         failedCount,
         pendingCount,
@@ -124,9 +129,10 @@ export class ReportsService {
     const { from, to } = periodOf(period, now);
     const rows = (await this.paymentRows(from, to)).map(paymentOut);
     return toCsv(
-      ['Date', 'Ferme', 'Éleveur', 'Téléphone', 'Moyen', 'Montant (FCFA)', 'Jours', 'Statut', 'Confirmé le', 'Remboursé le', 'Motif d’échec', 'Référence'],
+      ['Date', 'Ferme', 'Éleveur', 'Téléphone', 'Objet', 'Moyen', 'Montant (FCFA)', 'Jours', 'Statut', 'Confirmé le', 'Remboursé le', 'Motif d’échec', 'Référence'],
       rows.map((p) => [
-        p.createdAt, p.farmName, p.ownerName, p.ownerPhone, PROVIDER_LABEL[p.provider], p.amountFcfa,
+        p.createdAt, p.farmName, p.ownerName, p.ownerPhone, p.transferId ? 'Frais de transfert' : 'Abonnement',
+        PROVIDER_LABEL[p.provider], p.amountFcfa,
         p.days, PAYMENT_STATUS_LABEL[p.status], p.confirmedAt, p.refundedAt, p.failureReason, p.externalRef,
       ]),
     );

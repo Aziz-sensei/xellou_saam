@@ -33,6 +33,7 @@ import { CollarActions } from '../../components/CollarActions';
 import { isAway, placeText } from '../../lib/geo';
 import { timeAgo } from '../../lib/fleet';
 import { PhotoButton } from '../../components/PhotoButton';
+import { PassportCard } from '../../components/PassportCard';
 import { LoadError, Skeleton } from '../../components/LoadState';
 import { Notice } from '../../components/Notice';
 import { useHerd } from '../../farmer/HerdContext';
@@ -316,6 +317,13 @@ export function AnimalPage() {
         <Row icon={Home} label={t('animal.farm')} value={`${a.farm.name} · ${a.farm.region}`} />
         <Row icon={User} label={t('animal.owner')} value={a.owner.fullName} />
       </div>
+      <PassportCard
+        animal={a}
+        onChange={() => {
+          reload();
+          herd.reload();
+        }}
+      />
 
       {a.transfers.length > 0 && (
         <>

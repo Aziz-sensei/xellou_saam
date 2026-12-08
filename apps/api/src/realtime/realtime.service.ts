@@ -10,7 +10,7 @@ export const rooms = {
   staff: 'staff',
 } as const;
 
-export type RealtimeEvent = 'alert' | 'notification' | 'herd' | 'billing';
+export type RealtimeEvent = 'alert' | 'notification' | 'herd' | 'billing' | 'transfer';
 
 interface Envelope {
   event: RealtimeEvent;

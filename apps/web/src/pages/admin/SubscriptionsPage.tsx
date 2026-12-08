@@ -262,6 +262,7 @@ export function SubscriptionsPage() {
                   <td className="px-4 py-3 text-right font-bold tabular-nums">{formatFcfa(p.amountFcfa)}</td>
                   <td className="px-4 py-3">
                     {providerName(p.provider)}
+                    {p.transferId && <div className="text-xs font-bold text-gold">{t('adm.reports.object.transfer')}</div>}
                     {p.reference && <div className="font-mono text-xs text-muted">{p.reference}</div>}
                   </td>
                   <td className="px-4 py-3">

@@ -13,3 +13,4 @@ export * from './rules/alerts.js';
 export * from './rules/vets.js';
 export * from './rules/reports.js';
 export * from './rules/permissions.js';
+export * from './rules/transfers.js';
