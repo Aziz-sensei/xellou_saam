@@ -62,10 +62,10 @@ const shortId = (id: string) => `AL-${id.slice(0, 4).toUpperCase()}`;
 export function AlertIcon({ type, severity, size = 'md' }: { type: AlertType; severity: AlertSeverity; size?: 'md' | 'sm' }) {
   const Icon = ALERT_ICONS[type] ?? Siren;
   const tone = severityTone(severity);
-  const cls = tone === 'alert' ? 'bg-alert-soft text-alert' : tone === 'watch' ? 'bg-watch-soft text-watch' : 'bg-info-soft text-info';
+  const cls = tone === 'alert' ? 'text-alert' : tone === 'watch' ? 'text-watch' : 'text-info';
   return (
-    <span className={`grid flex-none place-items-center rounded-xl ${cls} ${size === 'md' ? 'size-10' : 'size-9'}`}>
-      <Icon className="size-5" aria-hidden />
+    <span className={`grid flex-none place-items-center ${cls} ${size === 'md' ? 'size-10' : 'size-9'}`}>
+      <Icon className={size === 'md' ? 'size-6' : 'size-5'} aria-hidden />
     </span>
   );
 }

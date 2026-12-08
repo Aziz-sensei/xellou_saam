@@ -4,18 +4,12 @@ import {
   BatteryFull,
   BatteryLow,
   ChevronRight,
-  PawPrint,
-  Radio,
   Scissors,
-  Siren,
-  Users,
-  Wallet,
   WifiOff,
   CircleCheck,
-  type LucideIcon,
 } from 'lucide-react';
 import { formatFcfa } from '@xellou/shared';
-import { AdminHeader, Pill } from '../../components/AdminUi';
+import { Pill } from '../../components/AdminUi';
 import { buttonClass } from '../../components/Button';
 import { LineChart } from '../../components/Chart';
 import { LoadError, Skeleton } from '../../components/LoadState';
@@ -42,23 +36,27 @@ interface Dashboard {
 const nf = new Intl.NumberFormat('fr-FR');
 const MONTHS = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
 
-function Kpi({ icon: Icon, tone, value, label, sub }: { icon: LucideIcon; tone: string; value: string; label: string; sub: string }) {
-  return (
-    <div className="card flex items-center gap-4 p-4">
-      <span className={`grid size-12 flex-none place-items-center rounded-2xl ${tone}`}>
-        <Icon className="size-6" aria-hidden />
-      </span>
-      <div className="min-w-0">
-        <b className="block font-display text-3xl leading-none font-bold">{value}</b>
-        <span className="block text-sm font-bold">{label}</span>
-        <span className="block truncate text-sm text-muted">{sub}</span>
-      </div>
-    </div>
+/** Un chiffre de la bande d'indicateurs : valeur, libellé, précision. Pas de boîte, pas d'icône. */
+function Fact({ value, label, sub, to }: { value: string; label: string; sub: string; to?: string }) {
+  const body = (
+    <>
+      <b className="block font-display text-3xl leading-none font-bold">{value}</b>
+      <span className="mt-1 block text-sm font-bold">{label}</span>
+      <span className="block text-sm text-muted">{sub}</span>
+    </>
+  );
+  const cls = 'block py-4 lg:border-r lg:border-line lg:pr-6 lg:pl-6 lg:first:pl-0 lg:last:border-r-0';
+  return to ? (
+    <Link to={to} className={`${cls} hover:bg-line-2/60`}>
+      {body}
+    </Link>
+  ) : (
+    <div className={cls}>{body}</div>
   );
 }
 
 /** Barres horizontales étiquetées (une seule couleur : la longueur porte la valeur). */
-function Bars({ rows, color = 'bg-emerald' }: { rows: { key: string; label: React.ReactNode; v: number }[]; color?: string }) {
+function Bars({ rows, color = 'bg-forest' }: { rows: { key: string; label: React.ReactNode; v: number }[]; color?: string }) {
   const max = Math.max(1, ...rows.map((r) => r.v));
   return (
     <ul className="grid gap-2.5">
@@ -98,14 +96,12 @@ export function DashboardPage() {
 
   return (
     <>
-      <AdminHeader title={t('admin.dashboard')} />
+      <h1 className="sr-only">{t('admin.dashboard')}</h1>
 
-      <section className={`card mb-4 p-5 ${d.urgent.length ? 'border-2 border-alert-line' : ''}`} aria-labelledby="urgent-title">
-        <div className="mb-2 flex flex-wrap items-center gap-3">
-          <span className={`grid size-10 place-items-center rounded-xl ${d.urgent.length ? 'bg-alert-soft text-alert' : 'bg-ok-soft text-ok'}`}>
-            {d.urgent.length ? <Siren className="size-5" aria-hidden /> : <CircleCheck className="size-5" aria-hidden />}
-          </span>
-          <h2 id="urgent-title" className="text-lg font-bold">
+      <section className="mb-8" aria-labelledby="urgent-title">
+        <div className="mb-3 flex flex-wrap items-end gap-3">
+          <h2 id="urgent-title" className={`flex items-center gap-3 font-display text-3xl font-bold ${d.urgent.length ? '' : 'text-ok'}`}>
+            {!d.urgent.length && <CircleCheck className="size-8" aria-hidden />}
             {d.urgent.length
               ? t('adm.dash.urgent', { count: d.alerts.open.critical + d.alerts.open.high })
               : t('adm.dash.noUrgent')}
@@ -115,59 +111,61 @@ export function DashboardPage() {
             <ChevronRight aria-hidden />
           </Link>
         </div>
-        <ul>
-          {d.urgent.map((a) => (
-            <li key={a.id} className="border-b border-line last:border-b-0">
-              <Link to={`/admin/alertes?id=${a.id}`} className="flex items-center gap-3 py-3 hover:bg-line-2/60">
-                <AlertIcon type={a.type} severity={a.severity} />
-                <span className="min-w-0 flex-1">
-                  <b className="block text-sm">{t(`adm.alerts.type.${a.type}`)}</b>
-                  <span className="block truncate text-sm text-ink-2">
-                    {[a.animal?.name, a.farm.name, a.farm.region].filter(Boolean).join(' · ')}
+        {d.urgent.length > 0 && (
+          <ul className="border-t-2 border-ink bg-surface">
+            {d.urgent.map((a) => (
+              <li key={a.id} className="border-b border-line">
+                <Link
+                  to={`/admin/alertes?id=${a.id}`}
+                  className="flex items-center gap-3 py-3 pr-3 pl-3 shadow-[inset_3px_0_0_var(--color-alert)] hover:bg-line-2/60"
+                >
+                  <AlertIcon type={a.type} severity={a.severity} />
+                  <span className="min-w-0 flex-1">
+                    <b className="block">{t(`adm.alerts.type.${a.type}`)}</b>
+                    <span className="block truncate text-sm text-ink-2">
+                      {[a.animal?.name, a.farm.name, a.farm.region].filter(Boolean).join(' · ')}
+                    </span>
                   </span>
-                </span>
-                <SeverityPill severity={a.severity} />
-                <span className="w-20 text-right text-sm whitespace-nowrap text-muted">{timeAgo(t, a.raisedAt)}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                  <span className="hidden sm:inline">
+                    <SeverityPill severity={a.severity} />
+                  </span>
+                  <span className="w-20 text-right text-sm whitespace-nowrap text-muted tabular-nums">{timeAgo(t, a.raisedAt)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
-      <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Kpi
-          icon={Users}
-          tone="bg-ok-soft text-ok"
+      <div className="mb-10 grid grid-cols-2 gap-x-4 border-y border-line lg:grid-cols-4">
+        <Fact
+          to="/admin/eleveurs"
           value={nf.format(d.breeders.total)}
           label={t('adm.dash.breeders')}
           sub={t('adm.dash.newThisMonth', { count: d.breeders.newThisMonth })}
         />
-        <Kpi
-          icon={PawPrint}
-          tone="bg-ok-soft text-ok"
+        <Fact
+          to="/admin/animaux"
           value={nf.format(d.animals.tracked)}
           label={t('adm.dash.tracked')}
           sub={t('adm.dash.farms', { count: d.farms, total: d.animals.total })}
         />
-        <Kpi
-          icon={Radio}
-          tone="bg-info-soft text-info"
+        <Fact
+          to="/admin/colliers"
           value={`${pctOnline} %`}
           label={t('adm.dash.online')}
           sub={t('adm.dash.offline', { count: d.collars.offline })}
         />
-        <Kpi
-          icon={Wallet}
-          tone="bg-gold-soft text-gold"
+        <Fact
           value={formatFcfa(d.revenue.monthFcfa)}
           label={t('adm.dash.revenue')}
           sub={revDelta === null ? t('adm.dash.revenueSoon') : t('adm.dash.revenueDelta', { pct: `${revDelta > 0 ? '+' : ''}${String(revDelta).replace('.', ',')}` })}
         />
       </div>
 
-      <div className="mb-4 grid items-start gap-4 lg:grid-cols-[1.6fr_1fr]">
-        <section className="card p-5">
-          <h2 className="mb-3 text-base font-bold">
+      <div className="mb-10 grid items-start gap-x-10 gap-y-10 lg:grid-cols-[1.6fr_1fr]">
+        <section className="border-t-2 border-ink pt-3">
+          <h2 className="mb-3 font-display text-xl font-bold tracking-[0.04em] uppercase">
             {t('adm.dash.equipped')} <span className="font-normal text-muted">· {t('adm.dash.last12')}</span>
           </h2>
           <LineChart
@@ -182,8 +180,8 @@ export function DashboardPage() {
             label={t('adm.dash.equippedLabel', { count: last })}
           />
         </section>
-        <section className="card p-5">
-          <h2 className="mb-1 text-base font-bold">{t('adm.dash.subscriptions')}</h2>
+        <section className="border-t-2 border-ink pt-3">
+          <h2 className="mb-1 font-display text-xl font-bold tracking-[0.04em] uppercase">{t('adm.dash.subscriptions')}</h2>
           <p className="mb-4 text-sm text-muted">
             {subsTotal ? t('adm.dash.upToDate', { pct: upToDate }) : t('adm.dash.subscriptionsSoon')}
           </p>
@@ -205,18 +203,18 @@ export function DashboardPage() {
         </section>
       </div>
 
-      <div className="grid items-start gap-4 lg:grid-cols-2">
-        <section className="card p-5">
-          <h2 className="mb-4 text-base font-bold">{t('adm.dash.regions')}</h2>
+      <div className="grid items-start gap-x-10 gap-y-10 lg:grid-cols-2">
+        <section className="border-t-2 border-ink pt-3">
+          <h2 className="mb-4 font-display text-xl font-bold tracking-[0.04em] uppercase">{t('adm.dash.regions')}</h2>
           {d.regions.length ? (
             <Bars rows={d.regions.map((r) => ({ key: r.region, label: r.region, v: r.animals }))} />
           ) : (
             <p className="text-muted">—</p>
           )}
         </section>
-        <section className="card p-5">
+        <section className="border-t-2 border-ink pt-3">
           <div className="mb-2 flex items-center">
-            <h2 className="text-base font-bold">{t('adm.dash.collars')}</h2>
+            <h2 className="font-display text-xl font-bold tracking-[0.04em] uppercase">{t('adm.dash.collars')}</h2>
             <Link to="/admin/colliers" className={buttonClass({ size: 'sm', className: 'ml-auto' })}>
               {t('adm.dash.see')}
               <ChevronRight aria-hidden />
@@ -225,17 +223,15 @@ export function DashboardPage() {
           <ul>
             {(
               [
-                [BatteryFull, 'bg-ok-soft text-ok', 'goodBattery', d.collars.goodBattery, '/admin/colliers'],
-                [BatteryLow, 'bg-watch-soft text-watch', 'lowBattery', d.collars.lowBattery, '/admin/colliers?probleme=low_battery'],
-                [WifiOff, 'bg-off-soft text-off', 'noSignal', d.collars.offline, '/admin/colliers?probleme=offline'],
-                [Scissors, 'bg-alert-soft text-alert', 'tamper', d.collars.tamper, '/admin/alertes?gravite=critical'],
+                [BatteryFull, 'text-ok', 'goodBattery', d.collars.goodBattery, '/admin/colliers'],
+                [BatteryLow, 'text-watch', 'lowBattery', d.collars.lowBattery, '/admin/colliers?probleme=low_battery'],
+                [WifiOff, 'text-off', 'noSignal', d.collars.offline, '/admin/colliers?probleme=offline'],
+                [Scissors, 'text-alert', 'tamper', d.collars.tamper, '/admin/alertes?gravite=critical'],
               ] as const
             ).map(([Icon, tone, key, v, to]) => (
               <li key={key} className="border-b border-line last:border-b-0">
-                <Link to={to} className="flex items-center gap-3 py-3">
-                  <span className={`grid size-10 place-items-center rounded-xl ${tone}`}>
-                    <Icon className="size-5" aria-hidden />
-                  </span>
+                <Link to={to} className="flex min-h-12 items-center gap-3 py-2 hover:bg-line-2/60">
+                  <Icon className={`size-6 ${tone}`} aria-hidden />
                   <span className="font-bold">{t(`adm.dash.collar.${key}`)}</span>
                   <b className="ml-auto font-display text-2xl font-bold tabular-nums">{nf.format(v)}</b>
                 </Link>
