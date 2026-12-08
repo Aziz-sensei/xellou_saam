@@ -6,8 +6,8 @@ type Size = 'sm' | 'md' | 'xl';
 
 const VARIANTS: Record<Variant, string> = {
   default: 'border-ink bg-surface text-ink hover:bg-line-2',
-  primary: 'border-forest bg-forest text-white hover:border-forest-deep hover:bg-forest-deep',
-  ok: 'border-forest bg-forest text-white hover:border-forest-deep hover:bg-forest-deep',
+  primary: 'border-nuit bg-nuit text-white hover:border-nuit-deep hover:bg-nuit-deep',
+  ok: 'border-nuit bg-nuit text-white hover:border-nuit-deep hover:bg-nuit-deep',
   danger: 'border-alert bg-alert text-white hover:border-alert-deep hover:bg-alert-deep',
   dangerOutline: 'border-alert bg-surface text-alert hover:bg-alert-soft',
   wave: 'border-wave bg-wave text-white',

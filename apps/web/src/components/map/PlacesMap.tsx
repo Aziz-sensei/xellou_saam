@@ -17,7 +17,7 @@ export interface MapPlace {
   radiusKm?: number;
 }
 
-const COLOR = { vet: token('info'), off: token('field'), farm: token('forest'), draft: token('gold') } as const;
+const COLOR = { vet: token('info'), off: token('field'), farm: token('nuit'), draft: token('gold') } as const;
 
 const fc = (features: Feature[]): FeatureCollection => ({ type: 'FeatureCollection', features });
 

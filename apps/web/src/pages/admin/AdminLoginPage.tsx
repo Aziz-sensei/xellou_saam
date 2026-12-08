@@ -176,7 +176,7 @@ export function AdminLoginPage() {
           {step.kind === 'credentials' && (
             <form onSubmit={submitCredentials} className="grid gap-4">
               <h1 className="flex items-center gap-2 font-display text-2xl font-bold">
-                <LockKeyhole className="size-6 text-forest" aria-hidden />
+                <LockKeyhole className="size-6 text-nuit" aria-hidden />
                 {t('staff.title')}
               </h1>
               <label className="grid gap-1.5 font-bold">
@@ -247,13 +247,13 @@ export function AdminLoginPage() {
               </div>
               <ol className="m-0 grid list-none gap-4 p-0">
                 <li className="flex gap-3">
-                  <span className="grid size-7 flex-none place-items-center rounded-md bg-forest text-sm font-bold text-white">
+                  <span className="grid size-7 flex-none place-items-center rounded-md bg-nuit text-sm font-bold text-white">
                     1
                   </span>
                   <span className="pt-0.5">{t('staff.enrollStep1')}</span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="grid size-7 flex-none place-items-center rounded-md bg-forest text-sm font-bold text-white">
+                  <span className="grid size-7 flex-none place-items-center rounded-md bg-nuit text-sm font-bold text-white">
                     2
                   </span>
                   <div className="grid flex-1 gap-3 pt-0.5">
@@ -286,7 +286,7 @@ export function AdminLoginPage() {
                   </div>
                 </li>
                 <li className="flex gap-3">
-                  <span className="grid size-7 flex-none place-items-center rounded-md bg-forest text-sm font-bold text-white">
+                  <span className="grid size-7 flex-none place-items-center rounded-md bg-nuit text-sm font-bold text-white">
                     3
                   </span>
                   <div className="grid flex-1 gap-3 pt-0.5">

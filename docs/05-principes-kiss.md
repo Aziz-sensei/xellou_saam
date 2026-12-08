@@ -35,8 +35,8 @@
 Maquette : `design/refonte/direction-a.html`. Jetons : `apps/web/src/styles.css`.
 
 - **Logo du projet** (fourni le 8 décembre 2026) : bœuf, bélier et chèvre à collier sur la carte du Sénégal (`apps/web/src/assets/logo*.webp`, fond détouré). L'icône d'onglet reste la boucle : l'illustration est illisible à 16 px.
-- **Signature : la boucle d'oreille jaune** (`#F2C230`, toujours cernée d'encre). Elle porte le numéro du collier de la bête (XS‑0132 → « 0132 ») sur la photo, la liste, la fiche et l'alerte plein écran.
-- Palette : fond `#EEF0EB`, encre `#1B1F1A`, vert pâturage `#1D5B3C` (actions et menu), états inchangés dans leur sens (va bien, à surveiller, urgent, sans signal, écouter).
+- **Signature : la boucle d'oreille** (or `#E0AE4A`, toujours cernée d'encre). Elle porte le numéro du collier de la bête (XS‑0132 → « 0132 ») sur la photo, la liste, la fiche et l'alerte plein écran.
+- Palette (alignée sur le logo le 8 décembre 2026) : papier crème `#F3EFE7`, encre bleu-noir `#1E2430`, **bleu nuit `#294159`** (actions et menu), **terre cuite `#9A5039`** (titres de section seulement : trop proche de « à surveiller » pour servir ailleurs), **or `#E0AE4A`** (la boucle). Les couleurs d'état gardent leur sens et ne viennent pas du logo : va bien `#1E7A46`, à surveiller `#A95600`, urgent `#C1271D`, écouter `#1F5AA6`.
 - Traits fins au lieu de cartes, arrondis de 6 px, pas d'ombre sauf ce qui flotte, pas de dégradé.
 - L'état d'une bête est dit une seule fois (étiquette icône + mot + couleur), plus en triple (anneau + pastille + étiquette).
 - **Étiquettes seulement pour les exceptions** dans l'espace équipe : pas de « En service », « Actif », « Confirmé », « Nouvelle » ou « OK » répétés sur chaque ligne. Côté éleveur, l'état de chaque bête reste affiché (règle n°2).

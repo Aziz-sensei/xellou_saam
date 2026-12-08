@@ -70,7 +70,7 @@ export function CollarsPage() {
                 aria-pressed={state === s}
                 onClick={() => setFilter('etat', s)}
                 className={`inline-flex h-10 items-center gap-2 rounded-xl border-2 px-3 text-sm font-bold ${
-                  state === s ? 'border-forest bg-forest text-white' : 'border-line bg-surface text-ink-2'
+                  state === s ? 'border-nuit bg-nuit text-white' : 'border-line bg-surface text-ink-2'
                 }`}
               >
                 {s ? t(`adm.collars.state.${s}`) : t('adm.collars.allStates')}

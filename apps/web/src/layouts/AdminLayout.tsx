@@ -98,7 +98,7 @@ export function AdminLayout() {
           ))}
         </nav>
         <div className="mt-auto flex items-center gap-2.5 border-t border-line px-1.5 pt-3">
-          <span className="grid size-[38px] flex-none place-items-center rounded-lg bg-forest text-sm font-bold text-white">
+          <span className="grid size-[38px] flex-none place-items-center rounded-lg bg-nuit text-sm font-bold text-white">
             {initials}
           </span>
           <div className="min-w-0">

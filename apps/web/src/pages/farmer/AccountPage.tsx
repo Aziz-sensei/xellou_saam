@@ -22,7 +22,7 @@ export function AccountPage() {
     <FarmerPage title={t('account.title')}>
       <div className="mx-auto grid max-w-[560px] gap-4">
         <div className="card flex items-center gap-4 p-5">
-          <span className="grid size-16 flex-none place-items-center rounded-lg bg-sage font-display text-2xl font-bold text-forest">
+          <span className="grid size-16 flex-none place-items-center rounded-lg bg-sage font-display text-2xl font-bold text-nuit">
             {initials}
           </span>
           <div>

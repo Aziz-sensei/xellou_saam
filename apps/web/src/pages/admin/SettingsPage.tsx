@@ -542,7 +542,7 @@ function IntegrationsTab() {
           const live = r.data![key].live;
           return (
             <div key={key} className="card flex gap-3 p-4">
-              <span className="grid flex-none place-items-center text-forest">
+              <span className="grid flex-none place-items-center text-nuit">
                 <Icon className="size-6" aria-hidden />
               </span>
               <div className="min-w-0 flex-1">

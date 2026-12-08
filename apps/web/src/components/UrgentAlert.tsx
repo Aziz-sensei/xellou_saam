@@ -160,7 +160,7 @@ export function UrgentAlert({ id, onClose }: { id: string; onClose: () => void }
                 </button>
               )}
               {action === 'callVet' && (
-                <button type="button" className={`${big} border-white bg-white text-forest`} onClick={() => go(`/eleveur/veterinaire${a.animal ? `?bete=${a.animal.id}` : ''}`)}>
+                <button type="button" className={`${big} border-white bg-white text-nuit`} onClick={() => go(`/eleveur/veterinaire${a.animal ? `?bete=${a.animal.id}` : ''}`)}>
                   <Phone className="size-7" aria-hidden />
                   {t('actions.callVet')}
                 </button>

@@ -59,7 +59,7 @@ function Choice({
       aria-pressed={on}
       onClick={onClick}
       className={`relative flex min-h-14 items-center gap-3 rounded-lg border-2 px-4 text-lg font-bold ${
-        on ? 'border-emerald bg-ok-soft text-forest' : 'border-line bg-surface text-ink-2'
+        on ? 'border-emerald bg-ok-soft text-nuit' : 'border-line bg-surface text-ink-2'
       } ${className}`}
     >
       {children}
@@ -186,7 +186,7 @@ export function AnimalForm({
                 if (!otherBreed && !BREEDS[s].includes(breed)) setBreed('');
               }}
               className={`grid justify-items-center gap-2 rounded-lg border-2 p-3 text-lg font-bold ${
-                species === s ? 'border-emerald bg-ok-soft text-forest' : 'border-line bg-surface'
+                species === s ? 'border-emerald bg-ok-soft text-nuit' : 'border-line bg-surface'
               }`}
             >
               <SpeciesTile species={s} size={64} />

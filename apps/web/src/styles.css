@@ -6,8 +6,8 @@
 
 /*
  * Jetons — refonte « La boucle » (design/refonte/direction-a.html).
- * Une interface de plein air : fond gris-vert, encre presque noire, vert pâturage pour les actions,
- * et un seul accent, le jaune de la boucle d'oreille, toujours cerné d'encre.
+ * Palette alignée sur le logo : papier crème, encre bleu-noir, bleu nuit pour les actions, terre cuite
+ * pour les titres de section, et un seul accent, l'or de la boucle d'oreille, toujours cerné d'encre.
  * Toute décision visuelle vit ici ; les composants n'ont pas de valeur en dur.
  */
 @theme {
@@ -33,21 +33,23 @@
   --text-4xl--line-height: 1;
 
   /* Neutres teintés vers le pâturage */
-  --color-canvas: #eef0eb;
+  /* Neutres : le papier crème et l'encre bleu-noir du logo */
+  --color-canvas: #f3efe7;
   --color-surface: #ffffff;
-  --color-ink: #1b1f1a;
-  --color-ink-2: #3a413a;
-  --color-muted: #555c55;
-  --color-line: #d5d9d2;
-  --color-line-2: #e4e7e1;
-  --color-field: #8c938b; /* bord des champs : 3,1:1 sur blanc */
+  --color-ink: #1e2430;
+  --color-ink-2: #3e4451;
+  --color-muted: #5e6270;
+  --color-line: #ddd6ca;
+  --color-line-2: #ebe5db;
+  --color-field: #8e8a82; /* bord des champs : 3,4:1 sur blanc */
 
-  /* Marque */
-  --color-forest: #1d5b3c; /* pâturage : actions principales, menu actif */
-  --color-forest-deep: #154630;
+  /* Marque, tirée du logo (bœuf, bélier et chèvre sur la carte du Sénégal) */
+  --color-nuit: #294159; /* bleu nuit : actions principales, menu actif (blanc dessus 10,5:1) */
+  --color-nuit-deep: #1d3045;
+  --color-terre: #9a5039; /* terre cuite : titres de section seulement (5,1:1) — trop proche de « à surveiller » pour autre chose */
   --color-emerald: #1e7a46;
-  --color-sage: #e1ebe3;
-  --color-tag: #f2c230; /* la boucle d'oreille : accent rare, toujours cerné d'encre */
+  --color-sage: #e2e7ee; /* teinte claire du bleu nuit */
+  --color-tag: #e0ae4a; /* la boucle d'oreille, dans l'or du logo : accent rare, toujours cerné d'encre */
   --color-gold: #7a5600; /* ocre lisible : « en attente » */
   --color-gold-soft: #fbf1cf;
 
@@ -61,15 +63,15 @@
   --color-alert-deep: #9c1f17;
   --color-alert-soft: #f8e3e1;
   --color-alert-line: #e8b4ae;
-  --color-off: #555c55;
-  --color-off-soft: #e6e8e4;
+  --color-off: #5e6270;
+  --color-off-soft: #e9e6e0;
   --color-info: #1f5aa6;
   --color-info-soft: #e3ecf7;
 
   /* Fonds des silhouettes, par espèce */
   --color-sp-ovin: #e9dfcb;
-  --color-sp-bovin: #d7dce3;
-  --color-sp-caprin: #dce3d0;
+  --color-sp-bovin: #dcdde2;
+  --color-sp-caprin: #e3e0cc;
 
   /* Opérateurs de paiement (couleurs de leurs marques) */
   --color-wave: #1a8fe3;
@@ -88,7 +90,7 @@
 
   /* Les surfaces se séparent par des traits ; l'ombre est réservée à ce qui flotte. */
   --shadow-card: none;
-  --shadow-float: 0 12px 32px rgb(27 31 26 / 0.18), 0 2px 6px rgb(27 31 26 / 0.12);
+  --shadow-float: 0 12px 32px rgb(30 36 48 / 0.18), 0 2px 6px rgb(30 36 48 / 0.12);
 }
 
 @layer base {
@@ -133,7 +135,7 @@
     @apply rounded-[var(--radius-card)] border border-line bg-surface;
   }
   .section-title {
-    @apply mt-8 mb-3 flex items-center gap-3 font-display text-xl font-bold tracking-[0.04em] uppercase;
+    @apply mt-8 mb-3 flex items-center gap-3 font-display text-xl font-bold tracking-[0.04em] text-terre uppercase;
   }
   /*
    * Listes de l'équipe sur téléphone : chaque ligne du tableau devient un bloc empilé

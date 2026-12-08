@@ -149,7 +149,7 @@ export function HealthLog({
                     onClick={() => setType(ty)}
                     className={`grid min-h-20 justify-items-center gap-1 rounded-lg border-2 p-2.5 text-base font-bold ${
                       on
-                        ? 'border-emerald bg-ok-soft text-forest'
+                        ? 'border-emerald bg-ok-soft text-nuit'
                         : 'border-line bg-surface text-ink-2'
                     }`}
                   >
@@ -184,7 +184,7 @@ export function HealthLog({
                   }}
                   className={`min-h-14 rounded-lg border-2 px-3 text-lg font-bold ${
                     planned === p
-                      ? 'border-emerald bg-ok-soft text-forest'
+                      ? 'border-emerald bg-ok-soft text-nuit'
                       : 'border-line bg-surface text-ink-2'
                   }`}
                 >
