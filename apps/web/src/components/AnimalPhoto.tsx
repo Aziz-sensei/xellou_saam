@@ -2,6 +2,7 @@ import type { AnimalStatus, Species } from '@xellou/shared';
 import { ShieldAlert } from 'lucide-react';
 import { useAuthedImage } from '../lib/useAuthedImage';
 import { EarTag, tagNumber } from './EarTag';
+import { SpeciesIcon } from './SpeciesIcon';
 
 export type { Species };
 
@@ -11,37 +12,9 @@ const BG: Record<Species, string> = {
   caprin: 'bg-sp-caprin',
 };
 
-/** Silhouettes pleines, une par espèce, en attendant la vraie photo prise à la pose du collier. */
-function Silhouette({ species }: { species: Species }) {
-  return (
-    <svg viewBox="0 0 48 48" className="size-[62%] text-ink/70" fill="currentColor" aria-hidden>
-      {species === 'bovin' ? (
-        <>
-          <path d="M4 8c2 7 7 10 13 10l-1 3C9 21 4 16 4 8zM44 8c-2 7-7 10-13 10l1 3c7 0 12-5 12-13z" />
-          <ellipse cx="9" cy="22" rx="6" ry="3" />
-          <ellipse cx="39" cy="22" rx="6" ry="3" />
-          <rect x="13" y="14" width="22" height="26" rx="11" />
-        </>
-      ) : species === 'caprin' ? (
-        <>
-          <path d="M18 14C14 9 12 5 14 2c3 4 6 7 7 11zM30 14c4-5 6-9 4-12-3 4-6 7-7 11z" />
-          <ellipse cx="10" cy="20" rx="6" ry="2.6" transform="rotate(-25 10 20)" />
-          <ellipse cx="38" cy="20" rx="6" ry="2.6" transform="rotate(25 38 20)" />
-          <path d="M16 16h16l-2 20c-1 4-3 6-6 6s-5-2-6-6z" />
-          <path d="M21 40h6l-3 7z" />
-        </>
-      ) : (
-        <>
-          <circle cx="16" cy="15" r="7" />
-          <circle cx="32" cy="15" r="7" />
-          <circle cx="24" cy="11" r="8" />
-          <ellipse cx="9" cy="24" rx="6" ry="3" transform="rotate(-20 9 24)" />
-          <ellipse cx="39" cy="24" rx="6" ry="3" transform="rotate(20 39 24)" />
-          <ellipse cx="24" cy="29" rx="10" ry="13" />
-        </>
-      )}
-    </svg>
-  );
+/** Icône d'espèce, en attendant la vraie photo prise à la pose du collier. Trait plus fin quand l'icône est grande. */
+function Silhouette({ species, size }: { species: Species; size: number }) {
+  return <SpeciesIcon species={species} className="size-[58%] text-ink-2" strokeWidth={size >= 72 ? 1.5 : 1.75} />;
 }
 
 /**
@@ -80,7 +53,7 @@ export function AnimalPhoto({
       role="img"
       aria-label={name}
     >
-      {src ? <img src={src} alt="" className="size-full rounded-lg object-cover" /> : <Silhouette species={species} />}
+      {src ? <img src={src} alt="" className="size-full rounded-lg object-cover" /> : <Silhouette species={species} size={size} />}
       {stolen && (
         <span className="absolute -top-2 -left-2 grid size-8 place-items-center rounded-sm bg-alert text-white">
           <ShieldAlert className="size-5" aria-hidden />
@@ -103,7 +76,7 @@ export function SpeciesTile({ species, size = 72 }: { species: Species; size?: n
       style={{ width: size, height: size }}
       aria-hidden
     >
-      <Silhouette species={species} />
+      <Silhouette species={species} size={size} />
     </span>
   );
 }

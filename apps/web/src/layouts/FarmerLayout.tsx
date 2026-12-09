@@ -60,8 +60,8 @@ function FarmerShell() {
   const closeUrgent = useCallback(() => setUrgentId(null), []);
 
   return (
-    <div className="min-h-dvh text-base md:grid md:grid-cols-[248px_1fr]">
-      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-surface px-4 py-[22px] md:flex">
+    <div className="min-h-dvh text-base lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-surface px-4 py-[22px] lg:flex">
         <div className="flex items-center gap-3 px-1.5 pb-6">
           <Logo size={52} label="" />
           <div>
@@ -124,7 +124,7 @@ function FarmerShell() {
       {urgentId && <UrgentAlert key={urgentId} id={urgentId} onClose={closeUrgent} />}
 
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-surface px-1 pt-1.5 pb-[calc(8px+env(safe-area-inset-bottom))] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-surface px-1 pt-1.5 pb-[calc(8px+env(safe-area-inset-bottom))] lg:hidden"
         aria-label={t('nav.menu')}
       >
         {NAV.map(({ to, icon: Icon, key }) => (
@@ -182,7 +182,7 @@ export function FarmerPage({
   return (
     <>
       <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-line bg-surface px-3.5 py-2.5 md:px-7 md:py-3.5">
-        <span className="md:hidden">
+        <span className="lg:hidden">
           <Logo size={40} />
         </span>
         <h1 className="min-w-0 truncate font-display text-2xl leading-tight font-bold md:text-3xl">
@@ -218,7 +218,7 @@ export function FarmerPage({
           </Link>
         </div>
       </header>
-      <main className="max-w-[1120px] px-3.5 pt-4 pb-28 md:px-7 md:pt-[26px] md:pb-16">
+      <main className="max-w-[1120px] px-3.5 pt-4 pb-28 md:px-7 md:pt-[26px] lg:pb-16">
         {children}
       </main>
     </>
