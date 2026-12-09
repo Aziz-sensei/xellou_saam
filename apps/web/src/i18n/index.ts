@@ -13,10 +13,13 @@ import srr from './locales/srr.json';
 export const STORAGE_KEY = 'xs.lang';
 export const TRANSLATED: readonly LanguageCode[] = ['fr'];
 
+/** Une langue pas encore traduite ne peut pas être choisie (écran Langue) ; un ancien choix repasse au français. */
+export function isTranslated(code: string): code is LanguageCode {
+  return LANGUAGES.some((l) => l.code === code) && TRANSLATED.includes(code as LanguageCode);
+}
+
 const saved = localStorage.getItem(STORAGE_KEY);
-const initial: LanguageCode = LANGUAGES.some((l) => l.code === saved)
-  ? (saved as LanguageCode)
-  : 'fr';
+const initial: LanguageCode = saved && isTranslated(saved) ? saved : 'fr';
 
 void i18n.use(initReactI18next).init({
   resources: {

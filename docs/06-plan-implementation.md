@@ -269,6 +269,12 @@ Chaque lot se termine par une démonstration et un point d'avancement. Le lot su
 - **Finance** : les frais de transfert apparaissent dans les rapports (« dont frais de transfert ») et dans l'export CSV (colonne « Objet »), mais pas dans l'historique des abonnements de l'éleveur.
 - **Accès sans nouveau menu** (règle KISS des 5 menus) : bandeau sur l'accueil de l'acheteur, « Mes messages », et « Mes ventes et achats » dans Mon compte.
 
+### Périmètre de la version pilote (décidé le 09/12/2026)
+
+- **Paiements simulés** tant que les API Wave / Orange Money ne sont pas disponibles (mode préproduction, bandeau « Démonstration »).
+- **Wolof, pulaar et sérère pas encore disponibles** (ni à l'écrit ni à la voix). Écran Langue : seules les langues traduites peuvent être choisies ; les autres sont affichées « Bientôt », sans bouton. Un ancien choix d'une langue non traduite repasse au français. La langue parlée de l'éleveur reste enregistrée dans sa fiche (utile pour le choix du vétérinaire et les futurs messages vocaux).
+- **Bouton « Écouter »** : voix française du téléphone. S'il n'a aucune voix française, le bouton est masqué plutôt que de rester muet. À vérifier sur les téléphones du pilote.
+
 ## 5. Suivi d'avancement
 
 | Lot | État | Date |

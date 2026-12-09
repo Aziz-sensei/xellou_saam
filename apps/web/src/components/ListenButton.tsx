@@ -1,6 +1,6 @@
 import { Volume2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { speak } from '../lib/speak';
+import { speak, useCanSpeak } from '../lib/speak';
 
 /** Règle KISS n°3 : tout message important peut s'écouter. */
 export function ListenButton({
@@ -16,6 +16,8 @@ export function ListenButton({
   compact?: boolean;
 }) {
   const { t } = useTranslation();
+  const canSpeak = useCanSpeak();
+  if (!canSpeak) return null;
   return (
     <button
       type="button"

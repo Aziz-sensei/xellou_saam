@@ -43,7 +43,8 @@
     "title": "Choisissez votre langue",
     "hint": "Touchez le haut-parleur pour écouter.",
     "listenTo": "Écouter {{name}}",
-    "pending": "Traduction en préparation : l'application s'affiche en français pour le moment."
+    "soon": "Bientôt",
+    "soonHint": "Les autres langues arrivent bientôt. Pour le moment, l'application est en français."
   },
   "home": {
     "needYou_one": "{{count}} bête a besoin de vous",

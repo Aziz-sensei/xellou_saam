@@ -1,10 +1,10 @@
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Info, Volume2 } from 'lucide-react';
+import { Volume2 } from 'lucide-react';
 import { LANGUAGES, type LanguageCode } from '@xellou/shared';
 import { Logo } from '../components/Logo';
-import { setLanguage, TRANSLATED } from '../i18n';
-import { speak } from '../lib/speak';
+import { isTranslated, setLanguage } from '../i18n';
+import { speak, useCanSpeak } from '../lib/speak';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 const SUBTITLE: Record<LanguageCode, string> = {
@@ -19,7 +19,10 @@ export function LanguagePage() {
   const { t, i18n } = useTranslation();
   useDocumentTitle(t('language.title'));
   const navigate = useNavigate();
-  const pending = !TRANSLATED.includes(i18n.language as LanguageCode);
+  const canSpeak = useCanSpeak();
+  // Langues traduites d'abord ; les autres sont affichées « Bientôt », sans pouvoir être choisies.
+  const ready = LANGUAGES.filter((l) => isTranslated(l.code));
+  const soon = LANGUAGES.filter((l) => !isTranslated(l.code));
 
   return (
     <div className="grid min-h-dvh place-items-center px-[18px] py-7 text-base">
@@ -28,8 +31,8 @@ export function LanguagePage() {
           <Logo size={150} />
         </span>
         <h1 className="font-display text-3xl font-bold">{t('language.title')}</h1>
-        <p className="mb-1.5 text-ink-2">{t('language.hint')}</p>
-        {LANGUAGES.map((l) => (
+        {canSpeak && <p className="mb-1.5 text-ink-2">{t('language.hint')}</p>}
+        {ready.map((l) => (
           <div
             key={l.code}
             className={`flex min-h-[84px] items-center gap-4 rounded-lg border-2 bg-surface px-[22px] ${
@@ -45,23 +48,37 @@ export function LanguagePage() {
               }}
             >
               {l.name}
-              <small className="block font-sans text-sm font-normal text-muted">{SUBTITLE[l.code]}</small>
+              {SUBTITLE[l.code] !== l.name && (
+                <small className="block font-sans text-sm font-normal text-muted">{SUBTITLE[l.code]}</small>
+              )}
             </button>
-            <button
-              type="button"
-              className="grid size-[52px] place-items-center rounded-lg bg-info-soft text-info"
-              aria-label={t('language.listenTo', { name: SUBTITLE[l.code] })}
-              onClick={() => speak(SUBTITLE[l.code])}
-            >
-              <Volume2 className="size-6" aria-hidden />
-            </button>
+            {canSpeak && (
+              <button
+                type="button"
+                className="grid size-[52px] place-items-center rounded-lg bg-info-soft text-info"
+                aria-label={t('language.listenTo', { name: SUBTITLE[l.code] })}
+                onClick={() => speak(SUBTITLE[l.code])}
+              >
+                <Volume2 className="size-6" aria-hidden />
+              </button>
+            )}
           </div>
         ))}
-        {pending && (
-          <div className="flex items-start gap-3 rounded-lg bg-gold-soft p-4 text-left text-sm text-gold">
-            <Info className="size-[22px] flex-none" aria-hidden />
-            {t('language.pending')}
-          </div>
+        {soon.length > 0 && (
+          <>
+            <ul className="m-0 grid list-none gap-2 p-0" aria-label={t('language.soon')}>
+              {soon.map((l) => (
+                <li
+                  key={l.code}
+                  className="flex min-h-[60px] items-center justify-between gap-4 rounded-lg border-2 border-dashed border-line px-[22px] text-left text-muted"
+                >
+                  <span className="font-display text-2xl font-bold">{l.name}</span>
+                  <span className="text-sm font-bold uppercase tracking-wide">{t('language.soon')}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="m-0 text-sm text-muted">{t('language.soonHint')}</p>
+          </>
         )}
       </div>
     </div>
