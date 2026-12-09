@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect, useMemo, useState } from 'react';
+import { type FormEvent, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
@@ -73,7 +73,13 @@ function VetForm({ vet }: { vet?: Vet & { contacts: number } }) {
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => setSaved(false), [fullName, clinic, phone, location, slots, isPartner]);
+  // Une modification après l'enregistrement efface « Enregistré ».
+  const fields = [fullName, clinic, phone, location, slots, isPartner];
+  const [savedFields, setSavedFields] = useState(fields);
+  if (fields.some((v, i) => !Object.is(v, savedFields[i]))) {
+    setSavedFields(fields);
+    if (saved) setSaved(false);
+  }
 
   const radius = Number(coverageKm);
   const places = useMemo<MapPlace[]>(

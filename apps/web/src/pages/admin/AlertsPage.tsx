@@ -241,7 +241,12 @@ function AlertPanel({ id, onBack, onChanged }: { id: string; onBack: () => void;
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
   const [problem, setProblem] = useState<string | null>(null);
-  useEffect(() => setProblem(null), [id]);
+  // Autre alerte affichée : l'ancien message d'erreur disparaît.
+  const [shownId, setShownId] = useState(id);
+  if (shownId !== id) {
+    setShownId(id);
+    setProblem(null);
+  }
 
   if (!a) {
     return error != null ? <LoadError error={error} onRetry={reload} /> : <Skeleton rows={6} />;

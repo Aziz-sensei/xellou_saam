@@ -1,7 +1,6 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import {
   alertSmsText,
-  isReduced,
   type AlertSeverity,
   type AlertType,
   groupedSmsText,

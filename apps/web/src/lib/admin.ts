@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import type { Me } from './api';
 import type { Farm } from './herd';
 
-export interface BreederFarm extends Pick<
+export type BreederFarm = Pick<
   Farm,
   'id' | 'name' | 'region' | 'commune' | 'animalCount' | 'paidUntil' | 'subscriptionState'
-> {}
+>;
 
 export interface Breeder {
   id: string;

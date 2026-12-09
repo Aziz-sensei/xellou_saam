@@ -50,9 +50,7 @@ export function PayPage() {
   const [result, setResult] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
 
   // Une demande en attente (page rechargée pendant la validation) reprend là où elle était.
-  useEffect(() => {
-    if (data?.pending && !current) setCurrent(data.pending);
-  }, [data, current]);
+  if (data?.pending && !current) setCurrent(data.pending);
 
   const settle = useCallback(
     (p: Payment) => {

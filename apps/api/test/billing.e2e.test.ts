@@ -172,7 +172,7 @@ describe('Notifications signées des fournisseurs', () => {
     const note = await prisma.notification.findFirstOrThrow({
       where: { userId: moussaId, templateKey: 'billing.received', channel: 'sms', createdAt: { gte: startedAt } },
     });
-    expect((note.payload as { text: string }).text).toMatch(/paiement reçu, 25 200 FCFA\. \+30 jours/);
+    expect((note.payload as { text: string }).text).toMatch(/paiement reçu, 25\u00a0200\u00a0FCFA\. \+30 jours/);
   });
 
   it('un montant différent de la demande est refusé, sans jours ajoutés', async () => {

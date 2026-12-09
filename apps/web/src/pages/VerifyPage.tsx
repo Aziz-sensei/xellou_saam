@@ -26,6 +26,8 @@ export function VerifyPage() {
 
   useEffect(() => {
     if (!code) {
+      // Chaque code de l'adresse lance (ou annule) une vérification réseau dans cet effet.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setState({ kind: 'idle' });
       return;
     }

@@ -1,4 +1,14 @@
-import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from 'react';
+import {
+  createContext,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { io, type Socket } from 'socket.io-client';
 import { useAuth } from '../auth/AuthProvider';
 import { getAccessToken, refreshSession } from './api';
@@ -59,16 +69,15 @@ export function RealtimeProvider({ children }: { children: ReactNode }) {
     };
   }, [userId]);
 
-  const value = useRef<RealtimeValue>({
-    connected: false,
-    on: (event, fn) => {
-      const set = listeners.current.get(event) ?? new Set();
-      set.add(fn);
-      listeners.current.set(event, set);
-      return () => set.delete(fn);
-    },
-  });
-  return <Ctx.Provider value={{ ...value.current, connected }}>{children}</Ctx.Provider>;
+  // « on » reste la même fonction pendant toute la vie du composant (les abonnements ne sont pas refaits).
+  const on = useCallback<RealtimeValue['on']>((event, fn) => {
+    const set = listeners.current.get(event) ?? new Set();
+    set.add(fn);
+    listeners.current.set(event, set);
+    return () => set.delete(fn);
+  }, []);
+  const value = useMemo(() => ({ connected, on }), [connected, on]);
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
 export function useRealtime() {
@@ -79,7 +88,9 @@ export function useRealtime() {
 export function useLive(events: LiveEvent | LiveEvent[], fn: Listener) {
   const { on } = useRealtime();
   const ref = useRef(fn);
-  ref.current = fn;
+  useLayoutEffect(() => {
+    ref.current = fn;
+  });
   const key = Array.isArray(events) ? events.join(',') : events;
   useEffect(() => {
     const offs = key.split(',').map((e) => on(e as LiveEvent, (d) => ref.current(d)));

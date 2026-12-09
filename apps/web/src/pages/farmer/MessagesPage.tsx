@@ -30,9 +30,9 @@ export function MessagesPage() {
   useLiveReload(['notification', 'alert', 'reconnect'], reload);
   // Ouverts = lus. On garde l'affichage « nouveau » jusqu'au prochain passage.
   const [fresh, setFresh] = useState<Set<string> | null>(null);
+  if (data && fresh === null) setFresh(new Set(data.items.filter((n) => !n.readAt).map((n) => n.id)));
   useEffect(() => {
     if (!data) return;
-    setFresh((f) => f ?? new Set(data.items.filter((n) => !n.readAt).map((n) => n.id)));
     if (data.unread > 0) {
       void api('/notifications/read', { method: 'POST', body: {} }).then(reloadUnread, () => undefined);
     }

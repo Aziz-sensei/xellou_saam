@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import type { GeoJSONSource, LngLatBoundsLike, MapMouseEvent } from 'maplibre-gl';
 import type { Feature, FeatureCollection } from 'geojson';
@@ -127,9 +127,12 @@ export default function FarmMap({
   const waiting = useRef<((m: maplibregl.Map) => void)[]>([]);
   const markers = useRef<maplibregl.Marker[]>([]);
   const clickRef = useRef(onMapClick);
-  clickRef.current = onMapClick;
   const selectRef = useRef(onSelect);
-  selectRef.current = onSelect;
+  // Toujours les gestionnaires les plus récents, sans recréer la carte.
+  useLayoutEffect(() => {
+    clickRef.current = onMapClick;
+    selectRef.current = onSelect;
+  });
   const fitted = useRef(false);
 
   // Création de la carte (une seule fois).
