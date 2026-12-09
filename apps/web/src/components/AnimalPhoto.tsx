@@ -2,7 +2,9 @@ import type { AnimalStatus, Species } from '@xellou/shared';
 import { ShieldAlert } from 'lucide-react';
 import { useAuthedImage } from '../lib/useAuthedImage';
 import { EarTag, tagNumber } from './EarTag';
-import { SpeciesIcon } from './SpeciesIcon';
+import ovinHead from '../assets/species/ovin.webp';
+import bovinHead from '../assets/species/bovin.webp';
+import caprinHead from '../assets/species/caprin.webp';
 
 export type { Species };
 
@@ -12,9 +14,21 @@ const BG: Record<Species, string> = {
   caprin: 'bg-sp-caprin',
 };
 
-/** Icône d'espèce, en attendant la vraie photo prise à la pose du collier. Trait plus fin quand l'icône est grande. */
-function Silhouette({ species, size }: { species: Species; size: number }) {
-  return <SpeciesIcon species={species} className="size-[58%] text-ink-2" strokeWidth={size >= 72 ? 1.5 : 1.75} />;
+/** Tête de l'espèce (photo type, 320 px), en attendant la vraie photo prise à la pose du collier. */
+const HEAD: Record<Species, string> = { ovin: ovinHead, bovin: bovinHead, caprin: caprinHead };
+
+function SpeciesHead({ species }: { species: Species }) {
+  return (
+    <img
+      src={HEAD[species]}
+      alt=""
+      width={320}
+      height={320}
+      loading="lazy"
+      decoding="async"
+      className="size-full rounded-lg object-cover"
+    />
+  );
 }
 
 /**
@@ -53,7 +67,7 @@ export function AnimalPhoto({
       role="img"
       aria-label={name}
     >
-      {src ? <img src={src} alt="" className="size-full rounded-lg object-cover" /> : <Silhouette species={species} size={size} />}
+      {src ? <img src={src} alt="" className="size-full rounded-lg object-cover" /> : <SpeciesHead species={species} />}
       {stolen && (
         <span className="absolute -top-2 -left-2 grid size-8 place-items-center rounded-sm bg-alert text-white">
           <ShieldAlert className="size-5" aria-hidden />
@@ -76,7 +90,7 @@ export function SpeciesTile({ species, size = 72 }: { species: Species; size?: n
       style={{ width: size, height: size }}
       aria-hidden
     >
-      <Silhouette species={species} size={size} />
+      <SpeciesHead species={species} />
     </span>
   );
 }
