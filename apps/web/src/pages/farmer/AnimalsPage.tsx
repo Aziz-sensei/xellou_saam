@@ -112,12 +112,12 @@ export function AnimalsPage() {
         ) : shown.length === 0 ? (
           <p className="m-0 border-y border-line py-8 text-lg text-ink-2">{t('animals.empty')}</p>
         ) : (
-          <ul className="-mx-3.5 m-0 grid list-none border-t border-line p-0 sm:mx-0 sm:grid-cols-2 sm:border-l xl:grid-cols-3">
+          <ul className="-mx-3.5 m-0 grid list-none border-t border-line p-0 sm:mx-0 sm:grid-cols-[repeat(auto-fill,minmax(18rem,1fr))] sm:border-l">
             {shown.map((a) => (
               <li key={a.id} className="border-b border-line bg-surface sm:border-r">
                 <Link
                   to={`/eleveur/betes/${a.id}`}
-                  className={`flex h-full items-center gap-6 py-4 pr-3 pl-4 hover:bg-line-2/60 ${
+                  className={`flex h-full items-center gap-4 py-4 pr-3 pl-4 hover:bg-line-2/60 sm:gap-6 ${
                     a.lifeStatus === 'stolen' ? 'bg-alert-soft' : ''
                   }`}
                 >
@@ -135,7 +135,7 @@ export function AnimalsPage() {
                     <span className="truncate text-ink-2">
                       {t(`species.${a.species}`)} · {a.breed}
                     </span>
-                    <AnimalStatePill animal={a} />
+                    <AnimalStatePill animal={a} size="sm" />
                   </div>
                   <ChevronRight className="size-6 flex-none text-muted" aria-hidden />
                 </Link>

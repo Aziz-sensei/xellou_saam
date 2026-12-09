@@ -19,8 +19,13 @@ npm run dev                              # Web : http://127.0.0.1:5173
 npm test                                 # tests unitaires
 npm run test:e2e                         # tests de bout en bout (base et Redis démarrés)
 npm run typecheck
+npm run lint                             # ESLint (TypeScript + règles React)
 npm run build
 ```
+
+Les tests de bout en bout lisent les mesures des dernières 24 h : si la base a été remplie il y a plusieurs jours, relancez `npm run db:seed` avant.
+
+ESLint utilise TypeScript 6 (paquet `typescript6`) car typescript-eslint n'est pas encore compatible avec TypeScript 7 ; la vérification des types et le build restent en TypeScript 7 (voir `eslint.config.mjs`).
 
 ## Comptes de démonstration (développement)
 

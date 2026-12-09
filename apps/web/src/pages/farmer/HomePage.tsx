@@ -1,9 +1,11 @@
+import { useSyncExternalStore } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
   CalendarCheck,
   ChevronRight,
   CircleCheck,
+  Clock,
   FileText,
   MapPin,
   Phone,
@@ -12,7 +14,7 @@ import {
 import { alertAction, daysRemaining, type AnimalStatus } from '@xellou/shared';
 import { FarmerPage } from '../../layouts/FarmerLayout';
 import { AnimalPhoto, SpeciesTile } from '../../components/AnimalPhoto';
-import { STATUS_META } from '../../components/Status';
+import { AnimalStatePill, STATUS_META } from '../../components/Status';
 import { ButtonLink, buttonClass } from '../../components/Button';
 import { ListenButton } from '../../components/ListenButton';
 import { LoadError, Skeleton } from '../../components/LoadState';
@@ -20,6 +22,7 @@ import { useHerd } from '../../farmer/HerdContext';
 import { PlanBanner } from '../../components/PlanBanner';
 import { OffersBanner } from '../../components/OffersBanner';
 import { alertText, type AnimalSummary } from '../../lib/herd';
+import { timeAgo } from '../../lib/fleet';
 
 const ORDER: Record<AnimalStatus, number> = { alert: 0, watch: 1, off: 2, ok: 3 };
 const HERD_ORDER: AnimalStatus[] = ['ok', 'watch', 'alert', 'off'];
@@ -44,7 +47,7 @@ function HerdBar({ counts }: { counts: Record<AnimalStatus, number> }) {
           <i key={s} className={`block h-full ${BAR[s]}`} style={{ flex: counts[s] }} />
         ))}
       </div>
-      <ul className="m-0 grid list-none grid-cols-2 gap-x-4 gap-y-1 p-0">
+      <ul className="m-0 grid list-none grid-cols-1 gap-x-4 gap-y-1 p-0 min-[360px]:grid-cols-2">
         {HERD_ORDER.map((s) => {
           const { icon: Icon } = STATUS_META[s];
           return (
@@ -88,10 +91,25 @@ function useTodo(animals: AnimalSummary[]) {
     });
 }
 
+/** Vrai sur les petits téléphones (moins de 400 px de large). */
+function useNarrow() {
+  const query = '(max-width: 399px)';
+  return useSyncExternalStore(
+    (cb) => {
+      const m = window.matchMedia(query);
+      m.addEventListener('change', cb);
+      return () => m.removeEventListener('change', cb);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}
+
 export function HomePage() {
   const { t, i18n } = useTranslation();
   const { animals, farms, loading, error, reload } = useHerd();
   const todo = useTodo(animals);
+  const narrow = useNarrow();
 
   if (loading) {
     return (
@@ -168,19 +186,28 @@ export function HomePage() {
             {todo.map(({ a, title, detail, action }) => (
               <li
                 key={a.id}
-                className="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-4 px-4 pt-4 pb-5 md:grid-cols-[auto_1fr_minmax(260px,auto)] md:px-5"
+                className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 px-4 pt-4 pb-5 sm:gap-x-5 md:grid-cols-[auto_1fr_minmax(260px,auto)] md:px-5"
               >
                 <Link to={`/eleveur/betes/${a.id}`} aria-label={a.name} className="pr-3 pb-3">
                   <AnimalPhoto
                     species={a.species}
-                    size={76}
+                    size={narrow ? 60 : 76}
                     name={a.name}
                     photoUrl={a.photoUrl}
                     collar={a.collar?.serial}
                     stolen={a.lifeStatus === 'stolen'}
                   />
                 </Link>
-                <div>
+                <div className="min-w-0">
+                  <div className="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <AnimalStatePill animal={a} size="sm" />
+                    {a.topAlert && (
+                      <span className="inline-flex items-center gap-1 text-sm text-muted">
+                        <Clock className="size-4" aria-hidden />
+                        {timeAgo(t, a.topAlert.raisedAt)}
+                      </span>
+                    )}
+                  </div>
                   <h3 className="text-lg font-bold">{title}</h3>
                   <p className="mt-0.5 text-ink-2">{detail}</p>
                 </div>
@@ -258,7 +285,7 @@ export function HomePage() {
               <Link
                 key={a.id}
                 to={`/eleveur/betes/${a.id}`}
-                className="grid min-w-24 justify-items-center gap-3 pr-3 text-center leading-tight font-bold"
+                className="grid min-w-24 flex-none justify-items-center gap-2 pr-3 text-center leading-tight font-bold"
               >
                 <AnimalPhoto
                   species={a.species}
@@ -269,6 +296,7 @@ export function HomePage() {
                   stolen={a.lifeStatus === 'stolen'}
                 />
                 <span>{a.name}</span>
+                <AnimalStatePill animal={a} size="sm" />
               </Link>
             ))}
           </div>

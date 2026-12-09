@@ -83,4 +83,4 @@ export function planHeadline(t: TFunction, s: { state: SubscriptionState | null;
   return t('pay.paidFor', { count: s.daysLeft });
 }
 
-export const fcfaSpoken = (n: number) => formatFcfa(n).replace(/ /g, ' ');
+export const fcfaSpoken = (n: number) => formatFcfa(n).replace(/\u00a0/g, ' ');

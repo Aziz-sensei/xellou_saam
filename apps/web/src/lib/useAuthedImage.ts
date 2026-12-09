@@ -12,6 +12,8 @@ export function useAuthedImage(path: string | null | undefined): string | null {
   const [src, setSrc] = useState<string | null>(null);
   useEffect(() => {
     if (!path) {
+      // Plus de photo à charger : on efface l'ancienne (même effet que le chargement réseau ci-dessous).
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSrc(null);
       return;
     }

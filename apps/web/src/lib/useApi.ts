@@ -18,6 +18,8 @@ export function useApi<T>(path: string | null) {
   useEffect(() => {
     if (!path) return;
     let alive = true;
+    // Début d'un chargement réseau : l'état « en cours » est lié à la requête lancée ici.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setState((s) => ({ data: s.data, loading: true }));
     api<T>(path)
       .then((data) => alive && setState({ data, loading: false }))

@@ -46,7 +46,8 @@ export function HealthLog({
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const now = Date.now();
+  // Heure figée à l'ouverture de l'écran (un soin « en retard » ne change pas pendant l'affichage).
+  const [now] = useState(() => Date.now());
   const today = new Date().toISOString().slice(0, 10);
 
   async function save(ev: FormEvent) {

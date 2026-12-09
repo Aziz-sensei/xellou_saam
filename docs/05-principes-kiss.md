@@ -42,6 +42,9 @@ Maquette : `design/refonte/direction-a.html`. Jetons : `apps/web/src/styles.css`
 - **Étiquettes seulement pour les exceptions** dans l'espace équipe : pas de « En service », « Actif », « Confirmé », « Nouvelle » ou « OK » répétés sur chaque ligne. Côté éleveur, l'état de chaque bête reste affiché (règle n°2).
 - **Pas d'animation en boucle** (ni clignotement de chargement, ni roue qui tourne) ; pas d'emoji : des icônes Lucide.
 - **Arrondis concentriques** : un élément collé dans un cadre prend l'arrondi du cadre moins la bordure et l'écart (jeton `--radius-xs` = 2 px dans un cadre de 6 px).
+- **Icônes d'espèce** (9 décembre 2026) : mouton, taureau et chèvre de face, au trait, dans le style Lucide (`SpeciesIcon`), à la place des silhouettes pleines, en attendant les vraies photos. Le taureau vient de @lucide/lab (licence ISC).
+- **Badges côté éleveur** (9 décembre 2026) : l'état de la bête (icône + mot + couleur, liseré fin) apparaît dans « À faire maintenant » avec l'heure de l'alerte, et sous chaque vignette du bandeau « Mes bêtes ». Deux tailles : normale (en-têtes) et petite (listes).
+- **Responsive** : menu latéral de l'éleveur à partir de 1024 px ; en dessous (téléphone et tablette), menu en bas et pleine largeur. Grille « Mes bêtes » selon la place disponible (colonnes d'au moins 18 rem). Vérifié sans débordement de 320 à 1280 px sur toutes les pages.
 
 **Écart assumé avec « À éviter » ci-dessous :** le numéro sur la boucle est un code. Il est montré sans préfixe, sur la forme que l'éleveur connaît (la boucle d'oreille réelle), comme un repère visuel à reconnaître et non un texte à lire ; le nom et la photo restent premiers. À valider pendant le test terrain avec les éleveurs (points ouverts).
 

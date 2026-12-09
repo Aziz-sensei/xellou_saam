@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect, useMemo, useState } from 'react';
+import { type FormEvent, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
@@ -73,7 +73,13 @@ function VetForm({ vet }: { vet?: Vet & { contacts: number } }) {
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => setSaved(false), [fullName, clinic, phone, location, slots, isPartner]);
+  // Une modification après l'enregistrement efface « Enregistré ».
+  const fields = [fullName, clinic, phone, location, slots, isPartner];
+  const [savedFields, setSavedFields] = useState(fields);
+  if (fields.some((v, i) => !Object.is(v, savedFields[i]))) {
+    setSavedFields(fields);
+    if (saved) setSaved(false);
+  }
 
   const radius = Number(coverageKm);
   const places = useMemo<MapPlace[]>(
@@ -221,7 +227,7 @@ function VetForm({ vet }: { vet?: Vet & { contacts: number } }) {
                   .sort((a, b) => WEEK.indexOf(a.s.weekday) - WEEK.indexOf(b.s.weekday) || a.s.opens.localeCompare(b.s.opens))
                   .map(({ s, i }) => (
                     <li key={i} className="grid gap-1">
-                      <div className="grid grid-cols-[1fr_1fr_auto] items-center gap-2 sm:grid-cols-[minmax(7rem,1fr)_8rem_auto_8rem_auto]">
+                      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-2 sm:grid-cols-[minmax(7rem,1fr)_8rem_auto_8rem_auto]">
                         <select
                           className={`${inline} col-span-3 w-full sm:col-span-1`}
                           value={s.weekday}
@@ -234,9 +240,9 @@ function VetForm({ vet }: { vet?: Vet & { contacts: number } }) {
                             </option>
                           ))}
                         </select>
-                        <input type="time" className={`${inline} w-full`} value={s.opens} onChange={(e) => setSlot(i, { opens: e.target.value })} aria-label={t('adm.vets.opens')} />
+                        <input type="time" className={`${inline} w-full min-w-0`} value={s.opens} onChange={(e) => setSlot(i, { opens: e.target.value })} aria-label={t('adm.vets.opens')} />
                         <ArrowRight aria-hidden className="hidden size-5 flex-none text-muted sm:block" />
-                        <input type="time" className={`${inline} w-full`} value={s.closes} onChange={(e) => setSlot(i, { closes: e.target.value })} aria-label={t('adm.vets.closes')} aria-invalid={!!slotError(i)} />
+                        <input type="time" className={`${inline} w-full min-w-0`} value={s.closes} onChange={(e) => setSlot(i, { closes: e.target.value })} aria-label={t('adm.vets.closes')} aria-invalid={!!slotError(i)} />
                         <Button size="sm" variant="dangerOutline" onClick={() => setSlots((x) => x.filter((_, j) => j !== i))} aria-label={t('adm.vets.removeSlot')}>
                           <Trash2 aria-hidden />
                         </Button>

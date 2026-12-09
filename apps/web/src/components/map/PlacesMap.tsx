@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import type { GeoJSONSource } from 'maplibre-gl';
 import type { Feature, FeatureCollection } from 'geojson';
@@ -46,9 +46,12 @@ export default function PlacesMap({
   const waiting = useRef<((m: maplibregl.Map) => void)[]>([]);
   const markers = useRef<maplibregl.Marker[]>([]);
   const clickRef = useRef(onMapClick);
-  clickRef.current = onMapClick;
   const selectRef = useRef(onSelect);
-  selectRef.current = onSelect;
+  // Toujours les gestionnaires les plus récents, sans recréer la carte.
+  useLayoutEffect(() => {
+    clickRef.current = onMapClick;
+    selectRef.current = onSelect;
+  });
   const fitted = useRef(false);
 
   const whenReady = (fn: (m: maplibregl.Map) => void) => {
@@ -118,7 +121,7 @@ export default function PlacesMap({
         ),
       );
     });
-  }, [places, selectedId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [places, selectedId]);
 
   // Pastilles nommées (le nom est toujours écrit, la couleur ne suffit jamais).
   useEffect(() => {
@@ -150,7 +153,7 @@ export default function PlacesMap({
         m.fitBounds(b, { padding: { top: 30, left: 30, right: 120, bottom: 30 }, maxZoom: 13, duration: 0 });
       }
     });
-  }, [places, selectedId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [places, selectedId]);
 
   return <div ref={box} className={`xs-map w-full ${className}`} role="region" aria-label={label} />;
 }
