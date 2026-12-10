@@ -13,5 +13,7 @@ COPY apps/web apps/web
 RUN npm run build -w @xellou/web
 
 FROM caddy:2-alpine
-COPY deploy/Caddyfile /etc/caddy/Caddyfile
+# Railway : CADDYFILE=deploy/railway/Caddyfile (variable du service, passée à la construction).
+ARG CADDYFILE=deploy/Caddyfile
+COPY ${CADDYFILE} /etc/caddy/Caddyfile
 COPY --from=build /app/apps/web/dist /srv
