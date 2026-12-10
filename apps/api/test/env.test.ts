@@ -52,6 +52,13 @@ describe('configuration', () => {
     );
     expect(validateEnv(ok).DEV_LOGIN_ANY).toBe(false);
   });
+  it('connexion de démonstration (DEMO_ANY_CODE) : permise en préproduction, refusée en production', () => {
+    expect(validateEnv({ ...online, APP_ENV: 'staging', DEMO_ANY_CODE: 'true' }).DEMO_ANY_CODE).toBe(true);
+    expect(() =>
+      validateEnv({ ...online, APP_ENV: 'production', DEMO_ANY_CODE: 'true' }),
+    ).toThrow(/DEMO_ANY_CODE/);
+    expect(validateEnv(ok).DEMO_ANY_CODE).toBe(false);
+  });
   it('lit COOKIE_SECURE comme un booléen', () => {
     expect(validateEnv({ ...ok, COOKIE_SECURE: 'false' }).COOKIE_SECURE).toBe(false);
     expect(validateEnv({ ...ok, COOKIE_SECURE: 'true' }).COOKIE_SECURE).toBe(true);

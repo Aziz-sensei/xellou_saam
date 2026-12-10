@@ -57,6 +57,12 @@ const EnvSchema = z
      * l'administration, sans double authentification. Interdit en production.
      */
     DEV_LOGIN_ANY: bool,
+    /**
+     * Démonstration en ligne (préproduction seulement) : côté éleveur, n'importe quel code est accepté ;
+     * un numéro non inscrit ouvre le compte de démonstration. La connexion de l'équipe reste protégée.
+     * Interdit en production.
+     */
+    DEMO_ANY_CODE: bool,
     /** Dossier des fichiers déposés (photos des bêtes). Relatif au dossier de lancement de l'API. */
     STORAGE_DIR: z.string().min(1).default('storage'),
     /** Clé partagée exigée des messages de colliers (en-tête X-Ingest-Key) — 24 caractères minimum. */
@@ -88,6 +94,7 @@ const EnvSchema = z
     // ── Production : aucun service simulé ──
     if (env.APP_ENV === 'production') {
       if (env.SMS_PROVIDER === 'dev') issue('SMS_PROVIDER', 'la simulation SMS est interdite en production');
+      if (env.DEMO_ANY_CODE) issue('DEMO_ANY_CODE', 'la connexion de démonstration est interdite en production');
       if (env.PAYMENT_PROVIDER === 'sandbox') {
         issue('PAYMENT_PROVIDER', 'le bac à sable des paiements est interdit en production');
       }

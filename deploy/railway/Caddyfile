@@ -1,0 +1,47 @@
+# Caddy sur Railway : Railway fournit l'HTTPS et le nom de domaine ; Caddy écoute en HTTP sur $PORT,
+# sert l'application Web et relaie /api (et le temps réel) vers l'API par le réseau privé de Railway.
+# Mêmes en-têtes de sécurité que deploy/Caddyfile (VPS).
+{
+	auto_https off
+	admin off
+	servers {
+		# Le seul accès public au conteneur passe par le proxy de Railway : on garde l'adresse
+		# du visiteur qu'il transmet (X-Forwarded-For), utile à la limite anti-abus de l'API.
+		trusted_proxies static 0.0.0.0/0 ::/0
+	}
+}
+
+:{$PORT:8080} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Cross-Origin-Opener-Policy "same-origin"
+		Permissions-Policy "camera=(self), microphone=(), geolocation=(), payment=()"
+		?Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://tile.openstreetmap.org; worker-src 'self' blob:; child-src blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		-Server
+	}
+
+	# API_UPSTREAM = adresse privée de l'API sur Railway, ex. api.railway.internal:3000
+	handle /api/* {
+		reverse_proxy {$API_UPSTREAM}
+	}
+
+	handle {
+		root * /srv
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		@entry not path /assets/*
+		header @entry Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}
