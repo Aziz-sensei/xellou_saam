@@ -75,7 +75,7 @@ export class AuthController {
       'Éleveur : recevoir un code par SMS (réponse identique que le numéro soit inscrit ou non)',
   })
   async requestOtp(@Body() raw: unknown, @Req() req: Request) {
-    if (this.auth.devLoginAnyEnabled()) {
+    if (this.auth.anyBreederCodeEnabled()) {
       new ZodPipe(DevOtp).transform(raw);
       // Mode test : aucun code envoyé, n'importe quel code sera accepté.
       return {
@@ -106,7 +106,7 @@ export class AuthController {
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ) {
-    if (this.auth.devLoginAnyEnabled()) {
+    if (this.auth.anyBreederCodeEnabled()) {
       const dev = new ZodPipe(DevOtp).transform(raw);
       return this.respond(res, await this.auth.devBreederLogin(dev.phone, this.meta(req)));
     }
@@ -188,7 +188,11 @@ export class AuthController {
   @ApiOperation({ summary: 'Modes de développement actifs (affichés sur les écrans de connexion)' })
   devStatus() {
     const any = this.auth.devLoginAnyEnabled();
-    return { smsSimulated: this.isDevSms(), anyStaffLogin: any, anyBreederLogin: any };
+    return {
+      smsSimulated: this.isDevSms(),
+      anyStaffLogin: any,
+      anyBreederLogin: this.auth.anyBreederCodeEnabled(),
+    };
   }
 
   @Public()

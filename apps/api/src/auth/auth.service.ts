@@ -243,11 +243,23 @@ export class AuthService {
   }
 
   /**
+   * Éleveurs, n'importe quel code accepté : en développement (DEV_LOGIN_ANY) ou en démonstration
+   * en ligne (préproduction + DEMO_ANY_CODE). Jamais en production (refusé au démarrage).
+   */
+  anyBreederCodeEnabled(): boolean {
+    return (
+      this.devLoginAnyEnabled() ||
+      (this.config.get('APP_ENV', { infer: true }) === 'staging' &&
+        this.config.get('DEMO_ANY_CODE', { infer: true }))
+    );
+  }
+
+  /**
    * Mode test : ouvre une session éleveur sans code.
    * Numéro d'un éleveur inscrit → ce compte ; sinon → le premier éleveur (Moussa en démo).
    */
   async devBreederLogin(phone: string, meta: SessionMeta): Promise<LoginResult> {
-    if (!this.devLoginAnyEnabled()) throw new UnauthorizedException();
+    if (!this.anyBreederCodeEnabled()) throw new UnauthorizedException();
     const normalized = normalizeSenegalPhone(phone);
     const user =
       (normalized &&
